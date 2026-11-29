@@ -87,6 +87,9 @@ export class Login {
   private otpTimer: ReturnType<typeof setInterval> | undefined;
 
   constructor() {
+    this.form.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.credentialError.set(false));
     this.destroyRef.onDestroy(() => this.clearOtpTimer());
   }
 

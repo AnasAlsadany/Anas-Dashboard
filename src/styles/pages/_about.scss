@@ -1,6 +1,6 @@
 .about-story {
   display: grid;
-  grid-template-columns: minmax(220px, 377px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 530fr) minmax(0, 478fr);
   gap: 12px;
   align-items: stretch;
   width: 100%;
@@ -30,13 +30,28 @@
 }
 
 .about-note {
-  padding: 16px;
+  padding: 20px;
   border: 1px solid #edeeee;
   border-radius: 16px;
   background: #fff;
 }
 
-.about-note h3,
+.about-note h3 {
+  margin: 0 0 18px;
+  color: var(--app-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.about-note .check-list {
+  gap: 12px;
+}
+
+.about-note .check-list li {
+  line-height: 27px;
+}
+
 .about-member h3 {
   margin: 0 0 8px;
   color: var(--app-text);
@@ -47,7 +62,36 @@
 .about-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
+}
+
+/* Figma shows Vision before Mission; the data order is mission first. */
+.about-split .about-note:first-child {
+  order: 2;
+}
+
+.about-note__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-inline: 4px;
+}
+
+.about-note__head h3 {
+  margin: 0;
+}
+
+.about-note__chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #edf2f7;
+  color: #8aa0b8;
 }
 
 .about-highlight {

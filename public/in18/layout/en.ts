@@ -33,6 +33,8 @@ export const en = {
   'header.toggleSidebar': 'Toggle Sidebar',
   'header.language': 'Change Language',
   'header.languageName': 'English',
+  'header.languageNameEn': 'English',
+  'header.languageNameAr': 'Arabic',
   'header.search': 'Search',
   'header.zoomIn': 'Zoom in',
   'header.zoomOut': 'Zoom out',

@@ -35,6 +35,8 @@ export const ar: { [K in keyof typeof en]: string } = {
   'header.toggleSidebar': 'طي القائمة',
   'header.language': 'تغيير اللغة',
   'header.languageName': 'عربي',
+  'header.languageNameEn': 'English',
+  'header.languageNameAr': 'العربية',
   'header.search': 'بحث',
   'header.zoomIn': 'تكبير',
   'header.zoomOut': 'تصغير',

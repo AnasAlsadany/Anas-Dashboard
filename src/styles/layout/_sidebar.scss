@@ -10,6 +10,7 @@
   min-height: calc(100vh - 56px);
   height: auto;
   padding: 22px 16px 16px;
+  padding-inline: 13px 28px;
   background: var(--app-sidebar-bg);
   color: var(--app-sidebar-text);
   border-radius: 28px;
@@ -20,6 +21,7 @@
 }
 
 .shell.is-collapsed .sidebar {
+  padding-inline: 16px;
   width: var(--app-sidebar-collapsed);
   flex-basis: var(--app-sidebar-collapsed);
 }
@@ -38,7 +40,7 @@
 }
 
 .sidebar .brand__img {
-  height: 34px;
+  height: 40px;
 }
 
 .shell.is-collapsed .brand__img {

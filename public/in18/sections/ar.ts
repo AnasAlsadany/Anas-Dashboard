@@ -66,6 +66,7 @@ export const ar: { [K in keyof typeof en]: string } = {
   'inquiry.customer': 'اسم العميل',
   'inquiry.orgName': 'اسم الجهة',
   'inquiry.product': 'المنتج',
+  'inquiry.service': 'الخدمة المطلوبة',
   'inquiry.phone': 'رقم الهاتف',
   'inquiry.email': 'البريد الإلكتروني',
   'inquiry.body': 'محتوى الاستفسار',

@@ -40,6 +40,13 @@
   gap: 12px;
 }
 
+.login-row .p-button.p-button-link {
+  --p-button-link-color: #0f2744;
+  --p-button-link-hover-color: #1c81d3;
+  padding-inline: 0;
+  font-weight: 700;
+}
+
 .remember {
   display: inline-flex;
   align-items: center;

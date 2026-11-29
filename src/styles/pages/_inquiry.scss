@@ -118,8 +118,8 @@
 }
 
 .inquiry-badge--new {
-  background: #f6f9fe;
-  color: #0074d4;
+  background: #f3e8ff;
+  color: #7c3aed;
 }
 
 .inquiry-badge--progress {
@@ -430,15 +430,4 @@
   .inquiry-pair {
     grid-template-columns: 1fr;
   }
-}
-
-.inquiry-datepicker .p-datepicker-dropdown {
-  width: 72px;
-  gap: 6px;
-}
-
-.inquiry-datepicker .p-datepicker-dropdown::after {
-  content: '\e902';
-  font-family: primeicons;
-  font-size: 12px;
 }

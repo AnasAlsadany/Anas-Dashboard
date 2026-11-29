@@ -111,6 +111,7 @@
 }
 
 .auth-card .forgot-form h1 {
+  margin-block-end: 40px;
   color: #002951;
   font-family: var(--app-font);
   font-weight: 900;
@@ -440,4 +441,9 @@
   z-index: 2;
   background: #fff;
   box-shadow: 0 2px 10px rgb(15 36 66 / 12%);
+}
+
+// Figma: the submit button sits 71px under the email field on the forgot-password screen.
+.auth-card .forgot-form .auth-submit {
+  margin-block-start: 47px;
 }

@@ -23,7 +23,7 @@
     />
 
     <div class="inquiry-layout" [class.has-notes]="inquiry.notes.length > 0">
-      <app-inquiry-detail-details [inquiry]="inquiry" />
+      <app-inquiry-detail-details [inquiry]="inquiry" [inbox]="inbox()" />
 
       <app-inquiry-detail-timeline [steps]="steps()" />
 

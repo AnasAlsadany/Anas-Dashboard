@@ -115,6 +115,14 @@ export class InquiriesBoard {
     return this.lang.t('nav.inquiries');
   });
 
+  readonly subtitle = computed(() => {
+    const ar = this.lang.language() === 'ar';
+    if (this.inbox() === 'project_requests') {
+      return ar ? 'إدارة طلبات بدء المشاريع المستقبلة' : 'Manage incoming project start requests';
+    }
+    return ar ? 'إدارة الاستفسارات المستقبلة' : 'Manage incoming inquiries';
+  });
+
   readonly query = signal('');
   readonly selectedFilters = signal<string[]>([]);
   readonly dateFilter = signal<string | null>(null);
@@ -249,41 +257,40 @@ export class InquiriesBoard {
           ? 'المنتج'
           : 'Product';
     return [
-      { key: 'reference', header: 'ID', field: 'reference', width: '140px' },
-      { key: 'name', header: ar ? 'الاسم' : 'Name', field: 'name', kind: 'icon-text' },
+      { key: 'reference', header: 'ID', field: 'reference', width: '11%' },
+      { key: 'name', header: ar ? 'الاسم' : 'Name', field: 'name', kind: 'icon-text', width: '16%' },
       {
         key: 'org',
         header: ar ? 'الجهة / الشركة' : 'Organization',
         field: 'org',
         kind: 'icon-text',
+        width: '16%',
       },
       {
         key: 'phone',
         header: ar ? 'رقم الهاتف' : 'Phone',
         field: 'phone',
         dir: 'ltr',
-        width: '150px',
+        width: '12%',
       },
       {
         key: 'product',
         header: related,
         field: 'product',
-        sortable: true,
-        width: '110px',
+        width: '14%',
       },
       {
         key: 'status',
         header: ar ? 'الحالة' : 'Status',
         field: 'status',
         kind: 'badge',
-        width: '150px',
+        width: '12%',
       },
       {
         key: 'when',
         header: ar ? 'التاريخ' : 'Date',
         field: 'when',
-        kind: 'datetime',
-        width: '240px',
+        width: '19%',
       },
     ];
   });

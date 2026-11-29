@@ -1,12 +1,10 @@
 <section class="page">
   <app-page-header
     [title]="heading()"
-    [subtitle]="
-      lang.language() === 'ar' ? 'إدارة الاستفسارات المستقبلة' : 'Manage incoming inquiries'
-    "
+    [subtitle]="subtitle()"
   >
     <p-datepicker
-      styleClass="knowledge-board__datepicker"
+      styleClass="knowledge-board__datepicker inquiry-datepicker"
       inputStyleClass="knowledge-board__datepicker-input"
       panelStyleClass="knowledge-board__datepicker-panel"
       dateFormat="yy-mm-dd"
@@ -52,6 +50,7 @@
         [searchLabel]="lang.language() === 'ar' ? 'بحث' : 'Search'"
         [emptyMessage]="lang.t('common.empty')"
         [rowClickable]="true"
+        [fitWidth]="true"
         [(query)]="query"
         [(selectedFilters)]="selectedFilters"
         (export)="exported()"
@@ -64,6 +63,15 @@
           [totalRecords]="total()"
           (pageChange)="page($event)"
         />
+        <ng-template appDataCell="when" let-row>
+          <span class="dt-when">
+            @if (row.when.time) {
+              <span><i class="pi pi-clock" aria-hidden="true"></i>{{ row.when.time }}</span>
+              <span class="dt-when__sep" aria-hidden="true">-</span>
+            }
+            <span><i class="pi pi-calendar" aria-hidden="true"></i>{{ row.when.date }}</span>
+          </span>
+        </ng-template>
         <ng-template appDataCell="product" let-row>
           <span class="inquiry-products">
             <span class="inquiry-products__label">{{ row.product }}</span>

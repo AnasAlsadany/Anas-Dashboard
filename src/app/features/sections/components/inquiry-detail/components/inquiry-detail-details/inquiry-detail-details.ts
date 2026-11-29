@@ -1,3 +1,4 @@
+import type { InquiryInbox } from '../../../../models/inquiry.model';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
 import { LanguageService } from '../../../../../../core/services/language.service';
@@ -18,6 +19,15 @@ export class InquiryDetailDetails {
   readonly lang = inject(LanguageService);
 
   readonly inquiry = input.required<Inquiry>();
+  readonly inbox = input<InquiryInbox>('inquiries');
+
+  readonly productLabel = computed(() =>
+    this.inbox() === 'project_requests'
+      ? this.lang.language() === 'ar'
+        ? 'الخدمة المطلوبة'
+        : 'Requested service'
+      : this.lang.t('inquiry.product'),
+  );
 
   /** Every related service/product, joined with the Arabic comma. */
   readonly productsLabel = computed(() => {

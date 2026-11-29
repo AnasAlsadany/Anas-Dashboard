@@ -18,6 +18,7 @@ import { MessageService } from 'primeng/api';
 
 import type { PermissionName } from '../../../../core/auth/auth.model';
 import { loadFailureStatus } from '../../../../core/http/api-error';
+import { BreadcrumbService } from '../../../../core/services/breadcrumb.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
@@ -63,6 +64,7 @@ export class InquiryDetailPage {
   private readonly projectRequestsApi = inject(ProjectRequestsService);
   private readonly messages = inject(MessageService);
   private readonly router = inject(Router);
+  private readonly breadcrumbs = inject(BreadcrumbService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly network = inject(NetworkStatusService);
   private readonly confirm = viewChild.required(ConfirmDialog);
@@ -106,6 +108,16 @@ export class InquiryDetailPage {
     effect(() => {
       const id = this.id();
       untracked(() => this.load(id));
+    });
+    effect(() => {
+      const current = this.item();
+      const url = `${this.listPath()}/${this.id()}`;
+      if (current) {
+        this.breadcrumbs.setLabel(url, current.reference);
+      }
+    });
+    this.destroyRef.onDestroy(() => {
+      this.breadcrumbs.clearLabel(`${this.listPath()}/${this.id()}`);
     });
   }
 

@@ -317,3 +317,15 @@
 .app-data-table__grid .p-datatable-thead > tr > th.app-data-table__sticky-end {
   background: var(--Ken-Border-Porcelain-50, #f6f8f9);
 }
+
+.app-data-table--fit .app-data-table__grid table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.app-data-table--fit .app-data-table__grid td,
+.app-data-table--fit .app-data-table__grid th {
+  padding-inline: 12px;
+  overflow-wrap: anywhere;
+}

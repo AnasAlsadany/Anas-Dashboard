@@ -68,6 +68,8 @@ export class DataTable<T extends object = Record<string, unknown>> {
   readonly selectionMode = input<'single' | 'multiple' | null>(null);
 
   readonly rowClickable = input(false);
+  /** Fit the table to its card (no horizontal scroll). */
+  readonly fitWidth = input(false);
   /** Row id, matched against `dataKey`, that stays in the hover color after an edit. */
   readonly highlightedId = input('');
 

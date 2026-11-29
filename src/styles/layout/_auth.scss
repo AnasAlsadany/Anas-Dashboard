@@ -155,7 +155,7 @@
 .auth-card[dir='rtl'] .p-iconfield .p-inputtext,
 .auth-card[dir='rtl'] .p-inputtext {
   direction: ltr;
-  text-align: left;
+  text-align: right;
   unicode-bidi: plaintext;
 }
 
@@ -167,7 +167,7 @@
 .auth-card[dir='rtl'] .p-inputtext:focus,
 .auth-card[dir='rtl'] .p-inputtext:not(:placeholder-shown) {
   direction: ltr;
-  text-align: left;
+  text-align: right;
 }
 
 .auth-card[dir='rtl'] .p-inputtext::placeholder {
@@ -216,14 +216,14 @@
 .auth-card[dir='rtl'] .p-iconfield .p-inputicon:last-child {
   inset: auto;
   top: 50%;
-  left: auto;
-  right: var(--p-form-field-padding-x, 20px);
+  right: auto;
+  left: var(--p-form-field-padding-x, 20px);
   margin-top: calc(-1 * (var(--p-icon-size, 1rem) / 2));
 }
 
 .auth-card[dir='rtl'] .p-iconfield .p-inputtext:not(:last-child) {
-  padding-left: var(--p-inputtext-padding-x, 20px);
-  padding-right: 44px;
+  padding-right: var(--p-inputtext-padding-x, 20px);
+  padding-left: 44px;
 }
 
 .auth-card[dir='rtl'] .p-iconfield .field__toggle,
@@ -233,8 +233,8 @@
   position: absolute;
   inset: auto;
   top: 50%;
-  right: 8px;
-  left: auto;
+  left: 8px;
+  right: auto;
   width: auto;
   height: auto;
   margin: 0;
@@ -366,13 +366,18 @@
 }
 
 .otp-footer__clock {
-  color: #0f2744;
-  font-weight: 700;
+  color: #94a3b8;
+  font-weight: 500;
 }
 
 .otp-footer__resend.p-button {
+  color: #0f2744;
+  font-weight: 700;
+  padding-inline: 0;
+}
+
+.otp-footer__resend.p-button:disabled {
   color: #94a3b8;
-  font-weight: 500;
 }
 
 .otp-footer__resend.p-button:not(:disabled):hover {
@@ -444,6 +449,16 @@
 }
 
 // Figma: the submit button sits 71px under the email field on the forgot-password screen.
-.auth-card .forgot-form .auth-submit {
+.auth-card .forgot-form .auth-submit,
+.auth-card .verify-form .auth-submit {
   margin-block-start: 47px;
+}
+
+.auth-card .verify-form h1,
+.auth-card .reset-form h1 {
+  margin-block-end: 40px;
+}
+
+.auth-card .reset-form .auth-submit {
+  margin-block-start: 30px;
 }

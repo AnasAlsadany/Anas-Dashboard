@@ -155,24 +155,24 @@
 .auth-card[dir='rtl'] .p-iconfield .p-inputtext,
 .auth-card[dir='rtl'] .p-inputtext {
   direction: ltr;
-  text-align: right;
+  text-align: left;
   unicode-bidi: plaintext;
 }
 
 .auth-card[dir='rtl'] .p-inputtext:placeholder-shown:not(:focus) {
   direction: rtl;
-  text-align: right;
+  text-align: left;
 }
 
 .auth-card[dir='rtl'] .p-inputtext:focus,
 .auth-card[dir='rtl'] .p-inputtext:not(:placeholder-shown) {
   direction: ltr;
-  text-align: right;
+  text-align: left;
 }
 
 .auth-card[dir='rtl'] .p-inputtext::placeholder {
   direction: rtl;
-  text-align: right;
+  text-align: left;
   unicode-bidi: plaintext;
 }
 
@@ -216,14 +216,14 @@
 .auth-card[dir='rtl'] .p-iconfield .p-inputicon:last-child {
   inset: auto;
   top: 50%;
-  right: auto;
-  left: var(--p-form-field-padding-x, 20px);
+  right: var(--p-form-field-padding-x, 20px);
+  left: auto;
   margin-top: calc(-1 * (var(--p-icon-size, 1rem) / 2));
 }
 
 .auth-card[dir='rtl'] .p-iconfield .p-inputtext:not(:last-child) {
-  padding-right: var(--p-inputtext-padding-x, 20px);
-  padding-left: 44px;
+  padding-right: 44px;
+  padding-left: var(--p-inputtext-padding-x, 20px);
 }
 
 .auth-card[dir='rtl'] .p-iconfield .field__toggle,
@@ -233,8 +233,8 @@
   position: absolute;
   inset: auto;
   top: 50%;
-  left: 8px;
-  right: auto;
+  left: auto;
+  right: 8px;
   width: auto;
   height: auto;
   margin: 0;
@@ -461,4 +461,15 @@
 
 .auth-card .reset-form .auth-submit {
   margin-block-start: 30px;
+}
+
+// Language swap: the brand and form panels trade sides (view-transition names auth-brand and
+// auth-panel animate the move). Arabic keeps the Figma layout (brand left, form right).
+.auth-shell--en .auth-frame {
+  direction: rtl;
+}
+
+.auth-shell--en .auth-brand,
+.auth-shell--en .auth-panel {
+  direction: ltr;
 }

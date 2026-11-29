@@ -253,7 +253,7 @@ export const ar: { [K in keyof typeof en]: string } = {
   'knowledge.stat.unpublished': 'مقالات غير منشورة',
   'knowledge.col.article': 'المقال',
   'knowledge.col.category': 'التصنيف',
-  'knowledge.col.reading': 'وقت القراءة',
+  'knowledge.col.reading': 'مدة القراءة',
   'knowledge.col.status': 'الحالة',
   'knowledge.col.date': 'التاريخ',
   'knowledge.col.actions': 'الإجراءات',

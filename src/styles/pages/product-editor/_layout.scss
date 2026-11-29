@@ -143,3 +143,19 @@ app-product-editor .locale-switch__option.is-active {
 .editor-section--stats {
   grid-area: stats;
 }
+
+/* Figma 4-المنتجات "add product" info step: columns 656/402, 14px gaps, 130px description. */
+.editor-layout--product {
+  grid-template-columns: minmax(0, 656fr) minmax(0, 402fr);
+  gap: 14px;
+}
+
+.editor-layout--product > .editor-layout__main,
+.editor-layout--product > .editor-layout__side {
+  gap: 14px;
+}
+
+.editor-layout--product .editor-section--info textarea {
+  height: 130px;
+  min-height: 130px;
+}

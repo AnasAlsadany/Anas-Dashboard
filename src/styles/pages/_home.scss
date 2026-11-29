@@ -635,3 +635,8 @@ p-fileupload.home-empty-cta .p-button,
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+// Figma: 16px between the Home section cards (shared .page uses 8px).
+.page.home-page {
+  gap: 16px;
+}

@@ -473,3 +473,10 @@
 .auth-shell--en .auth-panel {
   direction: ltr;
 }
+
+// Login form only (email and password): the placeholder follows the language direction.
+// Typed text and the caret keep starting on the left (see the rules above).
+.auth-card[dir='rtl'] app-login-form .p-inputtext:placeholder-shown:not(:focus),
+.auth-card[dir='rtl'] app-login-form .p-inputtext::placeholder {
+  text-align: right;
+}

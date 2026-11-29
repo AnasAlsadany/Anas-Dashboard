@@ -180,7 +180,7 @@ export class ProjectEditor {
     saveDraft: this.copy('project.saveDraft'),
     publish: this.copy('project.publish'),
     unpublish: this.copy('project.unpublish'),
-    save: this.copy('common.save'),
+    save: this.copy(this.mode() === 'edit' ? 'common.saveChanges' : 'common.save'),
     next: this.copy('project.next'),
     previous: this.copy('project.previous'),
     finish: this.copy('project.finish'),

@@ -210,7 +210,7 @@ export class ProductEditor {
     saveDraft: this.copy('product.saveDraft'),
     publish: this.copy('product.publish'),
     unpublish: this.copy('product.unpublish'),
-    save: this.copy('common.save'),
+    save: this.copy(this.mode() === 'edit' ? 'common.saveChanges' : 'common.save'),
     next: this.copy('product.next'),
     previous: this.copy('product.previous'),
     finish: this.copy('product.finish'),

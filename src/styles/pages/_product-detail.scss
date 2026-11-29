@@ -240,7 +240,7 @@ app-product-detail app-page-tabs .p-tab {
 .stat-tab__remove {
   display: grid;
   place-items: center;
-  color: #e11d48;
+  color: #e5001e;
   font-size: 13px;
   line-height: 1;
 }
@@ -568,5 +568,24 @@ app-product-detail app-page-tabs .p-tab {
   .sector-grid,
   .logo-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Figma: header edit/delete on Product and Project details match the Service detail buttons
+// (44px, blue edit, #e5001e delete). Scoped to the detail hosts; the global .detail-* rules stay.
+app-product-detail,
+app-project-detail {
+  .detail-edit,
+  .detail-delete {
+    height: 44px;
+  }
+
+  .detail-edit {
+    color: var(--app-accent);
+  }
+
+  .detail-delete {
+    border-color: #e5001e33;
+    color: #e5001e;
   }
 }

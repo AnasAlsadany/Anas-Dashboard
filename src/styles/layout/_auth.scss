@@ -87,7 +87,7 @@
 
 .auth-card h1 {
   margin: 0 0 6px;
-  color: #0f2744;
+  color: var(--app-secondary);
   font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: 900;
   line-height: 1.35;
@@ -127,20 +127,20 @@
   --p-inputtext-border-radius: 20px;
   --p-inputtext-border-color: #dce3eb;
   --p-inputtext-hover-border-color: #c5d0dc;
-  --p-inputtext-focus-border-color: #1c81d3;
+  --p-inputtext-focus-border-color: var(--app-accent);
   --p-inputtext-invalid-border-color: #e11d48;
   --p-inputtext-focus-ring-shadow: 0 0 0 3px rgb(28 129 211 / 25%);
   --p-inputtext-padding-x: 20px;
   --p-inputtext-padding-y: 12px;
   --p-form-field-padding-x: 20px;
-  --p-inputtext-placeholder-color: #94a3b8;
-  --p-iconfield-icon-color: #94a3b8;
-  --p-button-link-color: #94a3b8;
-  --p-button-link-hover-color: #1c81d3;
-  --p-button-link-active-color: #1c81d3;
+  --p-inputtext-placeholder-color: var(--app-text-subtle);
+  --p-iconfield-icon-color: var(--app-text-subtle);
+  --p-button-link-color: var(--app-text-subtle);
+  --p-button-link-hover-color: var(--app-accent);
+  --p-button-link-active-color: var(--app-accent);
   --p-toggleswitch-background: #e8edf3;
   --p-toggleswitch-hover-background: #dbe3ec;
-  --p-toggleswitch-checked-background: #1c81d3;
+  --p-toggleswitch-checked-background: var(--app-accent);
   --p-toggleswitch-checked-hover-background: #1a73bd;
 }
 
@@ -361,27 +361,27 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  color: #94a3b8;
+  color: var(--app-text-subtle);
   font-size: var(--app-font-sm);
 }
 
 .otp-footer__clock {
-  color: #94a3b8;
+  color: var(--app-text-subtle);
   font-weight: 500;
 }
 
 .otp-footer__resend.p-button {
-  color: #0f2744;
+  color: var(--app-secondary);
   font-weight: 700;
   padding-inline: 0;
 }
 
 .otp-footer__resend.p-button:disabled {
-  color: #94a3b8;
+  color: var(--app-text-subtle);
 }
 
 .otp-footer__resend.p-button:not(:disabled):hover {
-  color: #1c81d3;
+  color: var(--app-accent);
 }
 
 .auth-success-dialog.p-dialog {
@@ -413,14 +413,14 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #1c81d3;
+  background: var(--app-accent);
   color: #fff;
   font-size: 1.5rem;
 }
 
 .auth-success__title {
   margin: 4px 0 0;
-  color: #0f2744;
+  color: var(--app-secondary);
   font-size: 1.35rem;
   font-weight: 900;
   line-height: 1.4;
@@ -428,7 +428,7 @@
 
 .auth-success__body {
   margin: 0;
-  color: #94a3b8;
+  color: var(--app-text-subtle);
   font-size: 0.95rem;
   line-height: 1.6;
 }

@@ -41,8 +41,8 @@
 }
 
 .login-row .p-button.p-button-link {
-  --p-button-link-color: #0f2744;
-  --p-button-link-hover-color: #1c81d3;
+  --p-button-link-color: var(--app-secondary);
+  --p-button-link-hover-color: var(--app-accent);
   padding-inline: 0;
   font-weight: 700;
 }

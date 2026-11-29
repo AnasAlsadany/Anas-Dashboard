@@ -237,3 +237,12 @@
 .profile-actions__cancel {
   min-width: 0;
 }
+
+.profile-photo__edit {
+  --p-button-primary-background: #1c81d3;
+  --p-button-primary-border-color: #1c81d3;
+  --p-button-primary-hover-background: #1a73bd;
+  --p-button-primary-hover-border-color: #1a73bd;
+  --p-button-primary-active-background: #1767a9;
+  --p-button-primary-active-border-color: #1767a9;
+}

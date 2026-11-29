@@ -183,7 +183,7 @@ export const ar: { [K in keyof typeof en]: string } = {
   'legal.privacy.placeholder': 'اكتب محتوى سياسة الخصوصية هنا...',
 
   'review.manage': 'آراء العملاء والتقييمات',
-  'review.subtitle': 'إدارة وكتابة آراء العملاء والتقييمات في الموقع',
+  'review.subtitle': 'إدارة وكتابة آراء العملاء والتقييمات في الموقع.',
   'review.count': 'التقييمات ({count})',
   'review.add': 'إضافة تقييم جديد',
   'review.createTitle': 'إضافة تقييم جديد',

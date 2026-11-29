@@ -66,11 +66,11 @@
         (clicked)="showPassword.set(!showPassword())"
       />
     </p-iconfield>
-    @if (
-      !credentialError() &&
-      form().controls.password.touched &&
-      form().controls.password.hasError('required')
-    ) {
+    @if (credentialError()) {
+      <app-field-error id="password-error" [icon]="true">{{
+        lang.t('auth.invalidPassword')
+      }}</app-field-error>
+    } @else if (form().controls.password.touched && form().controls.password.hasError('required')) {
       <app-field-error id="password-error">{{ lang.t('auth.passwordRequired') }}</app-field-error>
     } @else if (
       form().controls.password.touched && form().controls.password.hasError('minlength')
@@ -80,21 +80,6 @@
   </label>
 
   <div class="login-row">
-    @if (credentialError()) {
-      <app-field-error class="login-row__error" id="password-error" [icon]="true">{{
-        lang.t('auth.invalidPassword')
-      }}</app-field-error>
-    } @else {
-      <label class="remember" for="remember">
-        <p-toggleswitch
-          inputId="remember"
-          [ngModel]="remember()"
-          (ngModelChange)="remember.set($event)"
-          [ngModelOptions]="{ standalone: true }"
-        />
-        <span>{{ lang.t('auth.remember') }}</span>
-      </label>
-    }
     <p-button
       type="button"
       [link]="true"
@@ -102,6 +87,15 @@
       [label]="lang.t('auth.forgot')"
       (onClick)="forgot.emit()"
     />
+    <label class="remember" for="remember">
+      <span>{{ lang.t('auth.remember') }}</span>
+      <p-toggleswitch
+        inputId="remember"
+        [ngModel]="remember()"
+        (ngModelChange)="remember.set($event)"
+        [ngModelOptions]="{ standalone: true }"
+      />
+    </label>
   </div>
 
   <app-button

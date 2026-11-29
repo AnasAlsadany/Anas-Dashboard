@@ -2,7 +2,7 @@ import type { en } from './en';
 
 export const ar: { [K in keyof typeof en]: string } = {
   'service.manage': 'إدارة الخدمات',
-  'service.subtitle': 'إدارة الخدمات المعروضة في الموقع',
+  'service.subtitle': 'إدارة الخدمات المعروضة بالموقع.',
   'service.catalog': 'الخدمات',
   'service.add': 'إضافة خدمة جديدة',
   'service.edit': 'تعديل الخدمة',

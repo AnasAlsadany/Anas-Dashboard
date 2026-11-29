@@ -62,7 +62,7 @@
 }
 
 .app-data-table__filter--open {
-  border-color: var(--app-primary);
+  border-color: #2f6fed;
   color: #1e3a5f;
 }
 
@@ -295,8 +295,8 @@
   --p-checkbox-width: 18px;
   --p-checkbox-height: 18px;
   --p-checkbox-border-radius: 4px;
-  --p-checkbox-checked-background: var(--app-primary);
-  --p-checkbox-checked-border-color: var(--app-primary);
+  --p-checkbox-checked-background: #2f6fed;
+  --p-checkbox-checked-border-color: #2f6fed;
   --p-checkbox-checked-hover-background: #1d4ed8;
   --p-checkbox-checked-hover-border-color: #1d4ed8;
   --p-checkbox-icon-checked-color: #ffffff;

@@ -106,7 +106,7 @@ describe('ProjectDetailPage', () => {
     expect(root.textContent).toContain('لماذا هذا المشروع');
     expect(root.querySelector('.detail-photo')).not.toBeNull();
 
-    openTab(fixture, 'أبرز التحديات');
+    openTab(fixture, 'التحديات');
     expect(root.textContent).toContain('أبرز تحديات المشروع');
     expect(root.textContent).toContain('تعقيد التكامل');
     expect(root.querySelector('.challenge-grid .pi-share-alt, .detail-tabs__media .pi-share-alt')).not.toBeNull();
@@ -190,7 +190,7 @@ describe('ProjectDetailPage', () => {
     );
     expect(resultThumb).toBeTruthy();
 
-    openTab(fixture, 'أبرز التحديات');
+    openTab(fixture, 'التحديات');
     expect(root.querySelector('.challenge-grid .pi-exclamation-triangle, .detail-tabs__media .pi-exclamation-triangle')).not.toBeNull();
     expect(root.textContent).toContain('تحدي محفوظ');
 
@@ -258,7 +258,7 @@ describe('ProjectDetailPage', () => {
     expect(root.querySelector('.detail-panel')).toBeNull();
     expect(root.querySelectorAll('.challenge-grid li, .detail-tabs__media li')).toHaveLength(0);
 
-    openTab(fixture, 'أبرز التحديات');
+    openTab(fixture, 'التحديات');
     expect(root.textContent).not.toContain('أبرز تحديات المشروع');
     expect(root.querySelectorAll('.challenge-grid li, .detail-tabs__media li')).toHaveLength(0);
 
@@ -346,7 +346,7 @@ describe('ProjectDetailPage', () => {
     expect(root.querySelector('.detail-photo')).toBeNull();
     expect(root.textContent).not.toContain('نبذة عن المشروع');
 
-    openTab(fixture, 'أبرز التحديات');
+    openTab(fixture, 'التحديات');
     expect(root.textContent).not.toContain('أبرز تحديات المشروع');
     expect(root.textContent).not.toContain('التكامل الرقمي');
     expect(root.querySelector('.detail-panel')).toBeNull();
@@ -386,7 +386,7 @@ describe('ProjectDetailPage', () => {
     const labels = [...root.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent?.trim());
     expect(labels).toEqual([
       'عن المشروع',
-      'أبرز التحديات والأدوات',
+      'التحديات والأدوات',
       'الحلول ومعرض المشروع',
       'خصائص المشروع',
       'النتائج المحققة',

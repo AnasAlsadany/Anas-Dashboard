@@ -122,3 +122,12 @@ app-project-editor .editor-section--features .feature-card__tab {
 app-project-info-step .editor-section--soft .feature-card {
   position: relative;
 }
+
+// Figma: the project tab strip fits on one row (no scroll arrow).
+app-project-detail app-page-tabs .p-tab,
+app-project-editor app-page-tabs .p-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 6px;
+  font-size: 12px;
+}

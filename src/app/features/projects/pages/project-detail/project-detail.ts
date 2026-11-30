@@ -57,7 +57,10 @@ export class ProjectDetailPage {
   readonly item = signal<Project | null>(null);
   readonly status = signal<'loading' | 'ready' | 'missing'>('loading');
   readonly tab = signal<string>(PROJECT_STEPS[0].id);
-  readonly tabs: readonly PageTab[] = PROJECT_STEPS.map(({ id, labelKey }) => ({ id, labelKey }));
+  readonly tabs: readonly PageTab[] = PROJECT_STEPS.map(({ id, labelKey }) => ({
+    id,
+    labelKey: id === 'challenges' ? 'project.step.challengesEdit' : labelKey,
+  }));
 
   constructor() {
     toObservable(this.id)

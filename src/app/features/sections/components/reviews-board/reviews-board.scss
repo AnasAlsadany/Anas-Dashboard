@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
+  height: 46px;
   padding: 0 14px;
   border: 1px solid #e6ebf2;
   border-radius: 14px;
@@ -73,7 +73,7 @@
 }
 
 :host ::ng-deep .reviews-board__export.p-button {
-  height: 44px;
+  height: 46px;
   padding: 0 14px;
   border-color: #e6ebf2;
   border-radius: 14px;
@@ -81,4 +81,10 @@
   color: #64748b;
   font-size: 14px;
   font-weight: 500;
+}
+
+// Figma: smaller add button with an 8px radius (scoped; shared .app-add-btn untouched).
+:host ::ng-deep app-page-header .app-add-btn.p-button {
+  height: 43px;
+  border-radius: 8px;
 }

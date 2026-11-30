@@ -10,7 +10,8 @@ export const ar: { [K in keyof typeof en]: string } = {
   'service.deleteAction': 'حذف الخدمة',
   'service.publishToggle': 'عرض الخدمة في الموقع',
   'service.deleteTitle': 'حذف الخدمة',
-  'service.deleteMessage': 'هل أنت متأكد من حذف هذه الخدمة؟ سيتم حذف جميع بيانات الخدمة والصور والمميزات المرتبطة بها بشكل نهائي.',
+  'service.deleteMessage':
+    'هل أنت متأكد من حذف هذه الخدمة؟ سيتم حذف جميع بيانات الخدمة والصور والمميزات المرتبطة بها بشكل نهائي.',
   'service.deleted': 'تم حذف الخدمة',
   'service.saved': 'تم حفظ الخدمة',
   'service.draftSaved': 'تم حفظ المسودة',
@@ -18,6 +19,9 @@ export const ar: { [K in keyof typeof en]: string } = {
   'service.notFound': 'تعذر العثور على هذه الخدمة.',
   'service.back': 'العودة إلى الخدمات',
   'service.saveDraft': 'حفظ كمسودة',
+  'service.draftConfirmTitle': 'حفظ الخدمة كمسودة',
+  'service.draftConfirmMessage':
+    'حفظ البيانات الحالية كمسودة مؤقتة للرجوع إليها وتعديلها لاحقًا قبل النشر أو الاعتماد النهائي.',
   'service.undo': 'تراجع',
   'service.saveChanges': 'حفظ التعديلات',
   'service.publish': 'نشر',

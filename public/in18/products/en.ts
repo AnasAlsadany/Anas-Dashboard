@@ -5,6 +5,9 @@ export const en = {
   'product.edit': 'Edit Product',
   'product.catalog': 'Products',
   'product.saveDraft': 'Save As Draft',
+  'product.draftConfirmTitle': 'Save product as draft',
+  'product.draftConfirmMessage':
+    'Save the current data as a temporary draft so you can come back to it and edit it later, before publishing or final approval.',
   'product.undo': 'Undo',
   'product.publish': 'Publish',
   'product.unpublish': 'Unpublish',

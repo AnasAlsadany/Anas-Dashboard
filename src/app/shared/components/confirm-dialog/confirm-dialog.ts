@@ -22,6 +22,7 @@ export interface ConfirmOptions {
   confirmLabel: string;
   cancelLabel: string;
   danger?: boolean;
+  neutral?: boolean;
   summary?: readonly ConfirmSummaryRow[];
   summaryInset?: boolean;
   emphasis?: string;
@@ -45,6 +46,7 @@ export class ConfirmDialog {
   readonly confirmLabel = signal('');
   readonly cancelLabel = signal('');
   readonly danger = signal(false);
+  readonly neutral = signal(false);
   readonly summary = signal<readonly ConfirmSummaryRow[]>([]);
   readonly summaryInset = signal(false);
   readonly emphasis = signal('');
@@ -66,6 +68,7 @@ export class ConfirmDialog {
     this.confirmLabel.set(options.confirmLabel);
     this.cancelLabel.set(options.cancelLabel);
     this.danger.set(options.danger ?? false);
+    this.neutral.set(options.neutral ?? false);
     this.summary.set(options.summary ?? []);
     this.summaryInset.set(options.summaryInset ?? false);
     this.emphasis.set(options.emphasis ?? '');

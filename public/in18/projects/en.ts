@@ -18,6 +18,9 @@ export const en = {
   'project.summaryPh': 'Write A Short Project Description',
   'project.back': 'Back To Projects',
   'project.saveDraft': 'Save As Draft',
+  'project.draftConfirmTitle': 'Save project as draft',
+  'project.draftConfirmMessage':
+    'Save the current data as a temporary draft so you can come back to it and edit it later, before publishing or final approval.',
   'project.undo': 'Undo',
   'project.publish': 'Publish',
   'project.unpublish': 'Unpublish',

@@ -313,6 +313,19 @@ export class ProjectEditor {
     this.applyNavDecision(decidePreviousStep(this.navInput()));
   }
 
+  async confirmDraft(): Promise<void> {
+    const accepted = await this.confirm().ask({
+      title: this.copy('project.draftConfirmTitle'),
+      message: this.copy('project.draftConfirmMessage'),
+      confirmLabel: this.copy('common.save'),
+      cancelLabel: this.copy('common.cancel'),
+      neutral: true,
+    });
+    if (accepted) {
+      this.saveDraft();
+    }
+  }
+
   saveDraft(): void {
     // A new record leaves for the list once it exists, like the article editor.
     this.persist(false, 'project.draftSaved', this.mode() === 'create');

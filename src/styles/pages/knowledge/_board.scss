@@ -140,6 +140,11 @@
   padding-block: 16px;
 }
 
+.knowledge-table .app-data-table__grid .p-datatable-thead > tr > th,
+.knowledge-table .app-data-table__grid .p-datatable-tbody > tr > td {
+  padding-inline: 12px;
+}
+
 .kb-more.p-button {
   --p-button-icon-only-width: 36px;
   --p-button-outlined-secondary-border-color: transparent;

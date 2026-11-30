@@ -589,3 +589,27 @@ app-project-detail {
     color: #e5001e;
   }
 }
+
+// Figma: the published chip sits beside the title (page-header title row), 36px high, pale blue pill with a
+// blue dot. Scoped to the product detail; project/service detail chips keep the global .detail-status.
+app-product-detail .page-header__title-row {
+  gap: 24px;
+}
+
+app-product-detail .detail-status {
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 22px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+app-product-detail .detail-status:not(.is-draft) {
+  background: #f6f9fe;
+  color: #3269a9;
+}
+
+app-product-detail .detail-status::before {
+  width: 6px;
+  height: 6px;
+}

@@ -144,3 +144,40 @@ app-project-editor .wizard__label {
   max-width: 84px;
   line-height: 1.35;
 }
+
+app-project-editor .identity-grid .uploader {
+  box-sizing: border-box;
+  min-height: 112px;
+  padding: 8px;
+  gap: 12px;
+  border-width: 1px;
+  border-radius: 16px;
+}
+
+app-project-editor .identity-grid .uploader:has(.uploader__preview) {
+  height: 276px;
+  justify-content: flex-start;
+}
+
+app-project-editor .identity-grid .uploader:has(.uploader__preview) .uploader__preview {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  height: 100%;
+  border-radius: 12px;
+}
+
+app-project-editor .identity-grid .uploader:has(.uploader__preview) > span,
+app-project-editor .identity-grid .uploader:has(.uploader__preview) > small {
+  display: none;
+}
+
+app-project-editor .editor-section > .editor-section__head {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+app-project-editor .editor-section > .editor-section__head .icon-badge {
+  order: -1;
+  flex: none;
+}

@@ -3,12 +3,15 @@ import {
   Component,
   DestroyRef,
   computed,
+  viewChild,
   effect,
   inject,
   input,
   signal,
   untracked,
 } from '@angular/core';
+import { AuthService } from '../../../../core/auth/auth.service';
+import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
@@ -113,6 +116,7 @@ import {
 @Component({
   selector: 'app-project-editor',
   imports: [
+    ConfirmDialog,
     EditorShell,
     InfoStep,
     ChallengesStep,
@@ -129,6 +133,8 @@ export class ProjectEditor {
   private readonly api = inject(ProjectsService);
   private readonly objectUrls = inject(ObjectUrls);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
+  private readonly confirm = viewChild.required(ConfirmDialog);
   private readonly route = inject(ActivatedRoute);
   private readonly messages = inject(MessageService);
   private readonly destroyRef = inject(DestroyRef);
@@ -168,6 +174,44 @@ export class ProjectEditor {
     this.route.data.pipe(map((data) => (data['mode'] === 'edit' ? 'edit' : 'create'))),
     { initialValue: this.route.snapshot.data['mode'] === 'edit' ? 'edit' : 'create' },
   );
+  readonly canDelete = computed(() => {
+    const session = this.auth.session();
+    return (
+      this.mode() === 'edit' &&
+      !!session?.profileLoaded &&
+      this.auth.hasPermission('projects.delete')
+    );
+  });
+
+  async remove(): Promise<void> {
+    const id = this.id();
+    if (this.mode() !== 'edit' || !id || this.saving()) {
+      return;
+    }
+    const accepted = await this.confirm().ask({
+      title: this.copy('project.deleteTitle'),
+      message: this.copy('project.deleteMessage'),
+      confirmLabel: this.copy('about.delete'),
+      cancelLabel: this.copy('common.cancel'),
+      danger: true,
+    });
+    if (!accepted) {
+      return;
+    }
+    this.api
+      .remove(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.messages.add({ severity: 'success', summary: this.copy('project.deleted') });
+          void this.router.navigate(['/projects']);
+        },
+        error: () => {
+          this.messages.add({ severity: 'error', summary: this.copy('common.error') });
+        },
+      });
+  }
+
   readonly stepId = computed(() => PROJECT_STEPS[this.step()].id);
   readonly wizardSteps = computed(() =>
     this.steps.map((item) => ({
@@ -181,8 +225,6 @@ export class ProjectEditor {
     publish: this.copy('project.publish'),
     unpublish: this.copy('project.unpublish'),
     save: this.copy(this.mode() === 'edit' ? 'common.saveChanges' : 'common.save'),
-    // Figma edit header: visual-only. No remove/undo handler is bound in this editor, so these
-    // two buttons are shown but do nothing (no logic, API or workflow behind them yet).
     remove: this.copy('about.delete'),
     undo: this.copy('project.undo'),
     next: this.copy('project.next'),

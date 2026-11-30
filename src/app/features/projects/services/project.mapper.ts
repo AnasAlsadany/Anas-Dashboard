@@ -55,7 +55,10 @@ function sharedMedia(file: FileObject | null | undefined): LocalizedMedia {
   return { ar: media, en: { ...media } };
 }
 
-type LocalizedFileInput = { ar?: FileObject | null; en?: FileObject | null };
+interface LocalizedFileInput {
+  ar?: FileObject | null;
+  en?: FileObject | null;
+}
 
 /** A plain file counts as the Arabic file; {ar, en} keeps each language apart. */
 function localizedMedia(value: FileObject | LocalizedFileInput | null | undefined): LocalizedMedia {

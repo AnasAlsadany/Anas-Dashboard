@@ -50,7 +50,7 @@
         [active]="tab('integrations', editor.draft().integrations.length) === index"
         (selected)="selectTab('integrations', index)"
         [invalid]="!!(editor.integrationImageError(index))"
-        [showFields]="editor.mode() === 'edit'"
+        [showFields]="false"
         [label]="editor.copy('product.toolItem') + ' ' + (index + 1)"
         [title]="editor.text(item.title)"
         [titleLabel]="editor.copy('product.featureTitle')"

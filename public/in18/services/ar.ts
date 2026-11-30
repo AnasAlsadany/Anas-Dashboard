@@ -18,6 +18,8 @@ export const ar: { [K in keyof typeof en]: string } = {
   'service.notFound': 'تعذر العثور على هذه الخدمة.',
   'service.back': 'العودة إلى الخدمات',
   'service.saveDraft': 'حفظ كمسودة',
+  'service.undo': 'تراجع',
+  'service.saveChanges': 'حفظ التعديلات',
   'service.publish': 'نشر',
   'service.unpublish': 'إلغاء النشر',
   'service.next': 'التالي',

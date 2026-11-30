@@ -28,14 +28,32 @@
       >
         <div class="identity-grid">
           @for (image of button.images; track image.id; let imageIndex = $index) {
-            <div class="field">
-              <span class="field__label"
+            <div class="field gallery-tile">
+              <div class="gallery-tile__actions">
+                <button
+                  type="button"
+                  class="gallery-tile__remove"
+                  [attr.aria-label]="editor.copy('project.galleryDeleteTitle')"
+                  (click)="editor.clearIdentityButtonImage(buttonIndex, imageIndex)"
+                >
+                  <i class="pi pi-trash" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  class="gallery-tile__download"
+                  [attr.aria-label]="editor.copy('project.galleryDownload')"
+                  (click)="editor.downloadIdentityImage(buttonIndex, imageIndex)"
+                >
+                  <i class="pi pi-download" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span class="field__label gallery-tile__label"
                 >{{ editor.copy('project.identityImage') }} {{ imageIndex + 1 }}</span
               >
               <app-product-upload
                 [keyPrefix]="uploadPrefix"
                 [locale]="editor.locale()"
-                [actions]="true"
+                [actions]="false"
                 [clearable]="true"
                 [name]="image.image[editor.locale()].imageName"
                 [url]="image.image[editor.locale()].imageUrl"

@@ -106,14 +106,6 @@
             >
             <button
               type="button"
-              class="gallery-tile__download"
-              [attr.aria-label]="editor.copy('project.galleryDownload')"
-              (click)="editor.downloadGallery(index)"
-            >
-              <i class="pi pi-download" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
               class="feature-card__remove gallery-tile__remove"
               [disabled]="editor.draft().gallery.length === 1 || editor.saving()"
               [attr.aria-label]="editor.copy('project.deleteTitle')"
@@ -121,11 +113,19 @@
             >
               <i class="pi pi-trash" aria-hidden="true"></i>
             </button>
+            <button
+              type="button"
+              class="gallery-tile__download"
+              [attr.aria-label]="editor.copy('project.galleryDownload')"
+              (click)="editor.downloadGallery(index)"
+            >
+              <i class="pi pi-download" aria-hidden="true"></i>
+            </button>
           </div>
           <app-product-upload
             [keyPrefix]="uploadPrefix"
             [locale]="editor.locale()"
-            [actions]="true"
+            [actions]="false"
             [clearable]="true"
             [name]="image.image[editor.locale()].imageName"
             [url]="image.image[editor.locale()].imageUrl"

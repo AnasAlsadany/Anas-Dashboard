@@ -638,11 +638,40 @@ export class ProjectEditor {
     console.log('[TODO gallery-download] no backend call yet', { index, imageId: image?.id });
   }
 
+  // Display only: no download backend exists yet, so this only logs.
+  downloadIdentityImage(buttonIndex: number, imageIndex: number): void {
+    console.log('[TODO identity-download] no backend call yet', { buttonIndex, imageIndex });
+  }
+
   keywordChips(): string[] {
     return readLocale(this.draft().seo.keywords, this.locale())
       .split(/[,،]/)
       .map((part) => part.trim())
       .filter(Boolean);
+  }
+
+  keywordKey(event: Event): void {
+    const key = (event as KeyboardEvent).key;
+    if (key === ',' || key === '،') {
+      event.preventDefault();
+      this.addKeywords(event);
+    }
+  }
+
+  addKeywords(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const added = input.value
+      .split(/[,،]/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    input.value = '';
+    if (!added.length) {
+      return;
+    }
+    const language = this.locale();
+    const next = [...this.keywordChips(), ...added].join(', ');
+    this.draft.update((current) => draftSetSeo(current, 'keywords', language, next));
+    this.dropServerErrorPrefix(`meta_keywords.${language}`);
   }
 
   removeKeyword(index: number): void {

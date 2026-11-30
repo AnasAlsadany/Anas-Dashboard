@@ -462,8 +462,8 @@ app-project-editor:not(.project-editor--create)
   display: none;
 }
 
-// Narrow screens: tabs keep their own width and the strip scrolls, so labels never overlap.
-@media (max-width: 767px) {
+// Below 1100px: tabs keep their own width and the strip scrolls, so labels never overlap.
+@media (max-width: 1099px) {
   app-project-detail app-page-tabs .p-tab,
   app-project-editor app-page-tabs .p-tab {
     flex: 0 0 auto;

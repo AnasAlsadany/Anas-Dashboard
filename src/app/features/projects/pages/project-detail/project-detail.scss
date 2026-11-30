@@ -130,6 +130,12 @@
   aspect-ratio: 16 / 9;
 }
 
+@media (max-width: 800px) {
+  .project-detail__gallery--row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .project-detail__gallery:not(.project-detail__gallery--row) .detail-tile img,
 .project-detail__identity .detail-tile img {
   box-sizing: border-box;

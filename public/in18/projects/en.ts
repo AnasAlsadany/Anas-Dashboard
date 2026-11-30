@@ -154,8 +154,9 @@ export const en = {
   'project.page.statLabelPh': 'Enter The Title',
   'project.page.statValue': 'Answer',
   'project.page.statValuePh': 'Enter The Answer',
-  'project.page.deleteStatTitle': 'Delete Number',
-  'project.page.deleteStatMessage': 'Do You Want To Delete This Number?',
+  'project.page.deleteStatTitle': 'Delete item “{name}”',
+  'project.page.deleteStatMessage':
+    'Are you sure you want to delete the item “{name}” from {section}? It will be permanently removed from the section.',
   'project.page.statSaved': 'Numbers Saved',
   'project.page.statDeleted': 'Number Deleted',
 } as const;

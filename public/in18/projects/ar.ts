@@ -156,8 +156,9 @@ export const ar: { [K in keyof typeof en]: string } = {
   'project.page.statLabelPh': 'اكتب العنوان',
   'project.page.statValue': 'الجواب',
   'project.page.statValuePh': 'اكتب الجواب',
-  'project.page.deleteStatTitle': 'حذف الرقم',
-  'project.page.deleteStatMessage': 'هل تريد حذف هذا الرقم؟',
+  'project.page.deleteStatTitle': 'حذف عنصر “{name}”',
+  'project.page.deleteStatMessage':
+    'هل أنت متأكد من حذف عنصر “{name}” من {section}؟ سيتم حذفه من القسم بشكل نهائي.',
   'project.page.statSaved': 'تم حفظ الأرقام',
   'project.page.statDeleted': 'تم حذف الرقم',
 };

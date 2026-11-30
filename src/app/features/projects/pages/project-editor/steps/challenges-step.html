@@ -1,11 +1,13 @@
-<section class="editor-section editor-section--soft">
+<section class="editor-section editor-section--tabs">
   <header class="editor-section__head">
-    <h2>{{ editor.copy('project.challenges') }}</h2>
     <span class="icon-badge" aria-hidden="true"><i class="pi pi-exclamation-circle"></i></span>
+    <h2>{{ editor.copy('project.challenges') }}</h2>
   </header>
   <div class="editor-section__body">
     @for (item of editor.draft().challenges; track item.id; let index = $index) {
       <app-feature-card
+        [active]="tab('challenges', editor.draft().challenges.length) === index"
+        (selected)="selectTab('challenges', index)"
         [label]="editor.copy('project.challengeItem') + ' ' + (index + 1)"
         [title]="editor.text(item.title)"
         [titleLabel]="editor.copy('project.challengeTitle')"
@@ -24,19 +26,24 @@
         [actions]="true"
         [removeDisabled]="editor.draft().challenges.length === 1"
         [removeLabel]="editor.copy('project.deleteTitle')"
-        removeIcon="pi-times"
         (titleChange)="editor.setPoint('challenges', index, 'title', $event)"
         (bodyChange)="editor.setPoint('challenges', index, 'body', $event)"
         (imageChange)="editor.setPointImage('challenges', index, $event)"
         (imageCleared)="editor.clearPointImage('challenges', index)"
-        (removed)="editor.removePoint('challenges', index)"
+        (removed)="editor.removePoint('challenges', index); selectTab('challenges', index - 1)"
       />
     }
+    <button
+      type="button"
+      class="add-row"
+      (click)="
+        editor.addPoint('challenges'); selectTab('challenges', editor.draft().challenges.length)
+      "
+    >
+      <span class="add-row__mark" aria-hidden="true"><i class="pi pi-plus"></i></span>
+      {{ editor.copy('project.addChallenge') }}
+    </button>
   </div>
-  <button type="button" class="add-row" (click)="editor.addPoint('challenges')">
-    <span class="add-row__mark" aria-hidden="true"><i class="pi pi-plus"></i></span>
-    {{ editor.copy('project.addChallenge') }}
-  </button>
 </section>
 
 <section class="editor-section editor-section--soft">

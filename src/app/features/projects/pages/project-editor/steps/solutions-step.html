@@ -1,13 +1,15 @@
 <div class="editor-layout">
   <div class="editor-layout__main">
-    <section class="editor-section editor-section--soft">
+    <section class="editor-section editor-section--tabs">
       <header class="editor-section__head">
-        <h2>{{ editor.copy('project.solutions') }}</h2>
         <span class="icon-badge" aria-hidden="true"><i class="pi pi-check-circle"></i></span>
+        <h2>{{ editor.copy('project.solutions') }}</h2>
       </header>
       <div class="editor-section__body">
         @for (item of editor.draft().solutions; track item.id; let index = $index) {
           <app-feature-card
+            [active]="tab('solutions', editor.draft().solutions.length) === index"
+            (selected)="selectTab('solutions', index)"
             [label]="editor.copy('project.solutionItem') + ' ' + (index + 1)"
             [title]="editor.text(item.title)"
             [titleLabel]="editor.copy('project.solutionTitle')"
@@ -26,15 +28,20 @@
             [clearable]="true"
             [removeDisabled]="editor.draft().solutions.length === 1"
             [removeLabel]="editor.copy('project.deleteTitle')"
-            removeIcon="pi-times"
             (titleChange)="editor.setPoint('solutions', index, 'title', $event)"
             (bodyChange)="editor.setPoint('solutions', index, 'body', $event)"
             (imageChange)="editor.setPointImage('solutions', index, $event)"
             (imageCleared)="editor.clearPointImage('solutions', index)"
-            (removed)="editor.removePoint('solutions', index)"
+            (removed)="editor.removePoint('solutions', index); selectTab('solutions', index - 1)"
           />
         }
-        <button type="button" class="add-row" (click)="editor.addPoint('solutions')">
+        <button
+          type="button"
+          class="add-row"
+          (click)="
+            editor.addPoint('solutions'); selectTab('solutions', editor.draft().solutions.length)
+          "
+        >
           <span class="add-row__mark" aria-hidden="true"><i class="pi pi-plus"></i></span>
           {{ editor.copy('project.addSolution') }}
         </button>

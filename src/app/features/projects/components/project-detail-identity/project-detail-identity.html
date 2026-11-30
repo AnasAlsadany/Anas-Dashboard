@@ -57,10 +57,18 @@
               <span class="detail-tile">
                 <img [src]="url" [alt]="text(button.title)" />
                 <span class="detail-tile__actions">
-                  <button type="button" class="detail-tile__btn is-danger" (click)="tileAction('delete', image.id)">
+                  <button
+                    type="button"
+                    class="detail-tile__btn is-danger"
+                    (click)="tileAction('delete', image.id)"
+                  >
                     <i class="pi pi-trash" aria-hidden="true"></i>
                   </button>
-                  <button type="button" class="detail-tile__btn" (click)="tileAction('download', image.id)">
+                  <button
+                    type="button"
+                    class="detail-tile__btn"
+                    (click)="tileAction('download', image.id)"
+                  >
                     <i class="pi pi-download" aria-hidden="true"></i>
                   </button>
                 </span>

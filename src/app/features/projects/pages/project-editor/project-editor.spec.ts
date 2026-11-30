@@ -312,8 +312,8 @@ describe('ProjectEditor', () => {
 
     const add = root.querySelector<HTMLButtonElement>('.editor-section--identity .add-row');
     expect(add?.textContent?.trim()).toBe('إضافة زر آخر');
-    expect(add?.firstChild?.nodeType).toBe(Node.TEXT_NODE);
-    expect(add?.lastElementChild?.classList.contains('add-row__mark')).toBe(true);
+    expect((add?.firstElementChild as HTMLElement | null)?.classList.contains('add-row__mark')).toBe(true);
+    expect(add?.lastChild?.nodeType).toBe(Node.TEXT_NODE);
     add?.click();
     fixture.detectChanges();
 

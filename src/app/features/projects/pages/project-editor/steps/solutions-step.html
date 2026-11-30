@@ -56,16 +56,19 @@
         <span class="icon-badge" aria-hidden="true"><i class="pi pi-images"></i></span>
       </header>
       <div class="editor-section__body">
-        <app-product-upload
-          [keyPrefix]="uploadPrefix"
-          [locale]="editor.locale()"
-          [actions]="false"
-          [clearable]="true"
-          [name]="editor.draft().solutionsImage.image[editor.locale()].imageName"
-          [url]="editor.draft().solutionsImage.image[editor.locale()].imageUrl"
-          (picked)="editor.setSolutionsImage($event)"
-          (cleared)="editor.clearSolutionsImage()"
-        />
+        <div class="field">
+          <span class="field__label">{{ editor.copy('project.uploadLabel') }}</span>
+          <app-product-upload
+            [keyPrefix]="uploadPrefix"
+            [locale]="editor.locale()"
+            [actions]="false"
+            [clearable]="true"
+            [name]="editor.draft().solutionsImage.image[editor.locale()].imageName"
+            [url]="editor.draft().solutionsImage.image[editor.locale()].imageUrl"
+            (picked)="editor.setSolutionsImage($event)"
+            (cleared)="editor.clearSolutionsImage()"
+          />
+        </div>
         <label class="field">
           <span class="field__label">{{ editor.copy('project.imageTitle') }}</span>
           <input

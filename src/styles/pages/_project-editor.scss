@@ -181,3 +181,50 @@ app-project-editor .editor-section > .editor-section__head .icon-badge {
   order: -1;
   flex: none;
 }
+
+app-project-editor .editor-layout__side .editor-section--cover .editor-section__body {
+  width: 100%;
+}
+
+app-project-editor .editor-layout__side .editor-section--cover .uploader {
+  box-sizing: border-box;
+  min-height: 176px;
+  padding: 8px;
+  gap: 12px;
+  border-radius: 16px;
+}
+
+app-project-editor .gallery-grid .uploader {
+  box-sizing: border-box;
+  min-height: 170px;
+  padding: 8px;
+  gap: 12px;
+  border-radius: 16px;
+}
+
+app-project-editor .editor-layout__side .editor-section--cover .uploader:has(.uploader__preview),
+app-project-editor .gallery-grid .uploader:has(.uploader__preview) {
+  height: 176px;
+  justify-content: flex-start;
+}
+
+app-project-editor .gallery-grid .uploader:has(.uploader__preview) {
+  height: 170px;
+}
+
+app-project-editor .editor-layout__side .editor-section--cover .uploader:has(.uploader__preview) .uploader__preview,
+app-project-editor .gallery-grid .uploader:has(.uploader__preview) .uploader__preview {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  height: 100%;
+  border-radius: 12px;
+}
+
+app-project-editor .editor-layout__side .editor-section--cover .uploader:has(.uploader__preview) > span,
+app-project-editor .editor-layout__side .editor-section--cover .uploader:has(.uploader__preview) > small,
+app-project-editor .gallery-grid .uploader:has(.uploader__preview) > span,
+app-project-editor .gallery-grid .uploader:has(.uploader__preview) > small {
+  display: none;
+}

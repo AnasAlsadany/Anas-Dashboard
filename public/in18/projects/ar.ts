@@ -13,6 +13,8 @@ export const ar: { [K in keyof typeof en]: string } = {
   'project.featureAction': 'تميز المشروع',
   'project.featureMessage': 'سيتم تمييز هذا المشروع ليظهر ضمن قسم المشاريع المميزة في الموقع، مما يساعد الزوار على الوصول إليه بسهولة.',
   'project.galleryDownload': 'تنزيل الصورة',
+  'project.galleryDeleteTitle': 'حذف الصورة',
+  'project.galleryDeleteMessage': 'هل أنت متأكد من حذف هذه الصورة من المشروع بشكل نهائي؟',
   'project.editAction': 'تعديل',
   'project.deleteTitle': 'حذف المشروع',
   'project.deleteMessage': 'هل تريد حذف هذا المشروع؟',

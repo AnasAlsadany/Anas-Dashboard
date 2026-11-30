@@ -11,6 +11,8 @@ export const en = {
   'project.featureAction': 'Feature Project',
   'project.featureMessage': 'This project will be featured in the featured projects section of the website, helping visitors reach it easily.',
   'project.galleryDownload': 'Download Image',
+  'project.galleryDeleteTitle': 'Delete Image',
+  'project.galleryDeleteMessage': 'Are you sure you want to permanently delete this image from the project?',
   'project.editAction': 'Edit',
   'project.deleteTitle': 'Delete Project',
   'project.deleteMessage': 'Do You Want To Delete This Project?',

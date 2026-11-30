@@ -568,6 +568,19 @@ export class ProjectEditor {
     this.draft.update((current) => draftAddGallery(current));
   }
 
+  async confirmRemoveGallery(index: number): Promise<void> {
+    const accepted = await this.confirm().ask({
+      title: this.copy('project.galleryDeleteTitle'),
+      message: this.copy('project.galleryDeleteMessage'),
+      confirmLabel: this.copy('about.delete'),
+      cancelLabel: this.copy('common.cancel'),
+      danger: true,
+    });
+    if (accepted) {
+      this.removeGallery(index);
+    }
+  }
+
   removeGallery(index: number): void {
     this.draft.update((current) => draftRemoveGallery(current, index));
   }

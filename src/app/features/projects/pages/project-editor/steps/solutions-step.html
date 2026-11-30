@@ -117,7 +117,7 @@
               class="feature-card__remove gallery-tile__remove"
               [disabled]="editor.draft().gallery.length === 1 || editor.saving()"
               [attr.aria-label]="editor.copy('project.deleteTitle')"
-              (click)="editor.removeGallery(index)"
+              (click)="editor.confirmRemoveGallery(index)"
             >
               <i class="pi pi-trash" aria-hidden="true"></i>
             </button>

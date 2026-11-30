@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { MessageService } from 'primeng/api';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 import { authSession } from '../../../../core/auth/auth-session.fixture';
 import { AuthService } from '../../../../core/auth/auth.service';
@@ -409,5 +409,28 @@ describe('ProjectDetailPage', () => {
     const fixture = await render('missing-project');
     const root: HTMLElement = fixture.nativeElement;
     expect(root.textContent).toContain('لم يتم العثور على هذا المشروع');
+  });
+  it('shows an error state with retry when the request fails, then recovers', async () => {
+    let calls = 0;
+    const api = {
+      get: () => {
+        calls += 1;
+        return calls === 1
+          ? throwError(() => new Error('boom'))
+          : of({ ...blankProject(), id: 'wasly', name: localeText('وصلني', 'Wasly') });
+      },
+    } as unknown as Pick<ProjectsService, 'get'>;
+    const fixture = await render('wasly', api);
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('app-state-view')).not.toBeNull();
+    expect(root.querySelector('app-page-tabs')).toBeNull();
+    const retry = [...root.querySelectorAll('button')].find((item) =>
+      item.textContent?.includes('إعادة المحاولة'),
+    );
+    expect(retry).toBeTruthy();
+    (retry as HTMLElement).click();
+    await settle(fixture);
+    expect(calls).toBe(2);
+    expect(root.querySelector('app-page-tabs')).not.toBeNull();
   });
 });

@@ -4,16 +4,19 @@ import {
   DestroyRef,
   inject,
   input,
+  computed,
   signal,
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { MessageService } from 'primeng/api';
-import { switchMap } from 'rxjs';
+import { catchError, map, of, switchMap } from 'rxjs';
 
+import { loadFailureStatus } from '../../../../core/http/api-error';
 import { BreadcrumbService } from '../../../../core/services/breadcrumb.service';
 import { LanguageService } from '../../../../core/services/language.service';
+import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { PageTabs, type PageTab } from '../../../../shared/components/page-tabs/page-tabs';
@@ -55,7 +58,10 @@ export class ProjectDetailPage {
   readonly lang = inject(LanguageService);
   readonly id = input.required<string>();
   readonly item = signal<Project | null>(null);
-  readonly status = signal<'loading' | 'ready' | 'missing'>('loading');
+  readonly status = signal<'loading' | 'ready' | 'missing' | 'error' | 'offline'>('loading');
+  private readonly network = inject(NetworkStatusService);
+  private readonly attempt = signal(0);
+  private readonly request = computed(() => ({ id: this.id(), attempt: this.attempt() }));
   readonly tab = signal<string>(PROJECT_STEPS[0].id);
   readonly tabs: readonly PageTab[] = PROJECT_STEPS.map(({ id, labelKey }) => ({
     id,
@@ -63,18 +69,26 @@ export class ProjectDetailPage {
   }));
 
   constructor() {
-    toObservable(this.id)
+    toObservable(this.request)
       .pipe(
-        switchMap((id) => {
+        switchMap(({ id }) => {
           this.status.set('loading');
           this.tab.set(PROJECT_STEPS[0].id);
-          return this.api.get(id);
+          return this.api.get(id).pipe(
+            map((project) => ({ project, failure: null as 'error' | 'offline' | null })),
+            catchError((error: unknown) =>
+              of({
+                project: null as Project | null,
+                failure: loadFailureStatus(error, this.network.online()),
+              }),
+            ),
+          );
         }),
         takeUntilDestroyed(),
       )
-      .subscribe((project) => {
+      .subscribe(({ project, failure }) => {
         this.item.set(project);
-        this.status.set(project ? 'ready' : 'missing');
+        this.status.set(failure ?? (project ? 'ready' : 'missing'));
         if (project) {
           this.breadcrumbs.setLabel(this.router.url.split('?')[0], this.title(project));
         }
@@ -82,6 +96,10 @@ export class ProjectDetailPage {
     this.destroyRef.onDestroy(() => {
       this.breadcrumbs.clearLabel(this.router.url.split('?')[0]);
     });
+  }
+
+  protected retry(): void {
+    this.attempt.update((value) => value + 1);
   }
 
   protected title(project: Project): string {

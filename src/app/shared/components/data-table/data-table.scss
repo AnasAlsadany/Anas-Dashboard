@@ -260,6 +260,7 @@
 }
 
 .app-data-table-menu.p-popover {
+  margin-block-start: 6px; /* Figma: menu sits 6px below the button */
   border: 1px solid #edeeee;
   border-radius: 16px;
   background: #fff;

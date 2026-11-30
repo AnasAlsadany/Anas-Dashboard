@@ -97,32 +97,44 @@
     <span class="icon-badge" aria-hidden="true"><i class="pi pi-images"></i></span>
   </header>
   <div class="editor-section__body">
-    @for (image of editor.draft().gallery; track image.id; let index = $index) {
-      <div class="field">
-        <div class="soft-item__head">
-          <span class="field__label">{{ editor.copy('project.galleryItem') }} {{ index + 1 }}</span>
-          <button
-            type="button"
-            class="feature-card__remove"
-            [disabled]="editor.draft().gallery.length === 1 || editor.saving()"
-            [attr.aria-label]="editor.copy('project.deleteTitle')"
-            (click)="editor.removeGallery(index)"
-          >
-            <i class="pi pi-times" aria-hidden="true"></i>
-          </button>
+    <div class="gallery-grid">
+      @for (image of editor.draft().gallery; track image.id; let index = $index) {
+        <div class="field gallery-tile">
+          <div class="soft-item__head gallery-tile__actions">
+            <span class="field__label gallery-tile__label"
+              >{{ editor.copy('project.galleryItem') }} {{ index + 1 }}</span
+            >
+            <button
+              type="button"
+              class="gallery-tile__download"
+              [attr.aria-label]="editor.copy('project.galleryDownload')"
+              (click)="editor.downloadGallery(index)"
+            >
+              <i class="pi pi-download" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="feature-card__remove gallery-tile__remove"
+              [disabled]="editor.draft().gallery.length === 1 || editor.saving()"
+              [attr.aria-label]="editor.copy('project.deleteTitle')"
+              (click)="editor.removeGallery(index)"
+            >
+              <i class="pi pi-trash" aria-hidden="true"></i>
+            </button>
+          </div>
+          <app-product-upload
+            [keyPrefix]="uploadPrefix"
+            [locale]="editor.locale()"
+            [actions]="true"
+            [clearable]="true"
+            [name]="image.image[editor.locale()].imageName"
+            [url]="image.image[editor.locale()].imageUrl"
+            (picked)="editor.setGalleryImage(index, $event)"
+            (cleared)="editor.clearGalleryImage(index)"
+          />
         </div>
-        <app-product-upload
-          [keyPrefix]="uploadPrefix"
-          [locale]="editor.locale()"
-          [actions]="true"
-          [clearable]="true"
-          [name]="image.image[editor.locale()].imageName"
-          [url]="image.image[editor.locale()].imageUrl"
-          (picked)="editor.setGalleryImage(index, $event)"
-          (cleared)="editor.clearGalleryImage(index)"
-        />
-      </div>
-    }
+      }
+    </div>
   </div>
   <button type="button" class="add-row" (click)="editor.addGallery()">
     <span class="add-row__mark" aria-hidden="true"><i class="pi pi-plus"></i></span>

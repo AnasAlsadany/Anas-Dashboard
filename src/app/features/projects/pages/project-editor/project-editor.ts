@@ -619,6 +619,28 @@ export class ProjectEditor {
     );
   }
 
+  // Display only: no download backend exists yet, so this only logs.
+  downloadGallery(index: number): void {
+    const image = this.draft().gallery[index];
+    console.log('[TODO gallery-download] no backend call yet', { index, imageId: image?.id });
+  }
+
+  keywordChips(): string[] {
+    return readLocale(this.draft().seo.keywords, this.locale())
+      .split(/[,،]/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+
+  removeKeyword(index: number): void {
+    const language = this.locale();
+    const next = this.keywordChips()
+      .filter((_, at) => at !== index)
+      .join(', ');
+    this.draft.update((current) => draftSetSeo(current, 'keywords', language, next));
+    this.dropServerErrorPrefix(`meta_keywords.${language}`);
+  }
+
   setSeo(field: keyof Project['seo'], event: Event): void {
     const value = this.read(event);
     if (value === undefined) {

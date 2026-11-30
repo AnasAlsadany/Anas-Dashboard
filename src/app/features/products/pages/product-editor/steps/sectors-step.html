@@ -70,6 +70,7 @@
     @for (item of editor.draft().challenges; track item.id; let index = $index) {
       <div class="soft-item">
         <app-feature-card
+          [hideBand]="true"
           [label]="editor.copy('product.challenges') + ' ' + (index + 1)"
           [title]="editor.text(item.title)"
           [titleLabel]="editor.copy('product.challengeTitle')"

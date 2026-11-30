@@ -41,6 +41,8 @@ export class FeatureCard {
   readonly showIcon = input(true);
   /** Image-only cards (Figma tool tabs) hide the title and body fields. */
   readonly showFields = input(true);
+  /** Cards with no per-item label band in Figma (products challenges) hide the tab header. */
+  readonly hideBand = input(false);
   readonly removeDisabled = input(false);
   readonly removeLabel = input('');
   readonly removeIcon = input('pi-trash');

@@ -234,6 +234,7 @@ export const routes: Routes = [
               mode: 'create',
               titleKey: 'product.add',
               breadcrumb: 'product.add',
+              breadcrumbParent: 'product.manage',
             },
           },
           {
@@ -248,6 +249,7 @@ export const routes: Routes = [
               mode: 'edit',
               titleKey: 'product.edit',
               breadcrumb: 'product.edit',
+              breadcrumbParent: 'product.manage',
             },
           },
           {

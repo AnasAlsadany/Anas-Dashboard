@@ -174,13 +174,18 @@
   color: var(--app-danger);
 }
 
-.editor-section.editor-section--soft:not(.editor-section--sectors):not(.editor-section--tabs) > .editor-section__body > .field > .feature-card__remove {
+.editor-section.editor-section--soft:not(.editor-section--sectors):not(.editor-section--tabs)
+  > .editor-section__body
+  > .field
+  > .feature-card__remove {
   position: absolute;
   top: 10px;
   left: 10px;
 }
 
-.editor-section--soft:not(.editor-section--sectors):not(.editor-section--tabs) > .editor-section__body > .feature-card__tab {
+.editor-section--soft:not(.editor-section--sectors):not(.editor-section--tabs)
+  > .editor-section__body
+  > .feature-card__tab {
   display: none;
 }
 
@@ -196,7 +201,9 @@
   background: transparent;
 }
 
-.editor-section--soft:not(.editor-section--sectors):not(.editor-section--tabs) .feature-card__tab > span {
+.editor-section--soft:not(.editor-section--sectors):not(.editor-section--tabs)
+  .feature-card__tab
+  > span {
   position: absolute;
   width: 1px;
   height: 1px;

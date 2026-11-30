@@ -109,7 +109,9 @@ describe('ProjectDetailPage', () => {
     openTab(fixture, 'التحديات');
     expect(root.textContent).toContain('أبرز تحديات المشروع');
     expect(root.textContent).toContain('تعقيد التكامل');
-    expect(root.querySelector('.challenge-grid .pi-share-alt, .detail-tabs__media .pi-share-alt')).not.toBeNull();
+    expect(
+      root.querySelector('.challenge-grid .pi-share-alt, .detail-tabs__media .pi-share-alt'),
+    ).not.toBeNull();
     expect(root.textContent).toContain('التكامل الرقمي');
     const tool = root.querySelector('.project-detail__tool img') as HTMLImageElement | null;
     expect(tool?.getAttribute('src')).toBeTruthy();
@@ -174,30 +176,36 @@ describe('ProjectDetailPage', () => {
     const fixture = await render('visuals', { get: () => of(project) });
     const root: HTMLElement = fixture.nativeElement;
 
-    const aboutThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img')].find(
-      (image) => image.getAttribute('src') === '/images/about-card.png',
-    );
+    const aboutThumb = [
+      ...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img'),
+    ].find((image) => image.getAttribute('src') === '/images/about-card.png');
     expect(aboutThumb).toBeTruthy();
     expect(root.textContent).toContain('بطاقة بصورة');
 
     openTab(fixture, 'خصائص المشروع');
-    expect(root.querySelector('.challenge-grid .pi-bolt, .detail-tabs__media .pi-bolt')).not.toBeNull();
+    expect(
+      root.querySelector('.challenge-grid .pi-bolt, .detail-tabs__media .pi-bolt'),
+    ).not.toBeNull();
     expect(root.textContent).toContain('ميزة بأيقونة');
 
     openTab(fixture, 'النتائج المحققة');
-    const resultThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img')].find(
-      (image) => image.getAttribute('src') === '/images/result.png',
-    );
+    const resultThumb = [
+      ...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img'),
+    ].find((image) => image.getAttribute('src') === '/images/result.png');
     expect(resultThumb).toBeTruthy();
 
     openTab(fixture, 'التحديات');
-    expect(root.querySelector('.challenge-grid .pi-exclamation-triangle, .detail-tabs__media .pi-exclamation-triangle')).not.toBeNull();
+    expect(
+      root.querySelector(
+        '.challenge-grid .pi-exclamation-triangle, .detail-tabs__media .pi-exclamation-triangle',
+      ),
+    ).not.toBeNull();
     expect(root.textContent).toContain('تحدي محفوظ');
 
     openTab(fixture, 'الحلول ومعرض');
-    const solutionThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img')].find(
-      (image) => image.getAttribute('src') === '/images/solution.png',
-    );
+    const solutionThumb = [
+      ...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img'),
+    ].find((image) => image.getAttribute('src') === '/images/solution.png');
     expect(solutionThumb).toBeTruthy();
     expect(root.textContent).toContain('حل محفوظ');
   });

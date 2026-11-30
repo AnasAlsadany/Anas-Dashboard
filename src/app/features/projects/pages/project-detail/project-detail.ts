@@ -115,7 +115,9 @@ export class ProjectDetailPage {
     });
     if (accepted) {
       this.featured.set(true);
-      console.log('[TODO feature-project] confirmed, no backend call yet', { projectId: project.id });
+      console.log('[TODO feature-project] confirmed, no backend call yet', {
+        projectId: project.id,
+      });
     }
   }
 

@@ -74,6 +74,7 @@ export const en = {
   'product.addBlock': 'Add Another Block',
   'product.value': 'Value',
   'product.sectors': 'Target Sectors',
+  'product.sectorItem': 'Sector',
   'product.sectorImage': 'Upload Sector Image',
   'product.sectorImageArRequired': 'Arabic Sector Image Is Required.',
   'product.addSector': 'Add A Sector',

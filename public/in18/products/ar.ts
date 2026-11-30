@@ -76,6 +76,7 @@ export const ar: { [K in keyof typeof en]: string } = {
   'product.addBlock': 'إضافة وصف جديد',
   'product.value': 'قيمة',
   'product.sectors': 'القطاعات المستهدفة',
+  'product.sectorItem': 'قطاع',
   'product.sectorImage': 'رفع صورة القطاع',
   'product.sectorImageArRequired': 'صورة القطاع بالعربية مطلوبة.',
   'product.addSector': 'إضافة قطاع جديد',

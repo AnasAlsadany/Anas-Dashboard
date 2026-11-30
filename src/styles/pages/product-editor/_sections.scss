@@ -174,17 +174,17 @@
   color: var(--app-danger);
 }
 
-.editor-section.editor-section--soft > .editor-section__body > .field > .feature-card__remove {
+.editor-section.editor-section--soft:not(.editor-section--sectors) > .editor-section__body > .field > .feature-card__remove {
   position: absolute;
   top: 10px;
   left: 10px;
 }
 
-.editor-section--soft > .editor-section__body > .feature-card__tab {
+.editor-section--soft:not(.editor-section--sectors) > .editor-section__body > .feature-card__tab {
   display: none;
 }
 
-.editor-section--soft .feature-card__tab {
+.editor-section--soft:not(.editor-section--sectors) .feature-card__tab {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -196,7 +196,7 @@
   background: transparent;
 }
 
-.editor-section--soft .feature-card__tab > span {
+.editor-section--soft:not(.editor-section--sectors) .feature-card__tab > span {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -204,7 +204,7 @@
   clip: rect(0 0 0 0);
 }
 
-.editor-section--soft .feature-card__body {
+.editor-section--soft:not(.editor-section--sectors) .feature-card__body {
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -452,4 +452,16 @@
 .editor-section .add-row:hover {
   background: #e7f3fc;
   color: #1570b8;
+}
+
+.editor-section.editor-section--soft.editor-section--sectors > .editor-section__body {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-start;
+  gap: 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }

@@ -165,7 +165,8 @@ export const en = {
   'product.viewIcon': 'View The Icon',
   'product.view': 'View',
   'product.deleteTitle': 'Delete Product',
-  'product.deleteMessage': 'Do You Want To Delete This Product?',
+  'product.deleteMessage':
+    'Are you sure you want to delete this product? All of its data, images and features will be permanently deleted.',
   'product.deleted': 'Product Deleted',
   'product.page.subtitle': 'Manage The Products Page Content Shown On The Site.',
   'product.page.why': 'Why CodeTech Products?',

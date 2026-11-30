@@ -167,7 +167,8 @@ export const ar: { [K in keyof typeof en]: string } = {
   'product.viewIcon': 'عرض الأيقونة',
   'product.view': 'عرض',
   'product.deleteTitle': 'حذف المنتج',
-  'product.deleteMessage': 'هل تريد حذف هذا المنتج؟',
+  'product.deleteMessage':
+    'هل أنت متأكد من حذف هذا المنتج؟ سيتم حذف جميع بيانات المنتج والصور والمميزات المرتبطة به بشكل نهائي.',
   'product.deleted': 'تم حذف المنتج',
   'product.page.subtitle': 'إدارة محتوى صفحة المنتجات المعروضة بالموقع.',
   'product.page.why': 'لماذا منتجات كود التقنية؟',

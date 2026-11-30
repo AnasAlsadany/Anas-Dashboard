@@ -295,6 +295,9 @@ export const ar: { [K in keyof typeof en]: string } = {
   'knowledge.categoryDeleted': 'تم حذف التصنيف',
   'knowledge.deleteCategoryTitle': 'حذف التصنيف',
   'knowledge.deleteCategoryMessage': 'سيتم حذف التصنيف نهائيًا ولا يمكن استرجاع بياناته بعد الحذف.',
+  'knowledge.deleteCategoryTitleNamed': 'هل أنت متأكد من حذف التصنيف؟ “{name}”',
+  'knowledge.deleteCategoryMessageNamed':
+    'سيتم حذف التصنيف “{name}” وجميع المقالات المرتبطة به بشكل نهائي، ولا يمكن استعادة البيانات بعد تنفيذ الحذف.',
   'knowledge.categoryInUse': 'هذا التصنيف يحتوي على مقالات. انقلها أو احذفها أولًا.',
   'knowledge.deleteTitle': 'حذف المقال',
   'knowledge.deleteMessage': 'سيتم حذف المقال نهائيًا ولا يمكن استرجاع بياناته بعد الحذف.',

@@ -55,6 +55,57 @@
   line-height: 1.75;
 }
 
+.app-confirm__emphasis {
+  color: #2f6fed;
+  font-weight: 500;
+}
+
+.app-confirm__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #f6f8fc;
+  text-align: start;
+}
+
+.app-confirm__summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-confirm__summary-label {
+  color: #002951;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.app-confirm__summary-row + .app-confirm__summary-row .app-confirm__summary-label {
+  color: #6f8bac;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.app-confirm__summary-chip {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #2f6fed;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.app-confirm__summary-value {
+  color: #002951;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
 p-button.app-confirm__action,
 app-button.app-confirm__action {
   display: block;

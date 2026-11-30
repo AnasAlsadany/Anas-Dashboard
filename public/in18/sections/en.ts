@@ -296,6 +296,9 @@ export const en = {
   'knowledge.deleteCategoryTitle': 'Delete The Category',
   'knowledge.deleteCategoryMessage':
     'The Category Will Be Permanently Deleted, And The Data Cannot Be Recovered After Deletion.',
+  'knowledge.deleteCategoryTitleNamed': 'Are You Sure You Want To Delete The Category? “{name}”',
+  'knowledge.deleteCategoryMessageNamed':
+    'The category “{name}” and all its related articles will be permanently deleted, and the data cannot be restored after deletion.',
   'knowledge.categoryInUse': 'This Category Still Has Articles. Move Or Delete Them First.',
   'knowledge.deleteTitle': 'Delete The Article',
   'knowledge.deleteMessage':

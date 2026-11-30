@@ -404,3 +404,60 @@ app-project-editor .gallery-grid--single .uploader {
   padding: 18px 16px;
   gap: 12px;
 }
+
+/*
+ * Edit frames: cover and thumbnail show the picture at full tile width in its own aspect ratio
+ * (no inner box). Ratios are measured from the Figma edit frame: cover about 349x196 (16:9),
+ * thumbnail about 349x165, at 1440px wide.
+ */
+app-project-editor:not(.project-editor--create)
+  .editor-layout__side
+  :is(.editor-section--cover, .editor-section--thumb)
+  .uploader:has(.uploader__preview) {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+app-project-editor:not(.project-editor--create)
+  .editor-layout__side
+  :is(.editor-section--cover, .editor-section--thumb)
+  .uploader:has(.uploader__preview)
+  .uploader__preview {
+  flex: none;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 12px;
+}
+
+app-project-editor:not(.project-editor--create)
+  .editor-layout__side
+  .editor-section--cover
+  .uploader:has(.uploader__preview)
+  .uploader__preview {
+  aspect-ratio: 349 / 196;
+}
+
+app-project-editor:not(.project-editor--create)
+  .editor-layout__side
+  .editor-section--thumb
+  .uploader:has(.uploader__preview)
+  .uploader__preview {
+  aspect-ratio: 349 / 165;
+}
+
+app-project-editor:not(.project-editor--create)
+  .editor-layout__side
+  :is(.editor-section--cover, .editor-section--thumb)
+  .uploader:has(.uploader__preview)
+  > span:not(.uploader__mark),
+app-project-editor:not(.project-editor--create)
+  .editor-layout__side
+  :is(.editor-section--cover, .editor-section--thumb)
+  .uploader:has(.uploader__preview)
+  > small {
+  display: none;
+}

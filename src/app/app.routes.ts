@@ -307,6 +307,7 @@ export const routes: Routes = [
               mode: 'create',
               titleKey: 'project.add',
               breadcrumb: 'project.add',
+              breadcrumbParent: 'project.manage',
             },
           },
           {
@@ -320,7 +321,8 @@ export const routes: Routes = [
               permission: 'projects.update',
               mode: 'edit',
               titleKey: 'project.edit',
-              breadcrumb: 'project.edit',
+              breadcrumb: 'project.editTitle',
+              breadcrumbParent: 'project.manage',
             },
           },
           {

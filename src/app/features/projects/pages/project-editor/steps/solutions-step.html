@@ -94,13 +94,19 @@
   </div>
 </div>
 
-<section class="editor-section editor-section--soft">
+<section class="editor-section editor-section--soft editor-section--gallery">
   <header class="editor-section__head">
     <h2>{{ editor.copy('project.gallery') }}</h2>
     <span class="icon-badge" aria-hidden="true"><i class="pi pi-images"></i></span>
   </header>
   <div class="editor-section__body">
-    <div class="gallery-grid">
+    <div
+      class="gallery-grid"
+      [class.gallery-grid--single]="
+        editor.draft().gallery.length === 1 &&
+        !editor.draft().gallery[0].image[editor.locale()].imageUrl
+      "
+    >
       @for (image of editor.draft().gallery; track image.id; let index = $index) {
         <div class="field gallery-tile">
           <div class="soft-item__head gallery-tile__actions">

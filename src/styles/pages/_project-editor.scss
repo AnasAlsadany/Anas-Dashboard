@@ -228,3 +228,58 @@ app-project-editor .gallery-grid .uploader:has(.uploader__preview) > span,
 app-project-editor .gallery-grid .uploader:has(.uploader__preview) > small {
   display: none;
 }
+
+app-project-editor .editor-section.editor-section--soft.editor-section--gallery > .editor-section__body {
+  box-sizing: border-box;
+  gap: 12px;
+  padding: 18px 16px;
+  border: 1px solid rgba(28, 129, 211, 0.4);
+  background: #fff;
+}
+
+app-project-editor .uploader:not(:has(.uploader__preview)) {
+  border-color: transparent;
+  border-radius: 16px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='0.5' y='0.5' rx='15.5' fill='none' stroke='%231C81D3' stroke-opacity='0.4' stroke-dasharray='4 4' style='width:calc(100%25 - 1px);height:calc(100%25 - 1px)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+app-project-editor .gallery-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+app-project-editor .gallery-grid--single .gallery-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+app-project-editor .gallery-grid--single .gallery-tile__actions {
+  position: static;
+  display: block;
+  direction: inherit;
+}
+
+app-project-editor .gallery-grid--single .gallery-tile__actions button {
+  display: none;
+}
+
+app-project-editor .gallery-grid--single .gallery-tile__label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  color: var(--app-muted);
+  font-size: 12px;
+}
+
+app-project-editor .gallery-grid--single .uploader {
+  box-sizing: border-box;
+  height: 121px;
+  min-height: 121px;
+  padding: 18px 16px;
+  gap: 12px;
+}

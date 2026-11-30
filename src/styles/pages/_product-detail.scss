@@ -707,3 +707,16 @@ app-product-detail .detail-status::before {
 .detail-tabs__media {
   order: 2;
 }
+
+.detail-split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .detail-split {
+    grid-template-columns: 1fr;
+  }
+}

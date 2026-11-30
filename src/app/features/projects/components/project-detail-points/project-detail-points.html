@@ -19,6 +19,8 @@
         <div class="detail-tabs__media">
           @if (art.image) {
             <img [src]="art.image" alt="" />
+          } @else if (art.icon) {
+            <i class="pi" [class]="art.icon"></i>
           }
         </div>
         <div class="detail-tabs__fields">

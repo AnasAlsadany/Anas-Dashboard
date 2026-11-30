@@ -9,7 +9,11 @@
           </header>
           <div class="detail-fields">
             <div class="detail-field">
-              <span>{{ lang.t('project.name') }}</span>
+              <span>ID</span>
+              <strong class="detail-field__lead">{{ project().code }}</strong>
+            </div>
+            <div class="detail-field">
+              <span>{{ lang.t('project.detailName') }}</span>
               <strong class="detail-field__lead">
                 <i class="pi pi-user" aria-hidden="true"></i>
                 {{ text(project().name) }}
@@ -33,6 +37,15 @@
           </header>
           @if (coverUrl(); as cover) {
             <img class="detail-photo" [src]="cover" [alt]="text(project().name)" />
+          }
+        </article>
+        <article class="detail-panel">
+          <header class="detail-panel__head">
+            <h2>{{ lang.t('project.detailInnerCover') }}</h2>
+            <span class="icon-badge"><i class="pi pi-image" aria-hidden="true"></i></span>
+          </header>
+          @if (thumbUrl(); as thumb) {
+            <img class="detail-photo" [src]="thumb" [alt]="text(project().name)" />
           }
         </article>
       </div>
@@ -118,23 +131,27 @@
     </div>
   }
   @case ('solutions') {
-    <div class="detail-stack">
-      @if (solutions().length || solutionsImage()) {
+    <div class="detail-stack detail-split">
+      @if (solutions().length) {
         <article class="detail-panel">
           <header class="detail-panel__head">
             <h2>{{ lang.t('project.solutions') }}</h2>
             <span class="icon-badge"><i class="pi pi-check-circle" aria-hidden="true"></i></span>
           </header>
-          @if (solutionsImage(); as image) {
-            <img
-              class="detail-photo"
-              [src]="image.media.imageUrl"
-              [alt]="text(image.title) || lang.t('project.solutionsImage')"
-            />
-          }
-          @if (solutions().length) {
-            <app-project-detail-points [items]="solutions()" [locale]="locale()" />
-          }
+          <app-project-detail-points [items]="solutions()" [locale]="locale()" />
+        </article>
+      }
+      @if (solutionsImage(); as image) {
+        <article class="detail-panel">
+          <header class="detail-panel__head">
+            <h2>{{ lang.t('project.solutionsImage') }}</h2>
+            <span class="icon-badge"><i class="pi pi-image" aria-hidden="true"></i></span>
+          </header>
+          <img
+            class="detail-photo"
+            [src]="image.media.imageUrl"
+            [alt]="text(image.title) || lang.t('project.solutionsImage')"
+          />
         </article>
       }
     </div>

@@ -78,7 +78,8 @@ describe('ProductsPageManage', () => {
     if (component.editorKind() === 'feature') {
       return !component.text(component.draftFeature().title).trim();
     }
-    return !component.draftSector().image.ar.imageUrl;
+    const sector = component.draftSector();
+    return !component.text(sector.title).trim() || !sector.image.ar.imageUrl;
   }
 
   it('loads features and sectors panels', async () => {
@@ -124,7 +125,7 @@ describe('ProductsPageManage', () => {
     expect(component.editorOpen()).toBe(false);
   });
 
-  it('disables save for an empty feature title and for a sector without an Arabic image', async () => {
+  it('disables save for an empty feature title and for a sector missing title or Arabic image', async () => {
     const fixture = await render();
     const component = page(fixture);
 
@@ -140,6 +141,13 @@ describe('ProductsPageManage', () => {
     expect(saveDisabled(component)).toBe(false);
 
     component.openSector();
+    fixture.detectChanges();
+    expect(saveDisabled(component)).toBe(true);
+
+    component.draftSector.update((current) => ({
+      ...current,
+      title: localeText('قطاع', 'Sector'),
+    }));
     fixture.detectChanges();
     expect(saveDisabled(component)).toBe(true);
 

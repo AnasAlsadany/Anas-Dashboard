@@ -240,7 +240,7 @@ export class ProductsPageManage {
 
   private saveSector(): void {
     const draft = this.draftSector();
-    if (!draft.image.ar.imageUrl) {
+    if (!readLocale(draft.title, this.locale()).trim() || !draft.image.ar.imageUrl) {
       return;
     }
     this.saving.set(true);

@@ -191,3 +191,39 @@ app-project-editor {
     --p-button-border-radius: 14px;
   }
 }
+
+// Figma edit header sizing (about 51px high, ~13px gap, widths 157/130/129). Products and Projects only;
+// the Services editor header keeps the 46px sizing above.
+app-product-editor,
+app-project-editor {
+  .page-header__actions {
+    gap: 13px;
+  }
+
+  .page-header__actions > app-button:last-child:not(:first-child) .p-button,
+  .page-header__actions > .editor-draft:nth-last-child(4) .p-button,
+  .page-header__actions > app-button:first-child:not(.editor-draft):not(:last-child) .p-button {
+    height: 51px;
+    padding-inline: 24px;
+  }
+
+  .page-header__actions > app-button:last-child:not(:first-child) .p-button {
+    min-width: 157px;
+  }
+
+  .page-header__actions > .editor-draft:nth-last-child(4) .p-button {
+    min-width: 130px;
+  }
+
+  .page-header__actions > app-button:first-child:not(.editor-draft):not(:last-child) .p-button {
+    min-width: 129px;
+  }
+}
+
+// The save icon adds width; trim the save padding so the button stays at the Figma ~157px.
+app-product-editor,
+app-project-editor {
+  .page-header__actions > app-button:last-child:not(:first-child) .p-button {
+    padding-inline: 16px;
+  }
+}

@@ -34,12 +34,25 @@ export class ProjectsPageService {
     return this.patchSections({ stats_visible: enabled });
   }
 
-  saveNumbers(numbers: ProjectsPageStat[]): Observable<ProjectsPageStat[]> {
-    if (numbers.length === 0) {
-      return of([]);
-    }
-    return forkJoin(numbers.map((stat) => this.saveStat(stat))).pipe(
-      switchMap((saved) => this.reorderStats(saved.map((item) => item.id)).pipe(map(() => saved))),
+  saveNumbers(
+    numbers: ProjectsPageStat[],
+    removedIds: readonly string[] = [],
+  ): Observable<ProjectsPageStat[]> {
+    const removals: Observable<void> =
+      removedIds.length > 0
+        ? forkJoin(removedIds.map((id) => this.removeStat(id))).pipe(map(() => undefined))
+        : of(undefined);
+    return removals.pipe(
+      switchMap(() => {
+        if (numbers.length === 0) {
+          return of([] as ProjectsPageStat[]);
+        }
+        return forkJoin(numbers.map((stat) => this.saveStat(stat))).pipe(
+          switchMap((saved) =>
+            this.reorderStats(saved.map((item) => item.id)).pipe(map(() => saved)),
+          ),
+        );
+      }),
     );
   }
 

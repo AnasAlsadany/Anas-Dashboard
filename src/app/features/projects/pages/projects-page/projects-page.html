@@ -75,7 +75,7 @@
           <article class="projects-numbers-editor__card">
             <header class="projects-numbers-editor__card-head">
               <strong>{{ copy('project.page.point') }} {{ index + 1 }}</strong>
-              @if (canUpdate()) {
+              @if (canDelete()) {
                 <button
                   type="button"
                   class="projects-numbers-editor__delete"

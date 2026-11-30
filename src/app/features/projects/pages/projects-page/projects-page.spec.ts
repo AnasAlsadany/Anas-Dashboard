@@ -159,4 +159,53 @@ describe('ProjectsPageManage (HTTP)', () => {
     await settle(fixture);
     expect(fixture.componentInstance.editorOpen()).toBe(false);
   });
+  it('deletes a stat removed in the editor on the server when saving', async () => {
+    const { fixture, root } = await render();
+    (root.querySelector('.projects-numbers__edit') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await settle(fixture);
+    const first = document.body.querySelector('.projects-numbers-editor__delete');
+    expect(first).not.toBeNull();
+    (first as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    fixture.componentInstance['saveNumbers']();
+    const del = http.expectOne(`${STATS}/1`);
+    expect(del.request.method).toBe('DELETE');
+    del.flush('');
+    for (const id of [2, 3, 4]) {
+      const req = http.expectOne(`${STATS}/${id}`);
+      expect(req.request.method).toBe('PUT');
+      req.flush({
+        data: {
+          id,
+          title: { ar: `عنوان ${id}`, en: `Title ${id}` },
+          value: { ar: String(id), en: String(id) },
+        },
+      });
+    }
+    const reorder = http.expectOne(`${STATS}/reorder`);
+    expect(reorder.request.body).toEqual({ ids: [2, 3, 4] });
+    reorder.flush('');
+    await settle(fixture);
+    expect(fixture.componentInstance.editorOpen()).toBe(false);
+  });
+
+  it('hides the editor delete button without the delete permission', async () => {
+    const { fixture, root } = await render();
+    TestBed.inject(AuthService).session.set(
+      authSession({
+        token: 't',
+        email: 'admin@codetech.sa',
+        name: 'Admin',
+        profileLoaded: true,
+        permissions: ['projects.view', 'projects.update'],
+      }),
+    );
+    fixture.detectChanges();
+    (root.querySelector('.projects-numbers__edit') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await settle(fixture);
+    expect(document.body.querySelector('.projects-numbers-editor__delete')).toBeNull();
+  });
 });

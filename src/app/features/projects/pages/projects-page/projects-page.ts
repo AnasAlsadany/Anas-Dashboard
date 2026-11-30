@@ -61,6 +61,7 @@ export class ProjectsPageManage {
     return this.lang.lookup(key, this.locale()) ?? this.lang.t(key);
   }
   readonly drafts = signal<ProjectsPageStat[]>([]);
+  private readonly removedIds = signal<string[]>([]);
   readonly saving = signal(false);
 
   readonly canUpdate = computed(() => {
@@ -96,7 +97,10 @@ export class ProjectsPageManage {
 
   protected canSave(): boolean {
     const items = this.drafts();
-    return items.length > 0 && items.every((item) => this.draftText(item.label).trim());
+    if (items.length === 0) {
+      return this.removedIds().length > 0;
+    }
+    return items.every((item) => this.draftText(item.label).trim());
   }
 
   protected toggleNumbers(enabled: boolean): void {
@@ -122,6 +126,7 @@ export class ProjectsPageManage {
     }
     this.locale.set(this.lang.language());
     this.drafts.set(structuredClone(page.numbers));
+    this.removedIds.set([]);
     this.editorOpen.set(true);
   }
 
@@ -140,6 +145,10 @@ export class ProjectsPageManage {
   }
 
   protected removeDraft(index: number): void {
+    const stat = this.drafts()[index];
+    if (stat && /^\d+$/.test(stat.id)) {
+      this.removedIds.update((ids) => [...ids, stat.id]);
+    }
     this.drafts.update((items) => items.filter((_, itemIndex) => itemIndex !== index));
   }
 
@@ -149,7 +158,7 @@ export class ProjectsPageManage {
     }
     this.saving.set(true);
     this.api
-      .saveNumbers(this.drafts())
+      .saveNumbers(this.drafts(), this.removedIds())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (numbers) => {

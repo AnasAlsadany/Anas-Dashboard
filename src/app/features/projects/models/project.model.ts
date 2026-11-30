@@ -43,6 +43,8 @@ export interface ProjectPoint {
   title: LocaleText;
   body: LocaleText;
   image: LocalizedMedia;
+  /** About cards only: read from the API for display on the details page. */
+  subject?: LocaleText;
 }
 
 export interface ProjectMedia {

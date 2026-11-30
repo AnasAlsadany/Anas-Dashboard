@@ -24,6 +24,12 @@
           }
         </div>
         <div class="detail-tabs__fields">
+          @if (subjectLabel() && item.subject) {
+            <div class="detail-field">
+              <span>{{ subjectLabel() }}</span>
+              <strong class="detail-field__lead">{{ text(item.subject) }}</strong>
+            </div>
+          }
           <div class="detail-field">
             <span>{{ titleLabel() }}</span>
             <strong class="detail-field__lead">{{ text(item.title) }}</strong>

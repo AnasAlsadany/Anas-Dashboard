@@ -128,6 +128,7 @@ function mapAboutCard(dto: ProjectDetailDto['overview_cards'][number]): ProjectP
     title: localeFilled(title) ? title : subject,
     body: locale(dto.description),
     image: sharedMedia(dto.background),
+    subject,
   };
 }
 

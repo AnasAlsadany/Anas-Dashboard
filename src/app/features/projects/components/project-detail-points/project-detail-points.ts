@@ -16,6 +16,7 @@ export class ProjectDetailPoints {
   /** 'tabs' shows one item at a time (Figma); 'list' shows every row. */
   readonly mode = input<'tabs' | 'list'>('list');
   readonly label = input('');
+  readonly subjectLabel = input('');
   readonly titleLabel = input('');
   readonly bodyLabel = input('');
   protected readonly active = signal(0);

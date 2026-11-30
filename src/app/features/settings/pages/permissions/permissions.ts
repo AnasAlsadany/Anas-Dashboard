@@ -123,7 +123,10 @@ export class PermissionsPage {
           this.roles.set(roles);
           this.state.set('ready');
           const current = this.selectedId();
-          const preferred = roles.find((role) => role.id === current) ?? roles[0];
+          const preferred =
+            roles.find((role) => role.id === current) ??
+            roles.find((role) => !role.isProtected) ??
+            roles[0];
           const next = preferred?.id ?? '';
           if (next !== current) {
             this.selectedId.set(next);

@@ -54,9 +54,9 @@ describe('PermissionsPage', () => {
     });
     http.expectOne(`${base}/admin/roles`).flush({ data: roles });
     fixture.detectChanges();
-    const first = roles[0];
-    http.expectOne(`${base}/admin/roles/${first.id}`).flush({
-      data: { ...first, permissions: ['home.view'] },
+    const selected = roles.find((role) => !role.is_protected) ?? roles[0];
+    http.expectOne(`${base}/admin/roles/${selected.id}`).flush({
+      data: { ...selected, permissions: ['home.view'] },
     });
     fixture.detectChanges();
     return { fixture, http };
@@ -135,10 +135,10 @@ describe('PermissionsPage', () => {
     expect(root.querySelectorAll('p-toggleswitch.p-disabled').length).toBeGreaterThan(0);
   });
 
-  it('selects the first role in the list by default', () => {
+  it('selects the first non-protected role by default', () => {
     const { fixture } = render([ADMIN_ROLE, CONTENT_ROLE]);
-    expect(fixture.componentInstance.selectedId()).toBe('1');
-    expect(fixture.componentInstance.locked()).toBe(true);
+    expect(fixture.componentInstance.selectedId()).toBe('2');
+    expect(fixture.componentInstance.locked()).toBe(false);
   });
 
   it('names the role in the delete confirmation', async () => {

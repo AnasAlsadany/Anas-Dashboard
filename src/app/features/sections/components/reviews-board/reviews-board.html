@@ -1,5 +1,14 @@
 <section class="page reviews-board">
   <app-page-header [title]="lang.t('review.manage')" [subtitle]="lang.t('review.subtitle')">
+    <app-button
+      *appHasPermission="'testimonials.create'"
+      styleClass="app-add-btn"
+      variant="primary"
+      icon="pi pi-plus"
+      iconPos="end"
+      [label]="lang.t('review.add')"
+      (clicked)="addReview()"
+    />
     <p-datepicker
       styleClass="knowledge-board__datepicker"
       inputStyleClass="knowledge-board__datepicker-input"
@@ -18,15 +27,6 @@
       [placeholder]="lang.t('review.filterByDate')"
       [ariaLabel]="lang.t('review.filterByDate')"
       [iconAriaLabel]="lang.t('review.filterByDate')"
-    />
-    <app-button
-      *appHasPermission="'testimonials.create'"
-      styleClass="app-add-btn"
-      variant="primary"
-      icon="pi pi-plus"
-      iconPos="end"
-      [label]="lang.t('review.add')"
-      (clicked)="addReview()"
     />
   </app-page-header>
 

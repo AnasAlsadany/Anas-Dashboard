@@ -472,3 +472,69 @@ app-project-editor:not(.project-editor--create)
     padding: 4px 10px;
   }
 }
+
+/* SEO keyword chips (Figma): a tag icon, no visible close. The same button still removes the chip and shows the close icon on hover or focus. */
+app-project-editor .seo-chip__remove .seo-chip__x,
+app-project-editor .seo-chip__remove:hover .seo-chip__tag,
+app-project-editor .seo-chip__remove:focus-visible .seo-chip__tag {
+  display: none;
+}
+
+app-project-editor .seo-chip__remove:hover .seo-chip__x,
+app-project-editor .seo-chip__remove:focus-visible .seo-chip__x {
+  display: inline-block;
+}
+
+app-project-editor .seo-chip__remove .seo-chip__tag {
+  font-size: 12px;
+}
+
+/* Identity description (Figma): a two-line text box, not a single line. */
+app-project-editor .editor-section--identity .feature-card .p-textarea {
+  height: 52px;
+  min-height: 52px;
+}
+
+/* Challenge description (Figma, edit frames): a tall text area beside the image. Estimated from the frame (about 3.8x the title field). */
+app-project-editor:not(.project-editor--create)
+  app-project-challenges-step
+  .feature-card__body
+  .p-textarea {
+  height: 148px;
+  min-height: 148px;
+}
+
+/* Identity gallery (Figma): image tiles have no dashed outline once an image is set. */
+app-project-editor .identity-grid .uploader:has(.uploader__preview) {
+  border-style: solid;
+  border-color: transparent;
+}
+
+/* Filled uploaders (Figma): the picture only. The prompt, file name and close button come back on hover or keyboard focus, so the clear action stays reachable. */
+app-project-editor .uploader:has(.uploader__preview) > span:not(.uploader__mark),
+app-project-editor .uploader:has(.uploader__preview) > small:not(.uploader__error) {
+  display: none;
+}
+
+app-project-editor .uploader-shell .uploader__clear {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+app-project-editor .uploader-shell:hover .uploader__clear,
+app-project-editor .uploader-shell:focus-within .uploader__clear {
+  opacity: 1;
+}
+
+/* About tab, edit frames (Figma): no character counter on the description, and category cards have no description field. */
+app-project-editor:not(.project-editor--create) app-project-info-step .field--counted .counter {
+  display: none;
+}
+
+app-project-editor:not(.project-editor--create)
+  app-project-info-step
+  .editor-section--features
+  .feature-card__body
+  > .field:nth-child(2) {
+  display: none;
+}

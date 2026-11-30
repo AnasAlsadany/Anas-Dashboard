@@ -538,3 +538,9 @@ app-project-editor:not(.project-editor--create)
   > .field:nth-child(2) {
   display: none;
 }
+
+
+/* Products info step (Figma): the description carries no character counter. */
+app-product-editor app-info-step .field--counted .counter {
+  display: none;
+}

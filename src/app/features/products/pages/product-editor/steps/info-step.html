@@ -33,6 +33,7 @@
               [placeholder]="editor.copy('product.summaryPh')"
               (input)="editor.setField('summary', $event)"
             ></textarea>
+            <!-- Figma shows no character counter here; hidden in CSS, maxlength still applies. -->
             <small class="counter"
               >{{ editor.text(editor.draft().summary).length }}/{{ editor.summaryMax }}</small
             >

@@ -40,6 +40,15 @@
   color: #5e6f8c;
 }
 
+.app-confirm__badge--featured {
+  background: #fff4e5;
+  color: #f59e0b;
+}
+
+.app-confirm__badge--featured .pi {
+  font-size: 2.25rem;
+}
+
 .app-confirm__badge .pi {
   font-size: 1.75rem;
 }
@@ -131,6 +140,16 @@ app-button.app-confirm__action {
   --p-button-outlined-secondary-background: #f6f8fc;
   --p-button-outlined-secondary-hover-background: #eef1f7;
   --p-button-outlined-secondary-active-background: #eef1f7;
+}
+
+.app-confirm__action--featured {
+  --p-button-primary-background: #f59e0b;
+  --p-button-primary-hover-background: #d98706;
+  --p-button-primary-active-background: #d98706;
+  --p-button-primary-border-color: #f59e0b;
+  --p-button-primary-hover-border-color: #d98706;
+  --p-button-primary-active-border-color: #d98706;
+  --p-button-primary-color: #fff;
 }
 
 .app-confirm__action--danger {

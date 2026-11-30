@@ -64,6 +64,27 @@ app-product-detail app-page-tabs .p-tab {
   color: $detail-navy;
 }
 
+.detail-edit,
+.detail-feature,
+.detail-delete {
+  display: inline-flex;
+}
+
+.detail-feature {
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: #f59e0b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .detail-delete {
   border: 1px solid #fecdd3;
   background: var(--app-surface);

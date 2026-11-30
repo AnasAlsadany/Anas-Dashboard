@@ -182,6 +182,33 @@ app-project-editor .editor-section > .editor-section__head .icon-badge {
   flex: none;
 }
 
+/* Generic project image dropzone (Figma inspect: 121px, radius 16, padding 18/16, gap 12) */
+app-project-editor .uploader {
+  box-sizing: border-box;
+  height: 121px;
+  min-height: 121px;
+  padding: 18px 16px;
+  gap: 12px;
+  border-radius: 16px;
+}
+
+app-project-editor .uploader:has(.uploader__preview) {
+  justify-content: flex-start;
+}
+
+app-project-editor .uploader:has(.uploader__preview) .uploader__preview {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  height: 100%;
+}
+
+app-project-editor .uploader:has(.uploader__preview) > span:not(.uploader__mark),
+app-project-editor .uploader:has(.uploader__preview) > small {
+  display: none;
+}
+
 app-project-editor .editor-layout__side .editor-section--cover .editor-section__body {
   width: 100%;
 }

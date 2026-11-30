@@ -182,6 +182,113 @@ app-project-editor .editor-section > .editor-section__head .icon-badge {
   flex: none;
 }
 
+/* Add mode only (Figma add frames): repeated items stack title, description, full-width dropzone. */
+app-project-editor.project-editor--create
+  .editor-section--split.editor-section--tabs
+  .feature-card.is-active
+  .feature-card__body:has(> .field:nth-child(3)) {
+  display: flex;
+  flex-direction: column;
+}
+
+app-project-editor.project-editor--create .feature-card__body > .field--subject {
+  order: -1;
+}
+
+app-project-editor.project-editor--create .editor-section--split .feature-card .p-textarea,
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card
+  .p-textarea {
+  height: 52px;
+  min-height: 52px;
+}
+
+/* Add frames: active tab is neutral (same tone as its card) and the trash stays fully red. */
+app-project-editor.project-editor--create
+  .editor-section--split
+  .feature-card.is-active
+  .feature-card__tab,
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card.is-active
+  .feature-card__tab {
+  background: #f9fafb;
+  color: var(--app-text);
+}
+
+app-project-editor.project-editor--create .editor-section--split .feature-card__remove:disabled,
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card__remove:disabled {
+  opacity: 1;
+}
+
+/* Dropzone (Figma inspect: 121px, radius 16, padding 18/16, gap 12), add mode, those three sections. */
+app-project-editor.project-editor--create .editor-section--split .feature-card .uploader,
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card
+  .uploader {
+  box-sizing: border-box;
+  height: 121px;
+  min-height: 121px;
+  padding: 18px 16px;
+  gap: 12px;
+  border-radius: 16px;
+}
+
+app-project-editor.project-editor--create
+  .editor-section--split
+  .feature-card
+  .uploader:has(.uploader__preview),
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card
+  .uploader:has(.uploader__preview) {
+  justify-content: flex-start;
+}
+
+app-project-editor.project-editor--create
+  .editor-section--split
+  .feature-card
+  .uploader
+  .uploader__preview,
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card
+  .uploader
+  .uploader__preview {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  height: 100%;
+}
+
+app-project-editor.project-editor--create
+  .editor-section--split
+  .feature-card
+  .uploader:has(.uploader__preview)
+  > span:not(.uploader__mark),
+app-project-editor.project-editor--create
+  .editor-section--split
+  .feature-card
+  .uploader:has(.uploader__preview)
+  > small,
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card
+  .uploader:has(.uploader__preview)
+  > span:not(.uploader__mark),
+app-project-editor.project-editor--create
+  .editor-section--soft.editor-section--tabs
+  .feature-card
+  .uploader:has(.uploader__preview)
+  > small {
+  display: none;
+}
+
 app-project-editor .editor-layout__side .editor-section--cover .editor-section__body {
   width: 100%;
 }

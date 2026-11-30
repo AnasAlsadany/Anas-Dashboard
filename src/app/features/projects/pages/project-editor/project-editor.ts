@@ -62,6 +62,7 @@ import {
   draftSetLocaleField,
   draftSetMediaImage,
   draftSetPointField,
+  draftSetAboutSubject,
   draftSetPointImage,
   draftSetSeo,
   draftSetSolutionsImage,
@@ -128,6 +129,7 @@ import {
   ],
   templateUrl: './project-editor.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.project-editor--create]': "mode() === 'create'" },
 })
 export class ProjectEditor {
   private readonly api = inject(ProjectsService);
@@ -466,6 +468,15 @@ export class ProjectEditor {
     const apiField =
       field === 'title' ? 'title' : list === 'results' ? 'value' : 'short_description';
     this.dropServerErrors(`${apiList}.${index}.${apiField}.${language}`);
+  }
+
+  setAboutSubject(index: number, event: Event): void {
+    const value = this.read(event);
+    if (value === undefined) {
+      return;
+    }
+    const language = this.locale();
+    this.draft.update((current) => draftSetAboutSubject(current, index, language, value));
   }
 
   addPoint(list: ProjectPointList): void {

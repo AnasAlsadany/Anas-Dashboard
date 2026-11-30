@@ -11,11 +11,19 @@
         [label]="editor.copy('project.challengeItem') + ' ' + (index + 1)"
         [title]="editor.text(item.title)"
         [titleLabel]="editor.copy('project.challengeTitle')"
-        [titlePlaceholder]="editor.copy('project.challengeTitlePh')"
+        [titlePlaceholder]="
+          editor.mode() === 'create'
+            ? editor.copy('project.createChallengeTitlePh')
+            : editor.copy('project.challengeTitlePh')
+        "
         [titleError]="editor.challengeTitleError(index)"
         [body]="editor.text(item.body)"
         [bodyLabel]="editor.copy('project.challengeBody')"
-        [bodyPlaceholder]="editor.copy('project.challengeBodyPh')"
+        [bodyPlaceholder]="
+          editor.mode() === 'create'
+            ? editor.copy('project.createChallengeBodyPh')
+            : editor.copy('project.challengeBodyPh')
+        "
         [bodyError]="editor.challengeBodyError(index)"
         [iconLabel]="editor.copy('project.challengeImage')"
         [imageName]="item.image[editor.locale()].imageName"

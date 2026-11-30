@@ -16,7 +16,7 @@
           (input)="editor.setSeo('slug', $event)"
         />
       </span>
-      <small class="field__hint">{{ editor.copy('project.seoSlugHint') }}</small>
+      <small class="field__hint" hidden>{{ editor.copy('project.seoSlugHint') }}</small>
       @if (editor.slugErrorText()) {
         <app-field-error>{{ editor.slugErrorText() }}</app-field-error>
       }
@@ -65,7 +65,7 @@
           (blur)="editor.addKeywords($event)"
         />
       </span>
-      <small class="counter">{{ editor.keywordsLongest() }}/{{ editor.keywordsMax }}</small>
+      <small class="counter" hidden>{{ editor.keywordsLongest() }}/{{ editor.keywordsMax }}</small>
       @if (editor.keywordsErrorText()) {
         <app-field-error>{{ editor.keywordsErrorText() }}</app-field-error>
       }

@@ -38,6 +38,7 @@
     <div class="field">
       <span class="field__label">{{ copy('product.uploadLabel') }}</span>
       <app-product-upload
+        [actions]="false"
         [locale]="locale()"
         [name]="sector().image[locale()].imageName"
         [url]="sector().image[locale()].imageUrl"

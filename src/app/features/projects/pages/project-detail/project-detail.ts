@@ -96,9 +96,11 @@ export class ProjectDetailPage {
   }
 
   // Display only: the backend feature action does not exist yet, so confirming only logs.
+  protected readonly featured = signal(false);
+
   protected async featureProject(): Promise<void> {
     const project = this.item();
-    if (!project) {
+    if (!project || this.featured()) {
       return;
     }
     const accepted = await this.confirm().ask({
@@ -109,6 +111,7 @@ export class ProjectDetailPage {
       featured: true,
     });
     if (accepted) {
+      this.featured.set(true);
       console.log('[TODO feature-project] confirmed, no backend call yet', { projectId: project.id });
     }
   }

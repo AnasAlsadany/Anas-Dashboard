@@ -13,6 +13,7 @@ export const en = {
   'project.galleryDownload': 'Download Image',
   'project.galleryDeleteTitle': 'Delete Image',
   'project.galleryDeleteMessage': 'Are you sure you want to permanently delete this image from the project?',
+  'project.featuredState': 'Featured Project',
   'project.editAction': 'Edit',
   'project.deleteTitle': 'Delete Project',
   'project.deleteMessage': 'Do You Want To Delete This Project?',

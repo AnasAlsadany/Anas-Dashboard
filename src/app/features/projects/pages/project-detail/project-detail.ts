@@ -12,6 +12,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { switchMap } from 'rxjs';
 
+import { BreadcrumbService } from '../../../../core/services/breadcrumb.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
@@ -48,6 +49,7 @@ export class ProjectDetailPage {
   private readonly api = inject(ProjectsService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
+  private readonly breadcrumbs = inject(BreadcrumbService);
   private readonly messages = inject(MessageService);
   private readonly confirm = viewChild.required(ConfirmDialog);
   readonly lang = inject(LanguageService);
@@ -70,7 +72,13 @@ export class ProjectDetailPage {
       .subscribe((project) => {
         this.item.set(project);
         this.status.set(project ? 'ready' : 'missing');
+        if (project) {
+          this.breadcrumbs.setLabel(this.router.url.split('?')[0], this.title(project));
+        }
       });
+    this.destroyRef.onDestroy(() => {
+      this.breadcrumbs.clearLabel(this.router.url.split('?')[0]);
+    });
   }
 
   protected title(project: Project): string {

@@ -427,7 +427,7 @@ export class InquiriesBoard {
       icon,
       iconColor,
       iconBackground,
-      caption,
+      caption: trend == null ? '' : caption,
       ...(trend == null
         ? {}
         : {

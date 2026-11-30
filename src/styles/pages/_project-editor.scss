@@ -131,3 +131,11 @@ app-project-editor app-page-tabs .p-tab {
   padding: 4px 6px;
   font-size: 12px;
 }
+
+// Figma: the result value ("40%") is a single-line field.
+app-project-results-step .feature-card__body textarea {
+  height: 48px;
+  min-height: 48px;
+  resize: none;
+  overflow: hidden;
+}

@@ -1,4 +1,4 @@
-<section class="editor-section editor-section--tabs">
+<section class="editor-section editor-section--tabs editor-section--split">
   <header class="editor-section__head">
     <span class="icon-badge" aria-hidden="true"><i class="pi pi-th-large"></i></span>
     <h2>{{ editor.copy('project.features') }}</h2>
@@ -23,7 +23,7 @@
         [locale]="editor.locale()"
         [uploadKeyPrefix]="uploadPrefix"
         [clearable]="true"
-        [actions]="true"
+        [actions]="false"
         [removeDisabled]="editor.draft().features.length === 1"
         [removeLabel]="editor.copy('project.deleteTitle')"
         (titleChange)="editor.setPoint('features', index, 'title', $event)"

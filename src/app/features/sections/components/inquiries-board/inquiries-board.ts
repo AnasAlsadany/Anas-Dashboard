@@ -71,7 +71,14 @@ function listQueryKey(query: {
   from?: string;
   to?: string;
 }): string {
-  return [query.page, query.perPage, query.search, query.statuses.join(','), query.from ?? '', query.to ?? ''].join('|');
+  return [
+    query.page,
+    query.perPage,
+    query.search,
+    query.statuses.join(','),
+    query.from ?? '',
+    query.to ?? '',
+  ].join('|');
 }
 
 @Component({
@@ -329,13 +336,19 @@ export class InquiriesBoard {
     this.dateFilter.set(value.slice(0, 10) || null);
   }
 
+  /** The active filters, without paging, so the export matches what the list shows. */
+  private exportFilters() {
+    const { search, statuses, from, to } = this.listQuery();
+    return { search, statuses, from, to };
+  }
+
   protected exported(): void {
     if (this.exporting()) {
       return;
     }
     this.exporting.set(true);
     this.api()
-      .exportCsv()
+      .exportCsv(this.exportFilters())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (blob) => {

@@ -307,7 +307,8 @@ export const routes: Routes = [
               mode: 'create',
               titleKey: 'project.add',
               breadcrumb: 'project.add',
-              breadcrumbParent: 'project.manage',
+              breadcrumbParent: 'project.crumbManage',
+              breadcrumbGroup: 'project.crumbGroup',
             },
           },
           {
@@ -322,7 +323,8 @@ export const routes: Routes = [
               mode: 'edit',
               titleKey: 'project.edit',
               breadcrumb: 'project.editTitle',
-              breadcrumbParent: 'project.manage',
+              breadcrumbParent: 'project.crumbManage',
+              breadcrumbGroup: 'project.crumbGroup',
             },
           },
           {

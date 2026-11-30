@@ -6,6 +6,8 @@ export const ar: { [K in keyof typeof en]: string } = {
   'project.catalog': 'المشاريع',
   'project.add': 'إضافة مشروع جديد',
   'project.edit': 'تعديل المشروع',
+  'project.crumbGroup': 'مشروع',
+  'project.crumbManage': 'إدارة مشروع',
   'project.editTitle': 'تعديل بيانات المشروع',
   'project.step.challengesEdit': 'التحديات والأدوات',
   'project.editAction': 'تعديل',

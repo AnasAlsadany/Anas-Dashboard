@@ -4,6 +4,8 @@ export const en = {
   'project.catalog': 'Projects',
   'project.add': 'Add A New Project',
   'project.edit': 'Edit Project',
+  'project.crumbGroup': 'Project',
+  'project.crumbManage': 'Manage Project',
   'project.editTitle': 'Edit Project Data',
   'project.step.challengesEdit': 'Challenges And Tools',
   'project.editAction': 'Edit',

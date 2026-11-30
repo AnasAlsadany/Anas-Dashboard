@@ -30,6 +30,7 @@ export const en = {
   'product.step.faq': 'FAQ And Highlights',
   'product.step.seo': 'SEO',
   'product.detail.offerTools': 'What We Offer, Results, And Tools',
+  'product.detail.offerTitle': 'What The Product Offers',
   'product.detail.unitsFeatures': 'System Units And Features',
   'product.live': 'Published',
   'product.editAction': 'Edit',

@@ -293,6 +293,7 @@ export const routes: Routes = [
               permission: 'projects.view',
               titleKey: 'project.manage',
               breadcrumb: 'project.manage',
+              breadcrumbParent: 'project.manage',
             },
           },
           {

@@ -251,6 +251,7 @@ export const en = {
   'knowledge.stat.total': 'Total Articles',
   'knowledge.stat.published': 'Published Articles',
   'knowledge.stat.draft': 'Draft Articles',
+  'knowledge.stat.featured': 'Featured Articles',
   'knowledge.stat.unpublished': 'Unpublished Articles',
   'knowledge.col.article': 'Article',
   'knowledge.col.category': 'Category',

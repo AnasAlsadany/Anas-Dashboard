@@ -251,6 +251,7 @@ export const ar: { [K in keyof typeof en]: string } = {
   'knowledge.stat.total': 'إجمالي المقالات',
   'knowledge.stat.published': 'مقالات منشورة',
   'knowledge.stat.draft': 'مقالات في المسودة',
+  'knowledge.stat.featured': 'مقالات مميزة',
   'knowledge.stat.unpublished': 'مقالات غير منشورة',
   'knowledge.col.article': 'المقال',
   'knowledge.col.category': 'التصنيف',

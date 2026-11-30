@@ -13,7 +13,7 @@
 >
   <div class="app-confirm__body">
     @if (danger()) {
-      <span class="app-confirm__badge" aria-hidden="true"><i class="pi pi-trash"></i></span>
+      <span class="app-confirm__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><path d="M15 3.5 14 2.5H10L9 3.5H5.5V5.5h13v-2H15ZM6.5 7.5v12.2c0 1.1.9 2 2 2h7c1.1 0 2-.9 2-2V7.5h-11Zm3.2 2.2c.5 0 .8.3.8.8v7.3c0 .5-.3.8-.8.8s-.8-.3-.8-.8v-7.3c0-.5.3-.8.8-.8Zm4.6 0c.5 0 .8.3.8.8v7.3c0 .5-.3.8-.8.8s-.8-.3-.8-.8v-7.3c0-.5.3-.8.8-.8Z"/></svg></span>
     }
     <h2 class="app-confirm__title" [id]="titleId">{{ title() }}</h2>
     <p class="app-confirm__message">{{ messageParts().before }}@if (messageParts().hit) {<span class="app-confirm__emphasis">{{ messageParts().hit }}</span>}{{ messageParts().after }}</p>

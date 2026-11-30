@@ -30,8 +30,8 @@
   width: 92px;
   height: 92px;
   border-radius: 50%;
-  background: #fef2f2;
-  color: #e5001e;
+  background: #fcf2f1;
+  color: #d82a29;
   font-size: 1.75rem;
 }
 
@@ -123,12 +123,12 @@ app-button.app-confirm__action {
 }
 
 .app-confirm__action--danger {
-  --p-button-danger-background: #e5001e;
-  --p-button-danger-hover-background: #c4001a;
-  --p-button-danger-active-background: #c4001a;
-  --p-button-danger-border-color: #e5001e;
-  --p-button-danger-hover-border-color: #c4001a;
-  --p-button-danger-active-border-color: #c4001a;
+  --p-button-danger-background: #d22c2c;
+  --p-button-danger-hover-background: #b52424;
+  --p-button-danger-active-background: #b52424;
+  --p-button-danger-border-color: #d22c2c;
+  --p-button-danger-hover-border-color: #b52424;
+  --p-button-danger-active-border-color: #b52424;
   --p-button-danger-color: #fff;
 }
 

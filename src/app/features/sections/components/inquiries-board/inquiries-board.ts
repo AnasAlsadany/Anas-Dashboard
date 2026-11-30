@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { DatePickerModule } from 'primeng/datepicker';
 import { Tooltip } from 'primeng/tooltip';
-import { EMPTY, catchError, debounceTime, switchMap } from 'rxjs';
+import { EMPTY, catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
 
 import { loadFailureStatus } from '../../../../core/http/api-error';
 import { LanguageService } from '../../../../core/services/language.service';
@@ -61,6 +61,18 @@ interface InquiryRow {
 }
 
 const PRODUCT_SEPARATOR = '، ';
+
+/** Stable identity of one list request, so an identical repeat is never sent twice. */
+function listQueryKey(query: {
+  page: number;
+  perPage: number;
+  search: string;
+  statuses: readonly string[];
+  from?: string;
+  to?: string;
+}): string {
+  return [query.page, query.perPage, query.search, query.statuses.join(','), query.from ?? '', query.to ?? ''].join('|');
+}
 
 @Component({
   selector: 'app-inquiries-board',
@@ -165,6 +177,8 @@ export class InquiriesBoard {
     toObservable(this.listQuery)
       .pipe(
         debounceTime(200),
+        // The same page must never be requested twice for one change.
+        distinctUntilChanged((left, right) => listQueryKey(left) === listQueryKey(right)),
         switchMap((query) =>
           this.api()
             .page(query)

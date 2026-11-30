@@ -62,7 +62,14 @@
             <h2>{{ lang.t('project.aboutCards') }}</h2>
             <span class="icon-badge"><i class="pi pi-info-circle" aria-hidden="true"></i></span>
           </header>
-          <app-project-detail-points [items]="aboutCards()" [locale]="locale()" />
+          <app-project-detail-points
+            [items]="aboutCards()"
+            [locale]="locale()"
+            mode="tabs"
+            [label]="lang.t('project.aboutItem')"
+            [titleLabel]="lang.t('project.aboutTitle')"
+            [bodyLabel]="lang.t('project.aboutBody')"
+          />
         </article>
       }
     </div>
@@ -77,7 +84,14 @@
               ><i class="pi pi-exclamation-triangle" aria-hidden="true"></i
             ></span>
           </header>
-          <app-project-detail-points [items]="challenges()" [locale]="locale()" />
+          <app-project-detail-points
+            [items]="challenges()"
+            [locale]="locale()"
+            mode="tabs"
+            [label]="lang.t('project.challengeItem')"
+            [titleLabel]="lang.t('project.challengeTitle')"
+            [bodyLabel]="lang.t('project.challengeBody')"
+          />
         </article>
       }
       @if (tools().length) {
@@ -132,7 +146,14 @@
           <h2>{{ lang.t('project.features') }}</h2>
           <span class="icon-badge"><i class="pi pi-star" aria-hidden="true"></i></span>
         </header>
-        <app-project-detail-points [items]="features()" [locale]="locale()" />
+        <app-project-detail-points
+            [items]="features()"
+            [locale]="locale()"
+            mode="tabs"
+            [label]="lang.t('project.featureItem')"
+            [titleLabel]="lang.t('project.featureTitle')"
+            [bodyLabel]="lang.t('project.featureBody')"
+          />
       </article>
     }
   }

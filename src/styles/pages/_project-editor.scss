@@ -540,8 +540,7 @@ app-project-editor:not(.project-editor--create)
 }
 
 
-/* Products info step (Figma, edit frames): the description carries no character counter.
-   Add frames are not verified yet, so the hide stays scoped to edit only. */
-app-product-editor:not(.product-editor--create) app-info-step .field--counted .counter {
+/* Products info step (Figma, add and edit step 1): the description carries no character counter. */
+app-product-editor app-info-step .field--counted .counter {
   display: none;
 }

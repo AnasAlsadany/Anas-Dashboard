@@ -157,7 +157,6 @@ import { ProductsService } from '../../services/products.service';
   ],
   templateUrl: './product-editor.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.product-editor--create]': "mode() === 'create'" },
 })
 export class ProductEditor {
   private readonly api = inject(ProductsService);

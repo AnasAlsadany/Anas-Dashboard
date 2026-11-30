@@ -16,7 +16,7 @@
           (input)="editor.setSeo('slug', $event)"
         />
       </span>
-      <small class="field__hint">{{ editor.copy('product.seoSlugHint') }}</small>
+      <small class="field__hint" [hidden]="editor.mode() === 'create'">{{ editor.copy('product.seoSlugHint') }}</small>
       @if (editor.slugErrorText()) {
         <app-field-error>{{ editor.slugErrorText() }}</app-field-error>
       }

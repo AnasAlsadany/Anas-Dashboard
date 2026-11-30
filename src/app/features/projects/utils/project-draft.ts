@@ -364,6 +364,10 @@ export function draftSetSeo(
   language: AppLanguage,
   value: string,
 ): Project {
+  if (field === 'slug') {
+    // The API has a single slug, so both language tabs edit the same value.
+    return { ...project, seo: { ...project.seo, slug: { ar: value, en: value } } };
+  }
   return {
     ...project,
     seo: { ...project.seo, [field]: writeLocaleText(project.seo[field], language, value) },

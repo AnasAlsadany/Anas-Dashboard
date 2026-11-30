@@ -2,6 +2,7 @@ import { blankProject, localeText } from '../models/project.model';
 import {
   clearLocalizedSlotImage,
   draftSetAboutSubject,
+  draftSetSeo,
   mapAtIndex,
   patchItemLocaleField,
   removeKeepingMinOne,
@@ -50,5 +51,13 @@ describe('project-draft helpers', () => {
     const next = draftSetAboutSubject(project, 0, 'ar', 'موضوع');
     expect(next.aboutCards[0]?.subjectInput).toEqual(localeText('موضوع', ''));
     expect(next.aboutCards[0]?.title).toEqual(project.aboutCards[0]?.title);
+  });
+  it('edits one shared slug from either language tab', () => {
+    const base = blankProject();
+    const fromAr = draftSetSeo(base, 'slug', 'ar', 'my-project');
+    expect(fromAr.seo.slug).toEqual({ ar: 'my-project', en: 'my-project' });
+    const fromEn = draftSetSeo(fromAr, 'slug', 'en', 'other-project');
+    expect(fromEn.seo.slug).toEqual({ ar: 'other-project', en: 'other-project' });
+    expect(draftSetSeo(base, 'title', 'ar', 'x').seo.slug).toEqual(base.seo.slug);
   });
 });

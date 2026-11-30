@@ -314,7 +314,8 @@ export class ProductEditor {
   }
 
   saveDraft(): void {
-    this.persist(false, 'product.draftSaved', false);
+    // A new record leaves for the list once it exists, like the article editor.
+    this.persist(false, 'product.draftSaved', this.mode() === 'create');
   }
 
   finish(): void {

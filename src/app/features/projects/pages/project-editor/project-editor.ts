@@ -272,7 +272,8 @@ export class ProjectEditor {
   }
 
   saveDraft(): void {
-    this.persist(false, 'project.draftSaved', false);
+    // A new record leaves for the list once it exists, like the article editor.
+    this.persist(false, 'project.draftSaved', this.mode() === 'create');
   }
 
   finish(): void {

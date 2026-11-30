@@ -214,11 +214,14 @@ export class ProjectEditor {
 
   readonly stepId = computed(() => PROJECT_STEPS[this.step()].id);
   readonly wizardSteps = computed(() =>
-    this.steps.map((item) => ({
-      id: item.id,
-      label: this.copy(item.labelKey),
-      labelKey: item.labelKey,
-    })),
+    this.steps.map((item) => {
+      // Figma edit mode names the second tab "التحديات والأدوات" (add mode keeps its own label).
+      const labelKey =
+        this.mode() === 'edit' && item.labelKey === 'project.step.challenges'
+          ? 'project.step.challengesEdit'
+          : item.labelKey;
+      return { id: item.id, label: this.copy(labelKey), labelKey };
+    }),
   );
   readonly shellLabels = computed<EditorShellLabels>(() => ({
     saveDraft: this.copy('project.saveDraft'),

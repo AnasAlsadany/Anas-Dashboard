@@ -26,7 +26,9 @@ import { PageHeader } from '../../../../shared/components/page-header/page-heade
 import { StateView } from '../../../../shared/components/state-view/state-view';
 import { HasPermissionDirective } from '../../../../shared/directives/has-permission.directive';
 import { readLocale, readMedia, type Project } from '../../models/project.model';
+import { libraryIconId } from '../../services/project.mapper';
 import { ProjectsService } from '../../services/projects.service';
+import { iconLibrarySrc } from '../../../../shared/components/product-upload/icon-library';
 
 type LoadState = 'loading' | 'ready' | 'error' | 'offline';
 
@@ -88,12 +90,14 @@ export class ProjectsList {
     return value.length > 0 && !value.startsWith('icon:') ? value : '';
   }
 
-  protected tags(project: Project): { icon: string; label: string }[] {
+  protected tags(project: Project): { icon: string; src: string; label: string }[] {
     const language = this.lang.language();
     return project.categories.slice(0, 4).map((category) => {
       const url = readMedia(category.image, language).imageUrl;
+      const libraryId = libraryIconId(url);
       return {
-        icon: url.startsWith('icon:') ? `pi ${url.slice(5)}` : 'pi pi-tag',
+        icon: url.startsWith('icon:') && !libraryId ? `pi ${url.slice(5)}` : 'pi pi-tag',
+        src: libraryId ? iconLibrarySrc(libraryId) : '',
         label: readLocale(category.title, language) || category.title.ar,
       };
     });

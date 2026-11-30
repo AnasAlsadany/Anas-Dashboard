@@ -8,6 +8,7 @@ import {
 import { fileDto, projectDetailDto, projectListDto } from '../testing/projects.memory';
 import {
   isUploadUrl,
+  libraryIconId,
   mapProjectDetail,
   mapProjectListItem,
   toProjectWrite,
@@ -197,6 +198,9 @@ describe('project.mapper', () => {
     expect(isUploadUrl('blob:https://local/x')).toBe(true);
     expect(isUploadUrl('https://cdn.test/x')).toBe(false);
     expect(isUploadUrl('icon:pi-star')).toBe(false);
+    expect(libraryIconId('icon:fi-br-globe')).toBe('fi-br-globe');
+    expect(libraryIconId('icon:pi-star')).toBeNull();
+    expect(libraryIconId('https://cdn.test/x')).toBeNull();
   });
 });
 

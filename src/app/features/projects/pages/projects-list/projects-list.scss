@@ -190,6 +190,12 @@
   text-overflow: ellipsis;
 }
 
+/* Library icons are pictures, sized like the tag glyph. */
+.project-tile__tag-icon {
+  width: 14px;
+  height: 14px;
+}
+
 @media (max-width: 800px) {
   .project-grid__cards {
     grid-template-columns: minmax(0, 1fr);

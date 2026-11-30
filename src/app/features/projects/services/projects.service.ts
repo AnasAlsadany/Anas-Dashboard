@@ -6,6 +6,7 @@ import { API_BASE_URL, apiUrl } from '../../../core/config/api';
 import { statusOf } from '../../../core/http/api-error';
 import type { ApiEnvelope, PaginatedEnvelope } from '../../../core/http/api.model';
 import { MediaService } from '../../../core/media/media.service';
+import { iconLibrarySrc } from '../../../shared/components/product-upload/icon-library';
 import type {
   ProjectDetailDto,
   ProjectListDto,
@@ -23,6 +24,7 @@ import type {
 } from '../models/project.model';
 import {
   isUploadUrl,
+  libraryIconId,
   mapProjectDetail,
   mapProjectListItem,
   toProjectWrite,
@@ -245,6 +247,17 @@ export class ProjectsService {
   }
 
   private uploadSlot(image: ProjectImage): Observable<ProjectImage> {
+    const libraryId = libraryIconId(image.imageUrl);
+    if (libraryId) {
+      return from(this.blobToFile(iconLibrarySrc(libraryId), `${libraryId}.svg`)).pipe(
+        switchMap((file) => this.media.upload('image', file)),
+        map((uploaded) => ({
+          imageUuid: uploaded.uuid,
+          imageUrl: uploaded.url,
+          imageName: uploaded.file_name || uploaded.name || `${libraryId}.svg`,
+        })),
+      );
+    }
     if (!isUploadUrl(image.imageUrl)) {
       return of(image);
     }

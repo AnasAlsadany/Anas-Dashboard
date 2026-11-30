@@ -80,7 +80,14 @@
               <p>{{ summary(project) }}</p>
               <ul class="project-tile__tags">
                 @for (tag of tags(project); track tag.label) {
-                  <li><i [class]="tag.icon" aria-hidden="true"></i>{{ tag.label }}</li>
+                  <li>
+                    @if (tag.src) {
+                      <img class="project-tile__tag-icon" [src]="tag.src" alt="" />
+                    } @else {
+                      <i [class]="tag.icon" aria-hidden="true"></i>
+                    }
+                    {{ tag.label }}
+                  </li>
                 }
               </ul>
             </div>

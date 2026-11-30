@@ -495,3 +495,9 @@ export function toProjectWrite(project: Project): ProjectWriteDto {
 export function isUploadUrl(url: string): boolean {
   return url.startsWith('blob:');
 }
+
+/** `icon:fi-br-*` is a picture from the bundled icon library. */
+export function libraryIconId(url: string): string | null {
+  const id = url.startsWith('icon:') ? url.slice(5) : '';
+  return /^fi-[a-z0-9-]+$/.test(id) ? id : null;
+}

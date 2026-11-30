@@ -7,6 +7,9 @@ import {
   type ProjectPoint,
 } from '../models/project.model';
 
+import { iconLibrarySrc } from '../../../shared/components/product-upload/icon-library';
+import { libraryIconId } from '../services/project.mapper';
+
 const ICON_CLASS = /^pi-[a-z0-9-]+$/;
 
 export interface ProjectPointVisual {
@@ -30,6 +33,10 @@ export function projectImageVisual(media: ProjectImage): ProjectPointVisual {
   const url = media.imageUrl;
   if (!url) {
     return { icon: '', image: '' };
+  }
+  const libraryId = libraryIconId(url);
+  if (libraryId) {
+    return { icon: '', image: iconLibrarySrc(libraryId) };
   }
   if (url.startsWith('icon:')) {
     const icon = url.slice('icon:'.length);

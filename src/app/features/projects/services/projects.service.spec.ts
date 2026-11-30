@@ -170,6 +170,47 @@ describe('ProjectsService (HTTP)', () => {
     vi.unstubAllGlobals();
   });
 
+  it('uploads a library icon from the bundled iconLibrary and saves its UUID', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      blob: async () => new Blob(['<svg/>'], { type: 'image/svg+xml' }),
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const base = blankProject();
+    const draft = {
+      ...base,
+      id: '7',
+      name: localeText('مشروع', 'Project'),
+      summary: localeText('وصف', 'Desc'),
+      categories: [
+        {
+          ...base.categories[0]!,
+          image: {
+            ar: { imageUrl: 'icon:fi-br-globe', imageName: 'fi-br-globe', imageUuid: null },
+            en: { imageUrl: '', imageName: '', imageUuid: null },
+          },
+        },
+      ],
+      aboutCards: [],
+      challenges: [],
+      tools: [],
+      solutions: [],
+      gallery: [],
+      features: [],
+      results: [],
+      identityButtons: [],
+    };
+    const result = firstValueFrom(service.save(draft));
+    const upload = await expectRequest(MEDIA);
+    expect(fetchMock).toHaveBeenCalledWith('iconLibrary/fi-br-globe.svg');
+    upload.flush({ data: fileDto({ uuid: 'icon-uuid' }) });
+    const put = await expectRequest(`${LIST}/7`);
+    expect(put.request.body.tags?.[0]?.icon).toBe('icon-uuid');
+    put.flush({ data: projectDetailDto(7) });
+    await result;
+    vi.unstubAllGlobals();
+  });
+
   it('publishes through the status endpoint', async () => {
     const result = firstValueFrom(service.setPublished('7', false));
     const req = await expectRequest(`${LIST}/7/status`);

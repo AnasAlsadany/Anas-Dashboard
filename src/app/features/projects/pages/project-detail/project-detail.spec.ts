@@ -174,7 +174,7 @@ describe('ProjectDetailPage', () => {
     const fixture = await render('visuals', { get: () => of(project) });
     const root: HTMLElement = fixture.nativeElement;
 
-    const aboutThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img')].find(
+    const aboutThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img')].find(
       (image) => image.getAttribute('src') === '/images/about-card.png',
     );
     expect(aboutThumb).toBeTruthy();
@@ -185,7 +185,7 @@ describe('ProjectDetailPage', () => {
     expect(root.textContent).toContain('ميزة بأيقونة');
 
     openTab(fixture, 'النتائج المحققة');
-    const resultThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img')].find(
+    const resultThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img')].find(
       (image) => image.getAttribute('src') === '/images/result.png',
     );
     expect(resultThumb).toBeTruthy();
@@ -195,7 +195,7 @@ describe('ProjectDetailPage', () => {
     expect(root.textContent).toContain('تحدي محفوظ');
 
     openTab(fixture, 'الحلول ومعرض');
-    const solutionThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img')].find(
+    const solutionThumb = [...root.querySelectorAll('.challenge-grid img, .detail-tabs__media img, .detail-stats img')].find(
       (image) => image.getAttribute('src') === '/images/solution.png',
     );
     expect(solutionThumb).toBeTruthy();

@@ -13,8 +13,8 @@ import { projectPointVisual } from '../../utils/project-detail-visual';
 export class ProjectDetailPoints {
   readonly items = input.required<readonly ProjectPoint[]>();
   readonly locale = input.required<AppLanguage>();
-  /** 'tabs' shows one item at a time (Figma); 'list' shows every row. */
-  readonly mode = input<'tabs' | 'list'>('list');
+  /** 'tabs' shows one item at a time (Figma); 'list' shows every row; 'stats' shows value cards. */
+  readonly mode = input<'tabs' | 'list' | 'stats'>('list');
   readonly label = input('');
   readonly subjectLabel = input('');
   readonly titleLabel = input('');

@@ -720,3 +720,59 @@ app-product-detail .detail-status::before {
     grid-template-columns: 1fr;
   }
 }
+
+// Figma: results as 3-column value cards.
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  border: 1px solid #edeeee;
+  border-radius: 14px;
+  background: #f9fafb;
+}
+
+.detail-stats__card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #edeeee;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.detail-stats__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 10px;
+  background: #f4f6f8;
+  color: #64748b;
+}
+
+.detail-stats__icon img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.detail-stats__title {
+  margin-top: 24px;
+  color: #475467;
+  font-size: 12px;
+}
+
+.detail-stats__value {
+  color: #101828;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .detail-stats {
+    grid-template-columns: 1fr;
+  }
+}

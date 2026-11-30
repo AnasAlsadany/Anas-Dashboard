@@ -1,4 +1,23 @@
-@if (mode() === 'tabs') {
+@if (mode() === 'stats') {
+  <ul class="detail-stats">
+    @for (item of items(); track item.id) {
+      @let art = visual(item);
+      <li class="detail-stats__card">
+        <span class="detail-stats__icon" aria-hidden="true">
+          @if (art.image) {
+            <img [src]="art.image" alt="" />
+          } @else if (art.icon) {
+            <i class="pi" [class]="art.icon"></i>
+          } @else {
+            <i class="pi pi-chart-line"></i>
+          }
+        </span>
+        <span class="detail-stats__title">{{ text(item.title) }}</span>
+        <strong class="detail-stats__value">{{ text(item.body) }}</strong>
+      </li>
+    }
+  </ul>
+} @else if (mode() === 'tabs') {
   <div class="detail-tabs">
     <div class="detail-tabs__row">
       @for (item of items(); track item.id; let index = $index) {

@@ -174,7 +174,7 @@
   </div>
 </div>
 
-<section class="editor-section editor-section--soft">
+<section class="editor-section editor-section--soft editor-section--tabs">
   <header class="editor-section__head">
     <h2>{{ editor.copy('project.aboutCards') }}</h2>
     <span class="icon-badge" aria-hidden="true"><i class="pi pi-id-card"></i></span>
@@ -197,7 +197,7 @@
         [locale]="editor.locale()"
         [uploadKeyPrefix]="uploadPrefix"
         [clearable]="true"
-        [actions]="true"
+        [actions]="false"
         [active]="aboutTab() === index"
         [removeDisabled]="editor.draft().aboutCards.length === 1"
         [removeLabel]="editor.copy('project.deleteTitle')"

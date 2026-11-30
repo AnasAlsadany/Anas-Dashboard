@@ -172,6 +172,7 @@ export const ar: { [K in keyof typeof en]: string } = {
   'product.page.why': 'لماذا منتجات كود التقنية؟',
   'product.page.addFeature': 'إضافة ميزة جديدة',
   'product.page.addFeatureAction': 'إضافة الميزة +',
+  'product.page.addSectorAction': 'إضافة القطاع +',
   'product.page.editFeature': 'تعديل الميزة',
   'product.page.featureBody': 'وصف للميزة',
   'product.page.featureBodyPh': 'وصف مختصر للميزة',

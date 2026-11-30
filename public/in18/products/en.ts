@@ -170,6 +170,7 @@ export const en = {
   'product.page.why': 'Why CodeTech Products?',
   'product.page.addFeature': 'Add A New Feature',
   'product.page.addFeatureAction': 'Add Feature +',
+  'product.page.addSectorAction': 'Add +',
   'product.page.editFeature': 'Edit Feature',
   'product.page.featureBody': 'Feature Description',
   'product.page.featureBodyPh': 'Short Description For The Feature',

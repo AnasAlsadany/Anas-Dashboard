@@ -279,7 +279,7 @@ describe('ProjectDetailPage', () => {
     expect(root.textContent).toContain('About The Project');
     expect(root.textContent).toContain('Why this project');
 
-    openTab(fixture, 'Key Challenges');
+    openTab(fixture, 'Challenges');
     expect(root.textContent).toContain('Key Project Challenges');
     expect(root.textContent).toContain('Integration complexity');
     expect(root.textContent).toContain('Digital Integration');

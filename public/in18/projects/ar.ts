@@ -20,6 +20,7 @@ export const ar: { [K in keyof typeof en]: string } = {
   'project.summaryPh': 'اكتب وصفًا مختصرًا للمشروع',
   'project.back': 'العودة للمشاريع',
   'project.saveDraft': 'حفظ كمسودة',
+  'project.undo': 'تراجع',
   'project.publish': 'نشر',
   'project.unpublish': 'إلغاء النشر',
   'project.next': 'التالي',

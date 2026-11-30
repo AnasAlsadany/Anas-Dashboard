@@ -239,4 +239,30 @@ describe('project.mapper per-language media', () => {
     const untouched = toProjectWrite({ ...base, aboutCards: [card] });
     expect(untouched.overview_cards?.[0]?.subject).toEqual({ ar: 'عنوان', en: 'Title' });
   });
+  it('keeps the card subject through a serialised draft and accepts old drafts without it', () => {
+    const base = blankProject();
+    const card = {
+      ...base.aboutCards[0]!,
+      title: localeText('عنوان', 'Title'),
+      body: localeText('نص', 'Body'),
+    };
+    const withSubject = {
+      ...base,
+      aboutCards: [{ ...card, subjectInput: localeText('موضوع', 'Subject') }],
+    };
+    const restored = JSON.parse(JSON.stringify(withSubject)) as typeof withSubject;
+    expect(restored.aboutCards[0]?.subjectInput).toEqual(localeText('موضوع', 'Subject'));
+    expect(toProjectWrite(restored).overview_cards?.[0]?.subject).toEqual({
+      ar: 'موضوع',
+      en: 'Subject',
+    });
+    const oldDraft = JSON.parse(
+      JSON.stringify({ ...base, aboutCards: [card] }),
+    ) as typeof withSubject;
+    expect(oldDraft.aboutCards[0]?.subjectInput).toBeUndefined();
+    expect(toProjectWrite(oldDraft).overview_cards?.[0]?.subject).toEqual({
+      ar: 'عنوان',
+      en: 'Title',
+    });
+  });
 });

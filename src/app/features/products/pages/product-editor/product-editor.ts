@@ -156,6 +156,7 @@ import { ProductsService } from '../../services/products.service';
     SeoStep,
   ],
   templateUrl: './product-editor.html',
+  host: { '[class.product-editor--create]': "mode() === 'create'" },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductEditor {

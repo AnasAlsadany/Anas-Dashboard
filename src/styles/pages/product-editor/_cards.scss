@@ -233,3 +233,17 @@ app-project-info-step .editor-section--soft.editor-section--tabs .feature-card {
   border-radius: 0;
   background: transparent;
 }
+
+/* Figma add frames (native 100%, nodes 143-206169 and neighbors): the active tab
+   is neutral like its card and the trash stays fully red. Matches the projects
+   add-mode treatment. */
+app-product-editor.product-editor--create .editor-section--features .feature-card.is-active .feature-card__tab,
+app-product-editor.product-editor--create .editor-section--stats .feature-card.is-active .feature-card__tab,
+app-product-editor.product-editor--create .editor-section--tabs .feature-card.is-active .feature-card__tab {
+  background: #f9fafb;
+  color: var(--app-text);
+}
+
+app-product-editor.product-editor--create .feature-card__remove:disabled {
+  opacity: 1;
+}

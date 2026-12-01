@@ -490,7 +490,11 @@
 
 .project-detail__about .detail-field__lead > .pi {
   order: 1;
-  margin-inline-start: auto;
+}
+
+// Description box: label on top, text right under it (Figma), not centered in the tall box.
+.project-detail__about .detail-fields > .detail-field:last-child {
+  justify-content: flex-start;
 }
 
 .project-detail__about .project-detail__shot {
@@ -618,7 +622,6 @@
 
 :host(.project-detail__about-cards) .detail-field__lead > .pi {
   order: 1;
-  margin-inline-start: auto;
 }
 
 :host(.project-detail__about-cards) .detail-tabs__media img {
@@ -696,10 +699,12 @@
 }
 
 .detail-tabs--white .detail-field {
-  gap: 8px;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  box-sizing: border-box;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid #edeeee;
+  border-radius: 16px;
+  background: #fff;
 }
 
 .detail-tabs--white .detail-field:last-child {
@@ -709,7 +714,9 @@
 }
 
 .detail-tabs--white .detail-field span {
-  color: #475467;
+  color: #7087a8;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .detail-tabs--white .detail-field strong,
@@ -717,16 +724,19 @@
   box-sizing: border-box;
   align-items: center;
   width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid #edeeee;
-  border-radius: 16px;
-  background: #fff;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .detail-tabs--white .detail-field:last-child p {
   flex: 1;
   align-items: flex-start;
+}
+
+.detail-field__lead > .pi {
+  order: 1;
 }
 
 .detail-tabs--white .detail-tabs__media {
@@ -935,4 +945,51 @@
 .detail-field strong,
 .detail-field p {
   font-weight: 400;
+}
+
+// The tile actions sit at the end corner: left in RTL (Figma), right in LTR.
+:host-context([dir='ltr']) .detail-tile__actions {
+  right: 8px;
+  left: auto;
+}
+
+// Solutions list (Figma): title 16px semibold, one muted 12px line under it.
+.challenge-grid strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.challenge-grid small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+// Solutions image (Figma): framed block, same frame as the other attached images.
+.detail-split .detail-photo {
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #edeeee;
+  border-radius: 16px;
+  background: #fff;
+}
+
+// Tool tiles show the logo only (Figma). The title stays available to screen readers.
+.project-detail__tool figcaption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Phones: the six step tabs keep their text width and the strip scrolls sideways,
+// instead of squeezing the labels on top of each other.
+@media (max-width: 800px) {
+  :host ::ng-deep .project-detail app-page-tabs .p-tab {
+    flex: 0 0 auto;
+    min-width: max-content;
+    white-space: nowrap;
+  }
 }

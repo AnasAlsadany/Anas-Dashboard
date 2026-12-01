@@ -488,6 +488,15 @@ app-product-detail app-page-tabs .p-tab {
   border-radius: 12px;
 }
 
+app-product-detail .step-card {
+  background: var(--app-surface);
+}
+
+app-product-detail .step-card img {
+  width: 150px;
+  height: 120px;
+}
+
 .faq-list {
   display: flex;
   flex-direction: column;

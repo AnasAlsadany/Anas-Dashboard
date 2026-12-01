@@ -595,9 +595,26 @@
 }
 
 /* Figma add SEO frame (native 100%): no character counters and the description
-   box is the standard two-line height. Create mode only; edit frame unverified. */
+   box is the standard two-line height. Create mode only. */
 app-product-editor.product-editor--create .editor-section--seo .counter {
   display: none;
+}
+
+/* Figma edit SEO frame (native 100%, leftmost frame of the edit row): the
+   description keeps its 0/160 counter, but no keywords counter is shown. */
+app-product-editor .editor-section--seo .field:not(.seo-description) > .counter {
+  display: none;
+}
+
+/* Same frame: the description box is 92px tall (the add-mode 72px box plus the
+   visible counter row) and no textarea shows the native resize grip. */
+app-product-editor:not(.product-editor--create) .seo-description .p-textarea {
+  height: 92px;
+  min-height: 92px;
+}
+
+app-product-editor .seo-description .p-textarea {
+  resize: none;
 }
 
 app-product-editor.product-editor--create .seo-description .p-textarea {

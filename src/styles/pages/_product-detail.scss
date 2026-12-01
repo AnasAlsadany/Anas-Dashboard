@@ -501,11 +501,28 @@ app-product-detail app-page-tabs .p-tab {
   background: var(--app-surface);
 }
 
+app-product-detail .faq-item {
+  background: #f9fafb;
+}
+
 .faq-item header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+app-product-detail .faq-item header {
+  justify-content: flex-start;
+}
+
+app-product-detail .faq-item header span {
+  order: -1;
+}
+
+app-product-detail .faq-item p {
+  border: 1px solid $detail-border;
+  background: var(--app-surface);
 }
 
 .faq-item header strong {

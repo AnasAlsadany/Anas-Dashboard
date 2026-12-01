@@ -572,18 +572,7 @@
   color: #1c81d3;
 }
 
-// About cards only. Other tab strips keep the 137px width.
-:host(.project-detail__about-cards) .detail-tabs__item {
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
-}
-
-:host(.project-detail__about-cards) .detail-tabs__item .detail-tabs__tab {
-  block-size: 49px;
-  height: 49px;
-}
-
+// About cards use the same compact tab strip as challenges (137px x 44px).
 :host(.project-detail__about-cards) .detail-tabs__panel {
   grid-template-columns: minmax(0, 61fr) minmax(0, 39fr);
 }
@@ -843,7 +832,7 @@
 
 .detail-stats__title {
   margin-top: 36px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .detail-stats__card {

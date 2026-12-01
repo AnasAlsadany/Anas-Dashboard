@@ -27,19 +27,22 @@
             [actions]="true"
             [clearable]="true"
             [removeDisabled]="editor.draft().solutions.length === 1"
-            [removeLabel]="editor.copy('project.deleteTitle')"
+            [removeLabel]="editor.copy('project.removeItem')"
             (titleChange)="editor.setPoint('solutions', index, 'title', $event)"
             (bodyChange)="editor.setPoint('solutions', index, 'body', $event)"
             (imageChange)="editor.setPointImage('solutions', index, $event)"
             (imageCleared)="editor.clearPointImage('solutions', index)"
-            (removed)="editor.removePoint('solutions', index); selectTab('solutions', index - 1)"
+            (removed)="
+              editor.removePoint('solutions', index);
+              tabRemoved('solutions', index, editor.draft().solutions.length)
+            "
           />
         }
         <button
           type="button"
           class="add-row"
           (click)="
-            editor.addPoint('solutions'); selectTab('solutions', editor.draft().solutions.length)
+            editor.addPoint('solutions'); tabAdded('solutions', editor.draft().solutions.length)
           "
         >
           <span class="add-row__mark" aria-hidden="true"><i class="pi pi-plus"></i></span>
@@ -109,28 +112,9 @@
     >
       @for (image of editor.draft().gallery; track image.id; let index = $index) {
         <div class="field gallery-tile">
-          <div class="soft-item__head gallery-tile__actions">
-            <span class="field__label gallery-tile__label"
-              >{{ editor.copy('project.galleryItem') }} {{ index + 1 }}</span
-            >
-            <button
-              type="button"
-              class="feature-card__remove gallery-tile__remove"
-              [disabled]="editor.draft().gallery.length === 1 || editor.saving()"
-              [attr.aria-label]="editor.copy('project.deleteTitle')"
-              (click)="editor.confirmRemoveGallery(index)"
-            >
-              <i class="pi pi-trash" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="gallery-tile__download"
-              [attr.aria-label]="editor.copy('project.galleryDownload')"
-              (click)="editor.downloadGallery(index)"
-            >
-              <i class="pi pi-download" aria-hidden="true"></i>
-            </button>
-          </div>
+          <span class="field__label gallery-tile__label"
+            >{{ editor.copy('project.galleryItem') }} {{ index + 1 }}</span
+          >
           <app-product-upload
             [keyPrefix]="uploadPrefix"
             [locale]="editor.locale()"

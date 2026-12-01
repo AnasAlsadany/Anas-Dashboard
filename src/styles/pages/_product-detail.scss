@@ -1,7 +1,7 @@
 $detail-border: #edeeee;
 $detail-navy: var(--app-text);
 $detail-muted: #94a3b8;
-$detail-tab-active: #eef6fd;
+$detail-tab-active: var(--app-accent-tint);
 $detail-radius: 16px;
 
 app-product-detail .page-header {
@@ -126,7 +126,7 @@ app-product-detail app-page-tabs .p-tab {
 .detail-panel__head h2 {
   margin: 0;
   color: $detail-navy;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -137,7 +137,7 @@ app-product-detail app-page-tabs .p-tab {
   border: 0;
   border-radius: 50%;
   background: $detail-tab-active;
-  color: #1c81d3;
+  color: var(--app-accent);
   font-size: 13px;
 }
 
@@ -245,7 +245,7 @@ app-product-detail app-page-tabs .p-tab {
   border-bottom-color: $detail-border;
   border-radius: $detail-radius $detail-radius 0 0;
   background: #f4f5f7;
-  color: #16324f;
+  color: var(--app-text);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -256,10 +256,10 @@ app-product-detail app-page-tabs .p-tab {
 
 .stat-tab.is-active {
   z-index: 2;
-  border-color: #c5ddf5;
+  border-color: var(--app-accent-tint-border);
   border-bottom-color: #fff;
   background: $detail-tab-active;
-  color: #1c81d3;
+  color: var(--app-accent);
   border: none;
 }
 
@@ -438,7 +438,7 @@ app-product-detail app-page-tabs .p-tab {
 
 .sector-card__actions a,
 .sector-card__actions button:first-child {
-  color: #1c81d3;
+  color: var(--app-accent);
 }
 
 .sector-card__actions button:disabled {
@@ -602,6 +602,7 @@ app-product-detail app-page-tabs .p-tab {
 app-product-detail,
 app-project-detail {
   .detail-edit,
+  .detail-feature,
   .detail-delete {
     height: 44px;
   }
@@ -616,28 +617,59 @@ app-project-detail {
   }
 }
 
-// Figma: the published chip sits beside the title (page-header title row), 36px high, pale blue pill with a
-// blue dot. Scoped to the product detail; project/service detail chips keep the global .detail-status.
-app-product-detail .page-header__title-row {
+// Project detail header has three actions (feature, edit, delete); keep them on one row beside the title.
+app-project-detail .page-header {
+  gap: 16px;
+}
+
+app-project-detail .page-header__actions {
+  align-items: center;
+}
+
+// Below 900px the three actions sit on their own row under the title block.
+@media (max-width: 899px) {
+  app-project-detail .page-header {
+    flex-wrap: wrap;
+  }
+
+  app-project-detail .page-header__main {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  app-project-detail .page-header__actions {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+}
+
+// Figma: the published chip sits beside the title (page-header title row), 92x32 (12px text, 4px dot), pale blue pill with a
+// blue dot. Scoped to the product and project details; service detail chips keep the global .detail-status.
+app-product-detail .page-header__title-row,
+app-project-detail .page-header__title-row {
   gap: 24px;
 }
 
-app-product-detail .detail-status {
+app-product-detail .detail-status,
+app-project-detail .detail-status {
   gap: 6px;
-  min-height: 36px;
+  min-height: 32px;
   padding: 0 22px;
-  font-size: 14px;
-  line-height: 1.2;
+  font-size: 12px;
+  line-height: 1.25;
 }
 
-app-product-detail .detail-status:not(.is-draft) {
-  background: #f6f9fe;
-  color: #3269a9;
+app-product-detail .detail-status:not(.is-draft),
+app-project-detail .detail-status:not(.is-draft) {
+  background: var(--app-accent-tint);
+  color: var(--app-accent-hover);
 }
 
-app-product-detail .detail-status::before {
-  width: 6px;
-  height: 6px;
+app-product-detail .detail-status::before,
+app-project-detail .detail-status::before {
+  width: 4px;
+  height: 4px;
 }
 
 // Read-only tabbed items (Figma project details).
@@ -670,8 +702,8 @@ app-product-detail .detail-status::before {
 }
 
 .detail-tabs__tab.is-active {
-  background: #eef6fd;
-  color: #1c81d3;
+  background: var(--app-accent-tint);
+  color: var(--app-accent);
 }
 
 .detail-tabs__panel {
@@ -724,13 +756,13 @@ app-product-detail .detail-status::before {
 // Figma: results as 3-column value cards.
 .detail-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
   margin: 0;
   padding: 12px;
   list-style: none;
   border: 1px solid #edeeee;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #f9fafb;
 }
 

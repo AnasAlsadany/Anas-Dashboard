@@ -2,9 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  computed,
   inject,
   input,
-  computed,
   signal,
   viewChild,
 } from '@angular/core';
@@ -25,10 +25,13 @@ import { HasPermissionDirective } from '../../../../shared/directives/has-permis
 import { ProjectDetailData } from '../../components/project-detail-data/project-detail-data';
 import { ProjectDetailGallery } from '../../components/project-detail-gallery/project-detail-gallery';
 import { ProjectDetailIdentity } from '../../components/project-detail-identity/project-detail-identity';
-import { ProjectDetailSeo } from '../../components/project-detail-seo/project-detail-seo';
 import { PROJECT_STEPS } from '../../constants/project-steps';
 import { readLocale, type Project } from '../../models/project.model';
 import { ProjectsService } from '../../services/projects.service';
+import {
+  ProjectDetailLocalEdits,
+  type ProjectDetailRemoval,
+} from '../../utils/project-detail-local-edits';
 
 @Component({
   selector: 'app-project-detail',
@@ -42,7 +45,6 @@ import { ProjectsService } from '../../services/projects.service';
     ProjectDetailData,
     ProjectDetailGallery,
     ProjectDetailIdentity,
-    ProjectDetailSeo,
   ],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
@@ -54,52 +56,84 @@ export class ProjectDetailPage {
   private readonly router = inject(Router);
   private readonly breadcrumbs = inject(BreadcrumbService);
   private readonly messages = inject(MessageService);
+  private readonly network = inject(NetworkStatusService);
   private readonly confirm = viewChild.required(ConfirmDialog);
   readonly lang = inject(LanguageService);
   readonly id = input.required<string>();
   readonly item = signal<Project | null>(null);
+  /**
+   * TEMPORARY: "feature project" and item/image deletion have no backend endpoint yet, so they
+   * only change this page's local state (see `ProjectDetailLocalEdits`). Replace with the real
+   * integration when the endpoints exist.
+   */
+  protected readonly localEdits = new ProjectDetailLocalEdits();
+  /** The loaded project with the locally removed items hidden. */
+  protected readonly shownItem = computed(() => {
+    const project = this.item();
+    return project ? this.localEdits.apply(project) : null;
+  });
   readonly status = signal<'loading' | 'ready' | 'missing' | 'error' | 'offline'>('loading');
-  private readonly network = inject(NetworkStatusService);
-  private readonly attempt = signal(0);
-  private readonly request = computed(() => ({ id: this.id(), attempt: this.attempt() }));
   readonly tab = signal<string>(PROJECT_STEPS[0].id);
-  readonly tabs: readonly PageTab[] = PROJECT_STEPS.map(({ id, labelKey }) => ({
-    id,
-    labelKey: id === 'challenges' ? 'project.step.challengesEdit' : labelKey,
-  }));
+  // The SEO step exists only in the editor; the read-only details page does not show it.
+  readonly tabs: readonly PageTab[] = PROJECT_STEPS.filter(({ id }) => id !== 'seo').map(
+    ({ id, labelKey }) => ({
+      id,
+      labelKey:
+        id === 'challenges'
+          ? 'project.step.challengesEdit'
+          : id === 'solutions'
+            ? 'project.step.solutionsEdit'
+            : labelKey,
+    }),
+  );
+  private readonly reload = signal(0);
+  private readonly request = computed(() => ({ id: this.id(), reload: this.reload() }));
+  private labeledUrl = '';
 
   constructor() {
     toObservable(this.request)
       .pipe(
         switchMap(({ id }) => {
           this.status.set('loading');
+          this.item.set(null);
+          this.localEdits.reset();
           this.tab.set(PROJECT_STEPS[0].id);
           return this.api.get(id).pipe(
-            map((project) => ({ project, failure: null as 'error' | 'offline' | null })),
-            catchError((error: unknown) =>
-              of({
-                project: null as Project | null,
-                failure: loadFailureStatus(error, this.network.online()),
-              }),
-            ),
+            map((project) => ({ ok: true as const, id, project })),
+            catchError((error: unknown) => of({ ok: false as const, id, error })),
           );
         }),
         takeUntilDestroyed(),
       )
-      .subscribe(({ project, failure }) => {
-        this.item.set(project);
-        this.status.set(failure ?? (project ? 'ready' : 'missing'));
-        if (project) {
-          this.breadcrumbs.setLabel(this.router.url.split('?')[0], this.title(project));
+      .subscribe((result) => {
+        if (!result.ok) {
+          this.relabel('', '');
+          this.status.set(loadFailureStatus(result.error, this.network.online()));
+          return;
         }
+        this.item.set(result.project);
+        this.status.set(result.project ? 'ready' : 'missing');
+        this.relabel(
+          result.project ? `/projects/${result.id}` : '',
+          result.project ? this.title(result.project) : '',
+        );
       });
-    this.destroyRef.onDestroy(() => {
-      this.breadcrumbs.clearLabel(this.router.url.split('?')[0]);
-    });
+    this.destroyRef.onDestroy(() => this.relabel('', ''));
   }
 
   protected retry(): void {
-    this.attempt.update((value) => value + 1);
+    this.reload.update((value) => value + 1);
+  }
+
+  /** Keeps exactly one breadcrumb label: the one for the project currently shown. */
+  private relabel(url: string, label: string): void {
+    if (this.labeledUrl && this.labeledUrl !== url) {
+      this.breadcrumbs.clearLabel(this.labeledUrl);
+    }
+    this.labeledUrl = url;
+    if (url) {
+      this.breadcrumbs.setLabel(url, label);
+    }
   }
 
   protected title(project: Project): string {
@@ -116,26 +150,43 @@ export class ProjectDetailPage {
     }
   }
 
-  // Display only: the backend feature action does not exist yet, so confirming only logs.
-  protected readonly featured = signal(false);
-
-  protected async featureProject(): Promise<void> {
+  /** TEMPORARY local toggle until a feature endpoint exists. Confirm before featuring. */
+  protected async toggleFeatured(): Promise<void> {
     const project = this.item();
-    if (!project || this.featured()) {
+    if (!project) {
       return;
     }
+    if (!this.localEdits.featured()) {
+      const accepted = await this.confirm().ask({
+        title: this.lang.t('project.featureConfirmTitle'),
+        message: this.lang.t('project.featureConfirmMessage'),
+        confirmLabel: this.lang.t('project.featureConfirm'),
+        cancelLabel: this.lang.t('common.cancel'),
+        featured: true,
+      });
+      if (!accepted) {
+        return;
+      }
+    }
+    this.localEdits.toggleFeatured(project.id);
+  }
+
+  /** TEMPORARY: confirms, then hides the item locally. Nothing is sent to the backend. */
+  protected async confirmRemoval(removal: ProjectDetailRemoval): Promise<void> {
+    const project = this.item();
+    if (!project) {
+      return;
+    }
+    const image = removal.kind === 'galleryImage' || removal.kind === 'identityImage';
     const accepted = await this.confirm().ask({
-      title: this.lang.t('project.featureAction'),
-      message: this.lang.t('project.featureMessage'),
-      confirmLabel: this.lang.t('project.featureAction'),
+      title: this.lang.t(image ? 'project.galleryDeleteTitle' : 'project.removeItem'),
+      message: this.lang.t(image ? 'project.removeImageMessage' : 'project.removeItemMessage'),
+      confirmLabel: this.lang.t('about.delete'),
       cancelLabel: this.lang.t('common.cancel'),
-      featured: true,
+      danger: true,
     });
     if (accepted) {
-      this.featured.set(true);
-      console.log('[TODO feature-project] confirmed, no backend call yet', {
-        projectId: project.id,
-      });
+      this.localEdits.remove(project.id, removal);
     }
   }
 

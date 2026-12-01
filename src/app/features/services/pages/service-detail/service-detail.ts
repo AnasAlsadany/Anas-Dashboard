@@ -17,7 +17,8 @@ import { MessageService } from 'primeng/api';
 import { catchError, map, of, switchMap } from 'rxjs';
 
 import { AuthService } from '../../../../core/auth/auth.service';
-import { loadFailureStatus } from '../../../../core/http/api-error';
+import { isApiError, loadFailureStatus } from '../../../../core/http/api-error';
+import { BreadcrumbService } from '../../../../core/services/breadcrumb.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
@@ -82,6 +83,8 @@ export class ServiceDetailPage {
   private readonly auth = inject(AuthService);
   private readonly confirm = viewChild.required(ConfirmDialog);
   private readonly network = inject(NetworkStatusService);
+  private readonly breadcrumbs = inject(BreadcrumbService);
+  private labeledUrl = '';
   readonly lang = inject(LanguageService);
 
   readonly id = input('');
@@ -212,7 +215,29 @@ export class ServiceDetailPage {
               : 'missing',
         );
       });
+    effect(() => {
+      const current = this.item();
+      const label = current ? this.text(current.name) : '';
+      const url = untracked(() => this.router.url.split('?')[0]);
+      if (label) {
+        this.relabel(url, label);
+      }
+    });
+    this.destroyRef.onDestroy(() => {
+      if (this.labeledUrl) {
+        this.breadcrumbs.clearLabel(this.labeledUrl);
+      }
+    });
     this.loadProjects();
+  }
+
+  /** Keeps exactly one breadcrumb label: the service currently shown (Figma: service name). */
+  private relabel(url: string, label: string): void {
+    if (this.labeledUrl && this.labeledUrl !== url) {
+      this.breadcrumbs.clearLabel(this.labeledUrl);
+    }
+    this.labeledUrl = url;
+    this.breadcrumbs.setLabel(url, label);
   }
 
   retry(): void {
@@ -222,7 +247,7 @@ export class ServiceDetailPage {
   loadProjects(): void {
     this.projectsStatus.set('loading');
     this.projectsApi
-      .list()
+      .listAll()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (projects) => {
@@ -310,9 +335,20 @@ export class ServiceDetailPage {
     this.api
       .remove(service.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.messages.add({ severity: 'success', summary: this.lang.t('service.deleted') });
-        void this.router.navigate(['/services']);
+      .subscribe({
+        next: () => {
+          this.messages.add({ severity: 'success', summary: this.lang.t('service.deleted') });
+          void this.router.navigate(['/services']);
+        },
+        error: (error: unknown) => {
+          this.messages.add({
+            severity: 'error',
+            summary:
+              isApiError(error) && error.serverMessage
+                ? error.serverMessage
+                : this.lang.t('common.error'),
+          });
+        },
       });
   }
 

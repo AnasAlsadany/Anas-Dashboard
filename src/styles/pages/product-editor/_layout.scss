@@ -23,31 +23,31 @@
 }
 
 .editor-footer .editor-nav--next {
-  --p-button-primary-background: #1c81d3;
-  --p-button-primary-border-color: #1c81d3;
-  --p-button-primary-hover-background: #1670b8;
-  --p-button-primary-hover-border-color: #1670b8;
-  --p-button-primary-active-background: #125f9c;
-  --p-button-primary-active-border-color: #125f9c;
+  --p-button-primary-background: var(--app-accent);
+  --p-button-primary-border-color: var(--app-accent);
+  --p-button-primary-hover-background: var(--app-accent-hover);
+  --p-button-primary-hover-border-color: var(--app-accent-hover);
+  --p-button-primary-active-background: var(--app-accent-active);
+  --p-button-primary-active-border-color: var(--app-accent-active);
   --p-button-primary-color: #fff;
 
   width: 284.5px;
-  background: #1c81d3;
-  border-color: #1c81d3;
+  background: var(--app-accent);
+  border-color: var(--app-accent);
   color: #fff;
 }
 
 .page-header__actions .editor-save {
-  --p-button-primary-background: #1c81d3;
-  --p-button-primary-border-color: #1c81d3;
-  --p-button-primary-hover-background: #1670b8;
-  --p-button-primary-hover-border-color: #1670b8;
-  --p-button-primary-active-background: #125f9c;
-  --p-button-primary-active-border-color: #125f9c;
+  --p-button-primary-background: var(--app-accent);
+  --p-button-primary-border-color: var(--app-accent);
+  --p-button-primary-hover-background: var(--app-accent-hover);
+  --p-button-primary-hover-border-color: var(--app-accent-hover);
+  --p-button-primary-active-background: var(--app-accent-active);
+  --p-button-primary-active-border-color: var(--app-accent-active);
   --p-button-primary-color: #fff;
 
-  background: #1c81d3;
-  border-color: #1c81d3;
+  background: var(--app-accent);
+  border-color: var(--app-accent);
 }
 
 .editor-footer .editor-nav--back {
@@ -57,13 +57,13 @@
   --p-button-outlined-secondary-border-color: #eceff3;
   --p-button-outlined-secondary-hover-border-color: #eceff3;
   --p-button-outlined-secondary-active-border-color: #eceff3;
-  --p-button-outlined-secondary-color: #12324f;
-  --p-button-outlined-secondary-hover-color: #12324f;
+  --p-button-outlined-secondary-color: var(--app-text);
+  --p-button-outlined-secondary-hover-color: var(--app-text);
 
   width: 286.5px;
   border: 1px solid #eceff3;
   background: #fafafa;
-  color: #12324f;
+  color: var(--app-text);
   opacity: 0.4;
 }
 
@@ -119,6 +119,22 @@ app-product-editor .locale-switch__option.is-active {
   background: var(--app-canvas);
   color: var(--app-text);
   box-shadow: none;
+}
+
+// D8: the inactive language reads as secondary.
+app-product-editor .locale-switch__option:not(.is-active) {
+  color: var(--app-muted);
+  font-weight: 500;
+}
+
+// D4: lighter placeholders on the text inputs.
+app-product-editor {
+  --p-inputtext-placeholder-color: var(--app-text-subtle);
+}
+
+// D7: textareas keep the size the layout gives them (this includes the product description).
+app-product-editor textarea {
+  resize: none;
 }
 
 .editor-layout {
@@ -192,6 +208,11 @@ app-project-editor {
     order: -2;
   }
 
+  // D20: Figma edit-header button text is 14px (the boxes keep their own sizes).
+  .page-header__actions > app-button .p-button {
+    font-size: 14px;
+  }
+
   .page-header__actions > app-button:last-child:not(:first-child) .p-button {
     height: 46px;
     border-radius: 14px;
@@ -239,4 +260,20 @@ app-project-editor {
   .page-header__actions > app-button:last-child:not(:first-child) .p-button {
     padding-inline: 16px;
   }
+}
+
+// D22 (Figma edit tab strip): the active tab reads bold. Products has 8 steps, so its tabs share the row
+// (the global 145px minimum made them overflow and scroll the last ones out of view); Projects already does this.
+app-product-editor,
+app-service-editor,
+app-project-editor {
+  app-page-tabs .p-tab-active {
+    font-weight: 700;
+  }
+}
+
+app-product-editor app-page-tabs .p-tab {
+  flex: 1 0 auto;
+  min-width: max-content;
+  padding: 4px 10px;
 }

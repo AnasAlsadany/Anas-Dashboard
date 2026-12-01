@@ -2,6 +2,9 @@ import { type Routes } from '@angular/router';
 
 import { authGuard, guestGuard, verifyGuard } from './core/guards/auth.guard';
 import { permissionGuard } from './core/guards/permission.guard';
+import { productEditorLeaveGuard } from './features/products/utils/product-editor-leave.guard';
+import { projectEditorLeaveGuard } from './features/projects/utils/project-editor-leave.guard';
+import { seoLeaveGuard } from './features/seo/utils/seo-leave.guard';
 import type { LegalDocumentKind } from './features/sections/models/legal-document.model';
 
 const placeholder = (path: string, titleKey: string, permission?: string): Routes[number] => ({
@@ -225,6 +228,7 @@ export const routes: Routes = [
           {
             path: 'new',
             canActivate: [permissionGuard()],
+            canDeactivate: [productEditorLeaveGuard],
             loadComponent: () =>
               import('./features/products/pages/product-editor/product-editor').then(
                 (m) => m.ProductEditor,
@@ -240,6 +244,7 @@ export const routes: Routes = [
           {
             path: ':id/edit',
             canActivate: [permissionGuard()],
+            canDeactivate: [productEditorLeaveGuard],
             loadComponent: () =>
               import('./features/products/pages/product-editor/product-editor').then(
                 (m) => m.ProductEditor,
@@ -301,6 +306,7 @@ export const routes: Routes = [
           {
             path: 'new',
             canActivate: [permissionGuard()],
+            canDeactivate: [projectEditorLeaveGuard],
             loadComponent: () =>
               import('./features/projects/pages/project-editor/project-editor').then(
                 (m) => m.ProjectEditor,
@@ -317,6 +323,7 @@ export const routes: Routes = [
           {
             path: ':id/edit',
             canActivate: [permissionGuard()],
+            canDeactivate: [projectEditorLeaveGuard],
             loadComponent: () =>
               import('./features/projects/pages/project-editor/project-editor').then(
                 (m) => m.ProjectEditor,
@@ -340,6 +347,9 @@ export const routes: Routes = [
             data: {
               permission: 'projects.view',
               breadcrumb: ':id',
+              // Figma: home > مشروع > إدارة مشروع > project name (same section crumbs as the editor).
+              breadcrumbParent: 'project.crumbManage',
+              breadcrumbGroup: 'project.crumbGroup',
               titleKey: 'nav.projectsItem',
             },
           },
@@ -396,7 +406,7 @@ export const routes: Routes = [
               ),
             data: {
               permission: 'services.view',
-              breadcrumb: 'service.step.why',
+              breadcrumb: ':id',
               titleKey: 'nav.services',
             },
           },
@@ -520,6 +530,7 @@ export const routes: Routes = [
       {
         path: 'seo',
         canActivate: [permissionGuard()],
+        canDeactivate: [seoLeaveGuard],
         loadComponent: () => import('./features/seo/pages/seo/seo').then((m) => m.SeoPage),
         data: {
           permission: 'seo.view',

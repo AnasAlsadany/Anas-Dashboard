@@ -1,14 +1,15 @@
 import type { AppLanguage } from '../../../core/i18n/language';
 import {
+  ICON_LIBRARY_IDS,
+  iconLibrarySrc,
+} from '../../../shared/components/product-upload/icon-library';
+import {
   readMedia,
   type LocalizedMedia,
   type ProjectImage,
   type ProjectMedia,
   type ProjectPoint,
 } from '../models/project.model';
-
-import { iconLibrarySrc } from '../../../shared/components/product-upload/icon-library';
-import { libraryIconId } from '../services/project.mapper';
 
 const ICON_CLASS = /^pi-[a-z0-9-]+$/;
 
@@ -34,12 +35,11 @@ export function projectImageVisual(media: ProjectImage): ProjectPointVisual {
   if (!url) {
     return { icon: '', image: '' };
   }
-  const libraryId = libraryIconId(url);
-  if (libraryId) {
-    return { icon: '', image: iconLibrarySrc(libraryId) };
-  }
   if (url.startsWith('icon:')) {
     const icon = url.slice('icon:'.length);
+    if ((ICON_LIBRARY_IDS as readonly string[]).includes(icon)) {
+      return { icon: '', image: iconLibrarySrc(icon) };
+    }
     return { icon: ICON_CLASS.test(icon) ? icon : '', image: '' };
   }
   return { icon: '', image: url };

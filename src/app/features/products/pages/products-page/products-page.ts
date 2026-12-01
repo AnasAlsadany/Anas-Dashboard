@@ -12,8 +12,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MessageService } from 'primeng/api';
 
+import { loadFailureStatus } from '../../../../core/http/api-error';
 import type { AppLanguage } from '../../../../core/i18n/language';
 import { LanguageService } from '../../../../core/services/language.service';
+import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
@@ -53,7 +55,9 @@ export class ProductsPageManage {
   private readonly messages = inject(MessageService);
   private readonly confirm = viewChild.required(ConfirmDialog);
   readonly lang = inject(LanguageService);
-  readonly status = signal<'loading' | 'ready'>('loading');
+  private readonly network = inject(NetworkStatusService);
+  private loadSeq = 0;
+  readonly status = signal<'loading' | 'ready' | 'error' | 'offline'>('loading');
   readonly content = signal<ProductsPageContent | null>(null);
   readonly editorOpen = signal(false);
   readonly editorKind = signal<EditorKind>('feature');
@@ -61,9 +65,9 @@ export class ProductsPageManage {
   protected readonly editorTitle = computed(() => {
     const edit = this.editorMode() === 'edit';
     if (this.editorKind() === 'feature') {
-      return this.ct(edit ? 'product.page.editFeature' : 'product.page.addFeature');
+      return this.lang.t(edit ? 'product.page.editFeature' : 'product.page.addFeature');
     }
-    return this.ct(edit ? 'product.page.editSector' : 'product.page.addSector');
+    return this.lang.t(edit ? 'product.page.editSector' : 'product.page.addSector');
   });
   readonly locale = signal<AppLanguage>(this.lang.language());
   readonly draftFeature = signal<ProductsPageFeature>(productsPageFeature());
@@ -78,10 +82,6 @@ export class ProductsPageManage {
 
   protected text(value: { ar: string; en: string }): string {
     return readLocale(value, this.locale());
-  }
-
-  protected ct(key: string): string {
-    return this.lang.lookup(key, this.locale()) ?? this.lang.t(key);
   }
 
   protected openFeature(feature?: ProductsPageFeature): void {
@@ -102,12 +102,12 @@ export class ProductsPageManage {
 
   protected saveLabel(): string {
     if (this.editorKind() === 'feature' && this.editorMode() === 'create') {
-      return this.ct('product.page.addFeatureAction');
+      return this.lang.t('product.page.addFeatureAction');
     }
     if (this.editorKind() === 'sector' && this.editorMode() === 'create') {
-      return this.ct('product.page.addSectorAction');
+      return this.lang.t('product.page.addSectorAction');
     }
-    return this.ct('common.saveChanges');
+    return this.lang.t('common.saveChanges');
   }
 
   protected saveEditor(): void {
@@ -132,16 +132,22 @@ export class ProductsPageManage {
     this.api
       .removeFeature(feature.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.content.update((current) =>
-          current
-            ? { ...current, features: current.features.filter((item) => item.id !== feature.id) }
-            : current,
-        );
-        this.messages.add({
-          severity: 'success',
-          summary: this.lang.t('product.page.featureDeleted'),
-        });
+      .subscribe({
+        // The list only changes after the API accepted the delete, so a failure needs no rollback.
+        next: () => {
+          this.content.update((current) =>
+            current
+              ? { ...current, features: current.features.filter((item) => item.id !== feature.id) }
+              : current,
+          );
+          this.messages.add({
+            severity: 'success',
+            summary: this.lang.t('product.page.featureDeleted'),
+          });
+        },
+        error: () => {
+          this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+        },
       });
   }
 
@@ -159,16 +165,22 @@ export class ProductsPageManage {
     this.api
       .removeSector(sector.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.content.update((current) =>
-          current
-            ? { ...current, sectors: current.sectors.filter((item) => item.id !== sector.id) }
-            : current,
-        );
-        this.messages.add({
-          severity: 'success',
-          summary: this.lang.t('product.page.sectorDeleted'),
-        });
+      .subscribe({
+        // The list only changes after the API accepted the delete, so a failure needs no rollback.
+        next: () => {
+          this.content.update((current) =>
+            current
+              ? { ...current, sectors: current.sectors.filter((item) => item.id !== sector.id) }
+              : current,
+          );
+          this.messages.add({
+            severity: 'success',
+            summary: this.lang.t('product.page.sectorDeleted'),
+          });
+        },
+        error: () => {
+          this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+        },
       });
   }
 
@@ -272,14 +284,30 @@ export class ProductsPageManage {
       });
   }
 
+  protected retry(): void {
+    this.load();
+  }
+
   private load(): void {
+    const seq = ++this.loadSeq;
     this.status.set('loading');
     this.api
       .get()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((content) => {
-        this.content.set(content);
-        this.status.set('ready');
+      .subscribe({
+        next: (content) => {
+          if (seq !== this.loadSeq) {
+            return;
+          }
+          this.content.set(content);
+          this.status.set('ready');
+        },
+        error: (error: unknown) => {
+          if (seq !== this.loadSeq) {
+            return;
+          }
+          this.status.set(loadFailureStatus(error, this.network.online()));
+        },
       });
   }
 }

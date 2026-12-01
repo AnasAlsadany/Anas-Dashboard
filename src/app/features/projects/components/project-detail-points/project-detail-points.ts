@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 
 import type { AppLanguage } from '../../../../core/i18n/language';
 import { readLocale, type LocaleText, type ProjectPoint } from '../../models/project.model';
@@ -19,10 +28,44 @@ export class ProjectDetailPoints {
   readonly subjectLabel = input('');
   readonly titleLabel = input('');
   readonly bodyLabel = input('');
-  protected readonly active = signal(0);
+  /** Item images are icons (challenges, features), not photos. */
+  readonly iconMedia = input(false);
+  /** Caption above the item image (Figma), e.g. "Description background". */
+  readonly imageLabel = input('');
+  /** Shows a delete icon on every tab (Figma). The page decides what deleting does. */
+  readonly removable = input(false);
+  readonly removeLabel = input('');
+  /** White tab body and fields (Figma features tab) instead of the default light grey. */
+  readonly whiteSurface = input(false);
+  readonly removed = output<ProjectPoint>();
+  protected readonly active = linkedSignal({ source: this.items, computation: () => 0 });
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private revealed = false;
+
+  constructor() {
+    // The tab row scrolls sideways; keep the active tab visible whenever it changes.
+    afterRenderEffect(() => {
+      const index = this.current();
+      if (this.mode() !== 'tabs') {
+        return;
+      }
+      if (!this.revealed) {
+        this.revealed = true;
+        return;
+      }
+      this.host.nativeElement
+        .querySelectorAll<HTMLElement>('.detail-tabs__item')
+        [index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  }
 
   protected select(index: number): void {
     this.active.set(index);
+  }
+
+  protected remove(item: ProjectPoint): void {
+    this.removed.emit(item);
   }
 
   protected current(): number {

@@ -120,6 +120,7 @@ import {
   isValidProductSlug,
   isValidShortDescription,
   longestProductKeywordLength,
+  splitProductKeywords,
 } from '../../utils/product-field-rules';
 import {
   createModeEditorState,
@@ -138,8 +139,24 @@ import {
   resolveServerErrorFocus,
 } from '../../utils/product-editor-persist';
 import { isApiError, loadFailureStatus, type FieldErrors } from '../../../../core/http/api-error';
-import { ObjectUrls } from '../../../../shared/components/product-upload/object-urls';
+import { ObjectUrls, blobUrls } from '../../../../shared/components/product-upload/object-urls';
 import { ProductsService } from '../../services/products.service';
+
+/** Name of each draft list in the API error paths (`offerings.0.title.ar`, `reasons.1.title.en`). */
+const POINT_LIST_API_KEY: Record<ProductPointList, string> = {
+  features: 'features',
+  challenges: 'challenges',
+  offer: 'offerings',
+  results: 'results',
+  steps: 'workflow_steps',
+  highlights: 'reasons',
+};
+
+const MEDIA_LIST_API_KEY: Record<ProductMediaList, string> = {
+  tools: 'advantages',
+  integrations: 'integrations',
+  identity: 'identity_items',
+};
 
 @Component({
   selector: 'app-product-editor',
@@ -156,8 +173,10 @@ import { ProductsService } from '../../services/products.service';
     SeoStep,
   ],
   templateUrl: './product-editor.html',
-  host: { '[class.product-editor--create]': "mode() === 'create'" },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(window:beforeunload)': 'warnBeforeUnload($event)',
+  },
 })
 export class ProductEditor {
   private readonly api = inject(ProductsService);
@@ -200,6 +219,17 @@ export class ProductEditor {
   );
   readonly serverErrors = signal<FieldErrors>({});
   private readonly reload = signal(0);
+  /** Deep copy of the last loaded or saved product. */
+  private readonly baseline = signal<Product | null>(null);
+  /** The draft object that matches the baseline; any edit replaces the draft reference. */
+  private readonly pristine = signal<Product | null>(null);
+  /** Set once the editor is leaving on purpose (saved or deleted), so the guard stays silent. */
+  private leaving = false;
+  /** True while the undo confirmation is open, so a second call cannot reopen it. */
+  private undoing = false;
+  readonly dirty = computed(
+    () => this.status() === 'ready' && this.pristine() !== null && this.draft() !== this.pristine(),
+  );
 
   readonly mode = toSignal(
     this.route.data.pipe(map((data) => (data['mode'] === 'edit' ? 'edit' : 'create'))),
@@ -220,10 +250,10 @@ export class ProductEditor {
       return;
     }
     const accepted = await this.confirm().ask({
-      title: this.copy('product.deleteTitle'),
-      message: this.copy('product.deleteMessage'),
-      confirmLabel: this.copy('about.delete'),
-      cancelLabel: this.copy('common.cancel'),
+      title: this.ui('product.deleteTitle'),
+      message: this.ui('product.deleteMessage'),
+      confirmLabel: this.ui('about.delete'),
+      cancelLabel: this.ui('common.cancel'),
       danger: true,
     });
     if (!accepted) {
@@ -234,11 +264,11 @@ export class ProductEditor {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          this.messages.add({ severity: 'success', summary: this.copy('product.deleted') });
-          void this.router.navigate(['/products']);
+          this.messages.add({ severity: 'success', summary: this.ui('product.deleted') });
+          this.leaveForList();
         },
         error: () => {
-          this.messages.add({ severity: 'error', summary: this.copy('common.error') });
+          this.messages.add({ severity: 'error', summary: this.ui('common.error') });
         },
       });
   }
@@ -247,23 +277,23 @@ export class ProductEditor {
   readonly wizardSteps = computed(() =>
     this.steps.map((item) => ({
       id: item.id,
-      label: this.copy(item.labelKey),
+      label: this.ui(item.labelKey),
       labelKey: item.labelKey,
     })),
   );
   readonly shellLabels = computed<EditorShellLabels>(() => ({
-    saveDraft: this.copy('product.saveDraft'),
-    publish: this.copy('product.publish'),
-    unpublish: this.copy('product.unpublish'),
-    save: this.copy(this.mode() === 'edit' ? 'common.saveChanges' : 'common.save'),
-    remove: this.copy('about.delete'),
-    undo: this.copy('product.undo'),
-    next: this.copy('product.next'),
-    previous: this.copy('product.previous'),
-    finish: this.copy('product.finish'),
-    loading: this.copy('common.loading'),
-    missing: this.copy('product.notFound'),
-    error: this.copy('common.error'),
+    saveDraft: this.ui('product.saveDraft'),
+    publish: this.ui('product.publish'),
+    unpublish: this.ui('product.unpublish'),
+    save: this.ui(this.mode() === 'edit' ? 'common.saveChanges' : 'common.save'),
+    remove: this.ui('about.delete'),
+    undo: this.ui('product.undo'),
+    next: this.ui('product.next'),
+    previous: this.ui('product.previous'),
+    finish: this.ui('product.finish'),
+    loading: this.ui('common.loading'),
+    missing: this.ui('product.notFound'),
+    error: this.ui('common.error'),
   }));
   readonly lastStep = computed(() => this.step() === PRODUCT_STEPS.length - 1);
 
@@ -318,8 +348,14 @@ export class ProductEditor {
     return readLocale(value, this.locale());
   }
 
+  /** Labels and placeholders inside the form. The locale switch changes these only. */
   copy(key: string): string {
     return this.lang.lookup(key, this.locale()) ?? key;
+  }
+
+  /** Title, tabs, and actions stay in the interface language. */
+  ui(key: string): string {
+    return this.lang.t(key);
   }
 
   useLocale(language: AppLanguage): void {
@@ -336,6 +372,60 @@ export class ProductEditor {
 
   private ordinal(prefix: 'product.unitOrder' | 'product.stepOrder', index: number): string {
     return this.lang.lookup(`${prefix}.${index + 1}`, this.locale()) ?? `${index + 1}`;
+  }
+
+  /** Restores the last loaded or saved product after the user confirms. */
+  async undo(): Promise<void> {
+    const baseline = this.baseline();
+    if (this.undoing || this.mode() !== 'edit' || !baseline || this.saving() || !this.dirty()) {
+      return;
+    }
+    this.undoing = true;
+    try {
+      const accepted = await this.confirm().ask({
+        title: this.ui('product.undoTitle'),
+        message: this.ui('product.undoMessage'),
+        confirmLabel: this.ui('product.undoConfirm'),
+        cancelLabel: this.ui('common.cancel'),
+        danger: true,
+      });
+      if (!accepted || this.saving() || !this.dirty()) {
+        return;
+      }
+      const current = this.draft();
+      const restored = structuredClone(baseline);
+      // Previews created after the baseline; any blob the baseline itself holds stays alive.
+      const kept = blobUrls(restored);
+      const stale = [...blobUrls(current)].filter((url) => !kept.has(url));
+      this.draft.set(restored);
+      this.pristine.set(restored);
+      this.objectUrls.abandon(stale);
+      this.nameError.set(false);
+      this.serverErrors.set({});
+      this.messages.add({ severity: 'info', summary: this.ui('product.undone') });
+    } finally {
+      this.undoing = false;
+    }
+  }
+
+  /** Route guard hook: asks before unsaved changes are dropped. */
+  async canLeave(): Promise<boolean> {
+    if (this.leaving || !this.dirty()) {
+      return true;
+    }
+    return this.confirm().ask({
+      title: this.ui('product.leaveTitle'),
+      message: this.ui('product.leaveMessage'),
+      confirmLabel: this.ui('product.leaveConfirm'),
+      cancelLabel: this.ui('common.cancel'),
+      danger: true,
+    });
+  }
+
+  warnBeforeUnload(event: BeforeUnloadEvent): void {
+    if (this.dirty() && !this.leaving) {
+      event.preventDefault();
+    }
   }
 
   retry(): void {
@@ -358,10 +448,10 @@ export class ProductEditor {
 
   async confirmDraft(): Promise<void> {
     const accepted = await this.confirm().ask({
-      title: this.copy('product.draftConfirmTitle'),
-      message: this.copy('product.draftConfirmMessage'),
-      confirmLabel: this.copy('common.save'),
-      cancelLabel: this.copy('common.cancel'),
+      title: this.ui('product.draftConfirmTitle'),
+      message: this.ui('product.draftConfirmMessage'),
+      confirmLabel: this.ui('common.save'),
+      cancelLabel: this.ui('common.cancel'),
       neutral: true,
     });
     if (accepted) {
@@ -412,11 +502,7 @@ export class ProductEditor {
       draftSetPointField(current, list, index, field, language, value),
     );
     const apiField = field === 'body' ? 'short_description' : 'title';
-    if (list === 'steps') {
-      this.dropServerErrors(`workflow_steps.${index}.${apiField}.${language}`);
-    } else if (list === 'challenges' || list === 'features') {
-      this.dropServerErrors(`${list}.${index}.${apiField}.${language}`);
-    }
+    this.dropServerErrors(`${POINT_LIST_API_KEY[list]}.${index}.${apiField}.${language}`);
   }
 
   addPoint(list: ProductPointList): void {
@@ -444,16 +530,20 @@ export class ProductEditor {
     }
     const language = this.locale();
     this.draft.update((current) => draftSetMediaText(current, list, index, field, language, value));
+    const apiField = field === 'body' ? 'short_description' : 'title';
+    this.dropServerErrors(`${MEDIA_LIST_API_KEY[list]}.${index}.${apiField}.${language}`);
   }
 
   setMediaImage(list: ProductMediaList, index: number, file: { name: string; url: string }): void {
     const language = this.locale();
     this.draft.update((current) => draftSetMediaImage(current, list, index, language, file));
+    this.dropMediaImageErrors(list, index);
   }
 
   clearMediaImage(list: ProductMediaList, index: number): void {
     const language = this.locale();
     this.draft.update((current) => draftClearMediaImage(current, list, index, language));
+    this.dropMediaImageErrors(list, index);
   }
 
   addMedia(list: ProductMediaList): void {
@@ -749,6 +839,8 @@ export class ProductEditor {
     }
     const language = this.locale();
     this.draft.update((current) => draftSetUnit(current, index, field, language, value));
+    const apiField = field === 'body' ? 'short_description' : 'title';
+    this.dropServerErrors(`modules.${index}.${apiField}.${language}`);
   }
 
   setUnitImage(index: number, file: { name: string; url: string }): void {
@@ -813,6 +905,7 @@ export class ProductEditor {
     }
     const language = this.locale();
     this.draft.update((current) => draftSetFaq(current, index, field, language, value));
+    this.dropServerErrors(`faqs.${index}.${field}.${language}`);
   }
 
   addFaq(): void {
@@ -821,6 +914,40 @@ export class ProductEditor {
 
   removeFaq(index: number): void {
     this.draft.update((current) => draftRemoveFaq(current, index));
+  }
+
+  keywordChips(): string[] {
+    return splitProductKeywords(readLocale(this.draft().seo.keywords, this.locale()));
+  }
+
+  keywordKey(event: Event): void {
+    const key = (event as KeyboardEvent).key;
+    if (key === ',' || key === '،') {
+      event.preventDefault();
+      this.addKeywords(event);
+    }
+  }
+
+  addKeywords(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const added = splitProductKeywords(input.value);
+    input.value = '';
+    if (!added.length) {
+      return;
+    }
+    const language = this.locale();
+    const next = [...this.keywordChips(), ...added].join(', ');
+    this.draft.update((current) => draftSetSeo(current, 'keywords', language, next));
+    this.dropServerErrorPrefix(`meta_keywords.${language}`);
+  }
+
+  removeKeyword(index: number): void {
+    const language = this.locale();
+    const next = this.keywordChips()
+      .filter((_, at) => at !== index)
+      .join(', ');
+    this.draft.update((current) => draftSetSeo(current, 'keywords', language, next));
+    this.dropServerErrorPrefix(`meta_keywords.${language}`);
   }
 
   setSeo(field: keyof Product['seo'], event: Event): void {
@@ -892,11 +1019,12 @@ export class ProductEditor {
         next: (saved) => {
           this.objectUrls.sync(previous, saved);
           this.draft.set(saved);
+          this.markSaved(saved);
           this.nameError.set(false);
           this.serverErrors.set({});
           this.messages.add({ severity: 'success', summary: this.lang.t(message) });
           if (leave) {
-            void this.router.navigate(['/products']);
+            this.leaveForList();
           }
         },
         error: (error: unknown) => {
@@ -933,6 +1061,13 @@ export class ProductEditor {
     }
     if (focus.stepIndex >= 0) {
       this.step.set(focus.stepIndex);
+    }
+  }
+
+  /** Only integrations show a server error on their image, and it is not tied to a language. */
+  private dropMediaImageErrors(list: ProductMediaList, index: number): void {
+    if (list === 'integrations') {
+      this.dropServerErrors(`integrations.${index}.image`);
     }
   }
 
@@ -984,8 +1119,30 @@ export class ProductEditor {
     }
   }
 
+  /** Leaves after a save or delete; the leave guard stays silent unless the navigation fails. */
+  private leaveForList(): void {
+    this.leaving = true;
+    void this.router.navigate(['/products']).then(
+      (navigated) => {
+        if (!navigated) {
+          this.leaving = false;
+        }
+      },
+      (error: unknown) => {
+        this.leaving = false;
+        throw error;
+      },
+    );
+  }
+
+  private markSaved(product: Product): void {
+    this.baseline.set(structuredClone(product));
+    this.pristine.set(product);
+  }
+
   private applyLoadState(state: ProductEditorLoadState): void {
     this.draft.set(state.draft);
+    this.markSaved(state.draft);
     this.step.set(state.step);
     this.passed.set(state.passed);
     this.nameError.set(state.nameError);

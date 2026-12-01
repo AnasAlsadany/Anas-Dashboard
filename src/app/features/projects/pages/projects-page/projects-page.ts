@@ -3,10 +3,8 @@ import {
   Component,
   DestroyRef,
   computed,
-  effect,
   inject,
   signal,
-  untracked,
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -16,8 +14,10 @@ import { InputText } from 'primeng/inputtext';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 
 import { AuthService } from '../../../../core/auth/auth.service';
+import { loadFailureStatus } from '../../../../core/http/api-error';
 import type { AppLanguage } from '../../../../core/i18n/language';
 import { LanguageService } from '../../../../core/services/language.service';
+import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { LocaleSwitch } from '../../../../shared/components/locale-switch/locale-switch';
 import { Modal } from '../../../../shared/components/modal/modal';
@@ -52,7 +52,10 @@ export class ProjectsPageManage {
   private readonly auth = inject(AuthService);
   private readonly confirm = viewChild.required(ConfirmDialog);
   readonly lang = inject(LanguageService);
-  readonly status = signal<'loading' | 'ready'>('loading');
+  private readonly network = inject(NetworkStatusService);
+  readonly status = signal<'loading' | 'ready' | 'error' | 'offline'>('loading');
+  /** Saved stats removed in the open editor; deleted on the server when the editor saves. */
+  private readonly removedIds = signal<string[]>([]);
   readonly content = signal<ProjectsPageContent | null>(null);
   readonly editorOpen = signal(false);
   readonly locale = signal<AppLanguage>(this.lang.language());
@@ -61,7 +64,6 @@ export class ProjectsPageManage {
     return this.lang.lookup(key, this.locale()) ?? this.lang.t(key);
   }
   readonly drafts = signal<ProjectsPageStat[]>([]);
-  private readonly removedIds = signal<string[]>([]);
   readonly saving = signal(false);
 
   readonly canUpdate = computed(() => {
@@ -74,9 +76,11 @@ export class ProjectsPageManage {
   });
 
   constructor() {
-    effect(() => {
-      untracked(() => this.load());
-    });
+    this.load();
+  }
+
+  protected retry(): void {
+    this.load();
   }
 
   protected text(value: LocaleText): string {
@@ -95,12 +99,19 @@ export class ProjectsPageManage {
     return this.locale() === 'ar' ? 'rtl' : 'ltr';
   }
 
+  /** Every remaining stat needs a title and a value in both languages. */
+  protected readonly incomplete = computed(() =>
+    this.drafts().some(
+      (item) =>
+        !item.label.ar.trim() ||
+        !item.label.en.trim() ||
+        !item.value.ar.trim() ||
+        !item.value.en.trim(),
+    ),
+  );
+
   protected canSave(): boolean {
-    const items = this.drafts();
-    if (items.length === 0) {
-      return this.removedIds().length > 0;
-    }
-    return items.every((item) => this.draftText(item.label).trim());
+    return (this.drafts().length > 0 || this.removedIds().length > 0) && !this.incomplete();
   }
 
   protected toggleNumbers(enabled: boolean): void {
@@ -145,15 +156,21 @@ export class ProjectsPageManage {
   }
 
   protected removeDraft(index: number): void {
-    const stat = this.drafts()[index];
-    if (stat && /^\d+$/.test(stat.id)) {
-      this.removedIds.update((ids) => [...ids, stat.id]);
+    if (!this.canDelete()) {
+      return;
+    }
+    const removed = this.drafts()[index];
+    if (!removed) {
+      return;
     }
     this.drafts.update((items) => items.filter((_, itemIndex) => itemIndex !== index));
+    if (removed.id) {
+      this.removedIds.update((ids) => [...ids, removed.id]);
+    }
   }
 
   protected saveNumbers(): void {
-    if (!this.canSave()) {
+    if (!this.canSave() || this.saving()) {
       return;
     }
     this.saving.set(true);
@@ -163,6 +180,7 @@ export class ProjectsPageManage {
       .subscribe({
         next: (numbers) => {
           this.content.update((current) => (current ? { ...current, numbers } : current));
+          this.removedIds.set([]);
           this.saving.set(false);
           this.editorOpen.set(false);
           this.messages.add({
@@ -173,6 +191,8 @@ export class ProjectsPageManage {
         error: () => {
           this.saving.set(false);
           this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+          // Some deletes may already have gone through, so show the server's current list.
+          this.refreshNumbers();
         },
       });
   }
@@ -217,9 +237,33 @@ export class ProjectsPageManage {
     this.api
       .get()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((content) => {
-        this.content.set(content);
-        this.status.set('ready');
+      .subscribe({
+        next: (content) => {
+          this.content.set(content);
+          this.status.set('ready');
+        },
+        error: (error: unknown) => {
+          if (this.content()) {
+            this.status.set('ready');
+            this.messages.add({
+              severity: 'error',
+              summary: this.lang.t('project.page.loadFailed'),
+            });
+            return;
+          }
+          this.status.set(loadFailureStatus(error, this.network.online()));
+        },
+      });
+  }
+
+  /** Background refresh after a failed save; keeps the current list if it fails too. */
+  private refreshNumbers(): void {
+    this.api
+      .get()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (content) => this.content.set(content),
+        error: () => undefined,
       });
   }
 }

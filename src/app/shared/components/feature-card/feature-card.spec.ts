@@ -17,13 +17,6 @@ import { FeatureCard } from './feature-card';
     >
       <p class="projected">Extra content</p>
     </app-feature-card>
-    <app-feature-card
-      label="Bandless"
-      titleLabel="Title"
-      bodyLabel="Body"
-      iconLabel="Icon"
-      [hideBand]="true"
-    />
   `,
 })
 class Host {}
@@ -52,15 +45,5 @@ describe('FeatureCard', () => {
     expect(cards[1].querySelector('.feature-card__body .projected')?.textContent).toBe(
       'Extra content',
     );
-  });
-
-  it('hides the label band only when asked, keeping the body', () => {
-    const fixture = TestBed.createComponent(Host);
-    fixture.detectChanges();
-    const cards = fixture.nativeElement.querySelectorAll('.feature-card');
-
-    expect(cards[0].querySelector('.feature-card__tab')).not.toBeNull();
-    expect(cards[2].querySelector('.feature-card__tab')).toBeNull();
-    expect(cards[2].querySelector('.feature-card__body input')).not.toBeNull();
   });
 });

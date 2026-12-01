@@ -9,6 +9,14 @@ export const en = {
   'product.draftConfirmMessage':
     'Save the current data as a temporary draft so you can come back to it and edit it later, before publishing or final approval.',
   'product.undo': 'Undo',
+  'product.leaveTitle': 'Leave Without Saving?',
+  'product.leaveMessage': 'You Have Unsaved Changes. If You Leave Now They Will Be Lost.',
+  'product.leaveConfirm': 'Leave',
+  'product.undone': 'Changes Reverted To The Last Saved Version',
+  'product.undoTitle': 'Undo Changes?',
+  'product.undoMessage':
+    'Your Unsaved Changes Will Be Discarded And The Product Returns To The Last Saved Version.',
+  'product.undoConfirm': 'Undo',
   'product.publish': 'Publish',
   'product.unpublish': 'Unpublish',
   'product.next': 'Next',
@@ -30,7 +38,6 @@ export const en = {
   'product.step.faq': 'FAQ And Highlights',
   'product.step.seo': 'SEO',
   'product.detail.offerTools': 'What We Offer, Results, And Tools',
-  'product.detail.offerTitle': 'What The Product Offers',
   'product.detail.unitsFeatures': 'System Units And Features',
   'product.live': 'Published',
   'product.editAction': 'Edit',
@@ -43,6 +50,7 @@ export const en = {
   'product.statLabel': 'Description Title',
   'product.statValue': 'Description Value',
   'product.info': 'Product Data',
+  'product.codeCopied': 'Product code copied',
   'product.name': 'Product Title',
   'product.namePh': 'Enter The Product Title',
   'product.summary': 'Product Description',
@@ -157,6 +165,7 @@ export const en = {
   'product.seoTitlePh': 'Enter The SEO Title',
   'product.seoKeywords': 'Keywords',
   'product.seoKeywordsPh': 'Enter Keywords Separated By Commas',
+  'product.removeKeyword': 'Remove Keyword',
   'product.seoKeywordsMaxError': 'Each Keyword Must Not Exceed 50 Characters.',
   'product.seoDescription': 'Meta Description',
   'product.seoDescriptionPh': 'Describe The Product For Search Engines',
@@ -172,6 +181,9 @@ export const en = {
   'product.deleteMessage':
     'Are you sure you want to delete this product? All of its data, images and features will be permanently deleted.',
   'product.deleted': 'Product Deleted',
+  'product.detail.deleteItemTitle': 'Delete Item',
+  'product.detail.deleteItemMessage':
+    'Do you want to delete this item? The change is saved immediately.',
   'product.page.subtitle': 'Manage The Products Page Content Shown On The Site.',
   'product.page.why': 'Why CodeTech Products?',
   'product.page.addFeature': 'Add A New Feature',

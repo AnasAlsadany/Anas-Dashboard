@@ -48,9 +48,9 @@
 }
 
 .icon-library__item.is-selected {
-  border-color: #1c81d3;
-  background: #e8f3fc;
-  color: #1c81d3;
+  border-color: var(--app-accent);
+  background: var(--app-accent-tint);
+  color: var(--app-accent);
 }
 
 .editor-section--features > .editor-section__body,
@@ -98,8 +98,18 @@
   z-index: 1;
   border-color: #edeeee;
   border-bottom-color: #f9fafb;
-  background: #eef6fd;
-  color: #1c81d3;
+  background: var(--app-accent-tint);
+  color: var(--app-accent);
+}
+
+// D1: the active item tab reads as the surface it opens into (inactive tabs unchanged).
+app-product-editor .editor-section .feature-card.is-active .feature-card__tab {
+  background: var(--app-surface);
+}
+
+// An active tab with a validation error keeps the danger colour.
+app-product-editor .editor-section .feature-card.is-active:not(.has-error) .feature-card__tab {
+  color: var(--app-text);
 }
 
 .editor-section--features .feature-card__body,
@@ -232,29 +242,4 @@ app-project-info-step .editor-section--soft.editor-section--tabs .feature-card {
   height: auto;
   border-radius: 0;
   background: transparent;
-}
-
-/* Figma add frames (native 100%, nodes 143-206169 and neighbors): the active tab
-   is neutral like its card and the trash stays fully red. Matches the projects
-   add-mode treatment. */
-app-product-editor.product-editor--create .editor-section--features .feature-card.is-active .feature-card__tab,
-app-product-editor.product-editor--create .editor-section--stats .feature-card.is-active .feature-card__tab,
-app-product-editor.product-editor--create .editor-section--tabs .feature-card.is-active .feature-card__tab {
-  background: #f9fafb;
-  color: var(--app-text);
-}
-
-app-product-editor.product-editor--create .feature-card__remove:disabled {
-  opacity: 1;
-}
-
-/* Figma add frames (143-207414, 143-206169 region, native 100%): feature-card
-   inputs are 47-48px tall and textareas 71-72px. Create mode only. */
-app-product-editor.product-editor--create .feature-card .p-inputtext {
-  min-height: 48px;
-}
-
-app-product-editor.product-editor--create .feature-card .p-textarea {
-  height: 72px;
-  min-height: 72px;
 }

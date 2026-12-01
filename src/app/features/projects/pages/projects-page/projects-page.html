@@ -4,7 +4,13 @@
     [subtitle]="lang.t('project.page.subtitle')"
   />
 
-  @if (status() === 'loading' || !content()) {
+  @if (status() === 'error' || status() === 'offline') {
+    <app-state-view
+      [mode]="status() === 'offline' ? 'offline' : 'error'"
+      [message]="lang.t('project.page.loadFailed')"
+      (retry)="retry()"
+    />
+  } @else if (status() === 'loading' || !content()) {
     <app-state-view mode="loading" [message]="lang.t('common.loading')" />
   } @else if (content(); as page) {
     <article class="projects-numbers-panel">
@@ -46,7 +52,9 @@
               }
               <div class="projects-numbers__copy">
                 <strong>{{ text(stat.label) }}</strong>
-                <p>{{ text(stat.value) }}</p>
+                <p>
+                  <bdi dir="ltr">{{ text(stat.value) }}</bdi>
+                </p>
               </div>
             </article>
           }
@@ -57,17 +65,16 @@
 
   <app-modal
     [(visible)]="editorOpen"
-    [title]="ct('project.page.editStat')"
+    [title]="lang.t('project.page.editStat')"
     icon="pi pi-pencil"
     styleClass="app-modal--wide"
-    [dir]="editorDir()"
     [saving]="saving()"
     [saveDisabled]="!canSave()"
-    [saveLabel]="ct('common.saveChanges')"
-    [cancelLabel]="ct('common.cancel')"
+    [saveLabel]="lang.t('common.saveChanges')"
+    [cancelLabel]="lang.t('common.cancel')"
     (save)="saveNumbers()"
   >
-    <div class="projects-numbers-editor">
+    <div class="projects-numbers-editor" [attr.dir]="editorDir()">
       <app-locale-switch [value]="locale()" (picked)="locale.set($event)" />
 
       <div class="projects-numbers-editor__grid">
@@ -103,6 +110,7 @@
               <input
                 pInputText
                 [fluid]="true"
+                dir="ltr"
                 [value]="draftText(stat.value)"
                 [placeholder]="copy('project.page.statValuePh')"
                 (input)="setDraftField(index, 'value', $event)"
@@ -111,6 +119,11 @@
           </article>
         }
       </div>
+      @if (incomplete()) {
+        <p class="projects-numbers-editor__hint" role="status">
+          {{ ct('project.page.incomplete') }}
+        </p>
+      }
     </div>
   </app-modal>
 

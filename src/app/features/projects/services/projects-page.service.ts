@@ -34,18 +34,19 @@ export class ProjectsPageService {
     return this.patchSections({ stats_visible: enabled });
   }
 
+  /** Deletes the stats removed in the editor, then saves the rest and keeps their order. */
   saveNumbers(
     numbers: ProjectsPageStat[],
     removedIds: readonly string[] = [],
   ): Observable<ProjectsPageStat[]> {
-    const removals: Observable<void> =
-      removedIds.length > 0
-        ? forkJoin(removedIds.map((id) => this.removeStat(id))).pipe(map(() => undefined))
-        : of(undefined);
-    return removals.pipe(
+    const removals = removedIds.filter((id) => /^\d+$/.test(id));
+    const removed$ = removals.length
+      ? forkJoin(removals.map((id) => this.removeStat(id))).pipe(map(() => undefined))
+      : of(undefined);
+    return removed$.pipe(
       switchMap(() => {
         if (numbers.length === 0) {
-          return of([] as ProjectsPageStat[]);
+          return of([]);
         }
         return forkJoin(numbers.map((stat) => this.saveStat(stat))).pipe(
           switchMap((saved) =>

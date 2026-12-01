@@ -32,6 +32,27 @@ import type {
 const SESSION_KEY = 'codetech.session';
 const PENDING_KEY = 'codetech.pending';
 
+const DESIGN_PREVIEW_RESOURCES = [
+  'home',
+  'about',
+  'inquiries',
+  'project_requests',
+  'products',
+  'projects',
+  'services',
+  'knowledge_center',
+  'testimonials',
+  'users',
+  'roles',
+  'site_settings',
+  'help_support',
+  'seo',
+] as const;
+
+const DESIGN_PREVIEW_PERMISSIONS: PermissionName[] = DESIGN_PREVIEW_RESOURCES.flatMap((resource) =>
+  (['view', 'create', 'update', 'delete'] as const).map((action) => `${resource}.${action}`),
+);
+
 const LOGIN_PATH = 'admin/auth/login';
 const LOGOUT_PATH = 'admin/auth/logout';
 const FORGOT_PASSWORD_PATH = 'admin/auth/forgot-password';
@@ -47,11 +68,39 @@ export class AuthService {
   readonly session = signal<AuthSession | null>(this.readSession());
   readonly pendingEmail = signal<string | null>(this.readPending()?.email ?? null);
   readonly isAuthenticated = computed(() => this.session() !== null);
+  /**
+   * True after the session was cleared by an API 401 (see `expireSession`) and until the next
+   * sign-in. Route guards use it to let the user leave an editor whose session is already gone.
+   */
+  readonly sessionExpired = signal(false);
   readonly token = computed(() => this.session()?.token ?? null);
   readonly permissions = computed(() => this.session()?.permissions ?? []);
 
   private profileReady = this.session() === null;
   private restore$: Observable<boolean> | null = null;
+
+  /**
+   * In-memory session for layout review. It is not written to storage, and it carries no API token,
+   * so a 401 from the real backend cannot send the browser back to /login.
+   */
+  enableDesignPreview(): void {
+    this.clearPending();
+    this.session.set({
+      token: '',
+      email: 'preview@local',
+      name: 'Design preview',
+      roleKey: 'Admin',
+      remember: false,
+      profileLoaded: true,
+      avatarUrl: null,
+      permissions: DESIGN_PREVIEW_PERMISSIONS,
+      lastLoginAt: null,
+      username: 'preview',
+      phone: null,
+    });
+    this.profileReady = true;
+    this.sessionExpired.set(false);
+  }
 
   hasPermission(name: PermissionName): boolean {
     return this.permissions().includes(name);
@@ -181,6 +230,9 @@ export class AuthService {
   expireSession(): boolean {
     const hadSession = this.session() !== null || this.readSession() !== null;
     this.clearAllAuth();
+    if (hadSession) {
+      this.sessionExpired.set(true);
+    }
     return hadSession;
   }
 
@@ -241,6 +293,7 @@ export class AuthService {
     this.session.set(session);
     this.writeSession(session);
     this.profileReady = true;
+    this.sessionExpired.set(false);
   }
 
   private sessionFromProfile(

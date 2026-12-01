@@ -1,25 +1,23 @@
 <article class="feature-card" [class.is-active]="active()" [class.has-error]="invalid()">
-  @if (!hideBand()) {
-    <header
-      class="feature-card__tab"
-      role="button"
-      tabindex="0"
-      (click)="selected.emit()"
-      (keydown.enter)="selected.emit()"
-      (keydown.space)="$event.preventDefault(); selected.emit()"
+  <header
+    class="feature-card__tab"
+    role="button"
+    tabindex="0"
+    (click)="selected.emit()"
+    (keydown.enter)="selected.emit()"
+    (keydown.space)="$event.preventDefault(); selected.emit()"
+  >
+    <span>{{ label() }}</span>
+    <button
+      type="button"
+      class="feature-card__remove"
+      [disabled]="removeDisabled()"
+      [attr.aria-label]="removeLabel()"
+      (click)="removed.emit(); $event.stopPropagation()"
     >
-      <span>{{ label() }}</span>
-      <button
-        type="button"
-        class="feature-card__remove"
-        [disabled]="removeDisabled()"
-        [attr.aria-label]="removeLabel()"
-        (click)="removed.emit(); $event.stopPropagation()"
-      >
-        <i [class]="'pi ' + removeIcon()" aria-hidden="true"></i>
-      </button>
-    </header>
-  }
+      <i [class]="'pi ' + removeIcon()" aria-hidden="true"></i>
+    </button>
+  </header>
   <div class="feature-card__body">
     @if (showFields()) {
       <label class="field">

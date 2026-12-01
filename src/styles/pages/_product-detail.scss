@@ -868,3 +868,22 @@ app-product-detail-units .stat-tab,
 app-product-detail-identity .stat-tab {
   flex: 0 0 auto;
 }
+
+app-product-detail .app-sector-card__actions.app-sector-card__actions {
+  gap: 6px;
+}
+
+app-product-detail .app-sector-card__tool.app-sector-card__tool {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+app-product-detail .app-sector-card__tool--edit.app-sector-card__tool {
+  background: #e6f1fb;
+}
+
+app-product-detail .app-sector-card__tool--delete.app-sector-card__tool {
+  background: #fde8e7;
+}

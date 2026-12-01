@@ -610,3 +610,9 @@ app-product-editor.product-editor--create .seo-description .p-textarea {
 app-product-editor.product-editor--create .p-textarea {
   resize: none;
 }
+
+/* Figma add step-2 frame (143-207414, native 100%): a single sector shows no
+   card tab. Hide only for the one-card case so multi-sector switching stays. */
+app-product-editor.product-editor--create .editor-section--sectors .feature-card:only-child > .feature-card__tab {
+  display: none;
+}

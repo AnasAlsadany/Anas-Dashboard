@@ -855,7 +855,22 @@
 }
 
 .detail-stats__icon {
-  justify-self: start;
+  justify-self: end;
+}
+
+// Keep three-column card width even when there are fewer cards (Figma).
+.detail-stats {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+@media (max-width: 800px) {
+  .detail-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-stats__title {
+  color: #101828;
 }
 
 .detail-stats__value {

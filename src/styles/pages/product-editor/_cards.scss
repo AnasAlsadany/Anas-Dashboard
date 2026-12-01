@@ -247,3 +247,14 @@ app-product-editor.product-editor--create .editor-section--tabs .feature-card.is
 app-product-editor.product-editor--create .feature-card__remove:disabled {
   opacity: 1;
 }
+
+/* Figma add frames (143-207414, 143-206169 region, native 100%): feature-card
+   inputs are 47-48px tall and textareas 71-72px. Create mode only. */
+app-product-editor.product-editor--create .feature-card .p-inputtext {
+  min-height: 48px;
+}
+
+app-product-editor.product-editor--create .feature-card .p-textarea {
+  height: 72px;
+  min-height: 72px;
+}

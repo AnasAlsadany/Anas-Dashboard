@@ -593,3 +593,15 @@
   background: transparent;
   box-shadow: none;
 }
+
+/* Figma add SEO frame (native 100%): no character counters and the description
+   box is the standard two-line height. Create mode only; edit frame unverified. */
+app-product-editor.product-editor--create .editor-section--seo .counter {
+  display: none;
+}
+
+app-product-editor.product-editor--create .seo-description .p-textarea {
+  height: 72px;
+  min-height: 72px;
+  padding-bottom: 12px;
+}

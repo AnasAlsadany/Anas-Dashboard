@@ -605,3 +605,8 @@ app-product-editor.product-editor--create .seo-description .p-textarea {
   min-height: 72px;
   padding-bottom: 12px;
 }
+
+/* Figma frames never show the native textarea resize grip. Create mode only. */
+app-product-editor.product-editor--create .p-textarea {
+  resize: none;
+}

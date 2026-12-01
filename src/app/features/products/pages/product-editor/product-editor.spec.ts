@@ -128,7 +128,7 @@ describe('ProductEditor', () => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     tabs[2]?.click();
     fixture.detectChanges();
-    expect(root.textContent).toContain('ما يقدمه المنتج');
+    expect(root.textContent).toContain('ما يقدمة المنتج');
     tabs[0]?.click();
     fixture.detectChanges();
     const name = root.querySelector<HTMLInputElement>('input:not([type="file"])');

@@ -25,8 +25,10 @@
         <article class="logo-card">
           @if (iconClass(media(item.image).imageUrl); as icon) {
             <i [class]="icon" aria-hidden="true"></i>
-          } @else if (media(item.image).imageUrl; as integrationUrl) {
+          } @else if (imageOnly(media(item.image).imageUrl); as integrationUrl) {
             <img [src]="integrationUrl" [alt]="text(item.title)" />
+          } @else {
+            <i class="pi pi-link" aria-hidden="true"></i>
           }
           @if (canUpdate()) {
             <span class="sector-card__actions">

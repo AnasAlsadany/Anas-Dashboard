@@ -118,7 +118,7 @@
           <span class="detail-features__icon">
             @if (iconClass(media(feature.image).imageUrl); as icon) {
               <i [class]="icon" aria-hidden="true"></i>
-            } @else if (media(feature.image).imageUrl; as featureImageUrl) {
+            } @else if (imageOnly(media(feature.image).imageUrl); as featureImageUrl) {
               <img [src]="featureImageUrl" alt="" />
             } @else {
               <i class="pi pi-star" aria-hidden="true"></i>

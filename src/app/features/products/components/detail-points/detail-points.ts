@@ -28,6 +28,6 @@ export class DetailPoints {
   }
 
   protected iconClass(url: string): string {
-    return url.startsWith('icon:') ? `pi ${url.slice(5)}` : '';
+    return url.startsWith('icon:pi-') ? `pi ${url.slice(5)}` : '';
   }
 }

@@ -51,6 +51,10 @@ export class ProductDetailInfo {
   }
 
   protected iconClass(url: string): string {
-    return url.startsWith('icon:') ? `pi ${url.slice(5)}` : '';
+    return url.startsWith('icon:pi-') ? `pi ${url.slice(5)}` : '';
+  }
+
+  protected imageOnly(url: string): string {
+    return url && !url.startsWith('icon:') ? url : '';
   }
 }

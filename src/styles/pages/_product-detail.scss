@@ -808,3 +808,37 @@ app-project-detail .detail-status::before {
     grid-template-columns: 1fr;
   }
 }
+
+// Figma product details (nodes 143-209599 / 143-209974): panel header icon badges are 44px
+// neutral circles (sampled bg #f7f8fa, glyph #7087a8), not the 32px accent-tinted default.
+// Scoped to the product details host so project details keep their own overrides.
+app-product-detail .detail-panel__head {
+  gap: 10px;
+}
+
+app-product-detail .detail-panel__head .icon-badge {
+  width: 44px;
+  height: 44px;
+  background: #f7f8fa;
+  color: #7087a8;
+  font-size: 18px;
+}
+
+// Figma product details: feature/challenge list items push the icon box to the far
+// (inline-end) edge of the card instead of packing it next to the text.
+app-product-detail .challenge-grid li,
+app-product-detail .detail-features li {
+  justify-content: space-between;
+}
+
+app-product-detail .challenge-grid .detail-features__icon,
+app-product-detail .detail-features .detail-features__icon {
+  order: 0;
+}
+
+// Figma: the units and identity tab rows hug their content; the info stats row keeps
+// the equal-width tiles.
+app-product-detail-units .stat-tab,
+app-product-detail-identity .stat-tab {
+  flex: 0 0 auto;
+}

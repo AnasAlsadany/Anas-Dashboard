@@ -887,3 +887,14 @@ app-product-detail .app-sector-card__tool--edit.app-sector-card__tool {
 app-product-detail .app-sector-card__tool--delete.app-sector-card__tool {
   background: #fde8e7;
 }
+
+// Figma: the stats panel blends into the card (white, no frame); fields keep their own border.
+app-product-detail-info .stat-panel {
+  padding: 12px 0 0;
+  border: 0;
+  background: transparent;
+}
+
+app-product-detail-info .stat-panel .detail-field {
+  border: 1px solid $detail-border;
+}

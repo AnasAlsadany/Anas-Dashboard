@@ -544,3 +544,15 @@ app-project-editor:not(.project-editor--create)
 app-product-editor app-info-step .field--counted .counter {
   display: none;
 }
+
+// Figma add-product stepper (node 143-206169, native 100%): 14px labels on a 20px
+// line, wrapped to two lines, 16px between the circle and the label.
+app-product-editor .wizard__step {
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+app-product-editor .wizard__label {
+  max-width: 84px;
+}

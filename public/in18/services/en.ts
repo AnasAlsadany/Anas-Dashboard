@@ -21,6 +21,13 @@ export const en = {
   'service.draftConfirmMessage':
     'Save the current data as a temporary draft so you can come back to it and edit it later, before publishing or final approval.',
   'service.undo': 'Undo',
+  'service.leaveTitle': 'Leave Without Saving?',
+  'service.leaveMessage': 'You Have Unsaved Changes. If You Leave Now They Will Be Lost.',
+  'service.leaveConfirm': 'Leave',
+  'service.draftRecoveryTitle': 'Unsaved Changes Found',
+  'service.draftRecoveryMessage': 'A previous unsaved draft was found. Would you like to restore it?',
+  'service.draftRecoveryRestore': 'Restore Draft',
+  'service.draftRecoveryDiscard': 'Discard Draft',
   'service.saveChanges': 'Save changes',
   'service.publish': 'Publish',
   'service.unpublish': 'Unpublish',

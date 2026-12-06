@@ -13,7 +13,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { catchError, map, of, switchMap } from 'rxjs';
 
-import { loadFailureStatus } from '../../../../core/http/api-error';
+import { apiFailureMessage, loadFailureStatus } from '../../../../core/http/api-error';
 import { BreadcrumbService } from '../../../../core/services/breadcrumb.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
@@ -28,10 +28,7 @@ import { ProjectDetailIdentity } from '../../components/project-detail-identity/
 import { PROJECT_STEPS } from '../../constants/project-steps';
 import { readLocale, type Project } from '../../models/project.model';
 import { ProjectsService } from '../../services/projects.service';
-import {
-  ProjectDetailLocalEdits,
-  type ProjectDetailRemoval,
-} from '../../utils/project-detail-local-edits';
+import type { ProjectDetailRemoval } from '../../utils/project-detail-local-edits';
 
 @Component({
   selector: 'app-project-detail',
@@ -61,17 +58,7 @@ export class ProjectDetailPage {
   readonly lang = inject(LanguageService);
   readonly id = input.required<string>();
   readonly item = signal<Project | null>(null);
-  /**
-   * TEMPORARY: "feature project" and item/image deletion have no backend endpoint yet, so they
-   * only change this page's local state (see `ProjectDetailLocalEdits`). Replace with the real
-   * integration when the endpoints exist.
-   */
-  protected readonly localEdits = new ProjectDetailLocalEdits();
-  /** The loaded project with the locally removed items hidden. */
-  protected readonly shownItem = computed(() => {
-    const project = this.item();
-    return project ? this.localEdits.apply(project) : null;
-  });
+  protected readonly featuring = signal(false);
   readonly status = signal<'loading' | 'ready' | 'missing' | 'error' | 'offline'>('loading');
   readonly tab = signal<string>(PROJECT_STEPS[0].id);
   // The SEO step exists only in the editor; the read-only details page does not show it.
@@ -96,7 +83,6 @@ export class ProjectDetailPage {
         switchMap(({ id }) => {
           this.status.set('loading');
           this.item.set(null);
-          this.localEdits.reset();
           this.tab.set(PROJECT_STEPS[0].id);
           return this.api.get(id).pipe(
             map((project) => ({ ok: true as const, id, project })),
@@ -150,44 +136,63 @@ export class ProjectDetailPage {
     }
   }
 
-  /** TEMPORARY local toggle until a feature endpoint exists. Confirm before featuring. */
+  /** Confirms, then persists featuring or unfeaturing through PATCH /projects/{id}/feature. */
   protected async toggleFeatured(): Promise<void> {
     const project = this.item();
-    if (!project) {
+    if (!project || this.featuring()) {
       return;
     }
-    if (!this.localEdits.featured()) {
-      const accepted = await this.confirm().ask({
-        title: this.lang.t('project.featureConfirmTitle'),
-        message: this.lang.t('project.featureConfirmMessage'),
-        confirmLabel: this.lang.t('project.featureConfirm'),
-        cancelLabel: this.lang.t('common.cancel'),
-        featured: true,
-      });
-      if (!accepted) {
-        return;
-      }
+    const next = !project.featured;
+    const accepted = await this.confirm().ask(
+      next
+        ? {
+            title: this.lang.t('project.featureConfirmTitle'),
+            message: this.lang.t('project.featureConfirmMessage'),
+            confirmLabel: this.lang.t('project.featureConfirm'),
+            cancelLabel: this.lang.t('common.cancel'),
+            featured: true,
+          }
+        : {
+            title: this.lang.t('project.unfeatureTitle'),
+            message: this.lang.t('project.unfeatureMessage'),
+            confirmLabel: this.lang.t('project.unfeatureConfirm'),
+            cancelLabel: this.lang.t('common.cancel'),
+          },
+    );
+    if (!accepted) {
+      return;
     }
-    this.localEdits.toggleFeatured(project.id);
+    this.featuring.set(true);
+    this.api
+      .setFeatured(project.id, next)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (saved) => {
+          this.featuring.set(false);
+          this.item.update((current) =>
+            current ? { ...current, featured: saved.featured } : current,
+          );
+          this.messages.add({
+            severity: 'success',
+            summary: this.lang.t(saved.featured ? 'project.featured' : 'project.unfeatured'),
+          });
+        },
+        error: (error: unknown) => {
+          this.featuring.set(false);
+          this.messages.add({
+            severity: 'error',
+            summary: apiFailureMessage(error, this.lang.t('common.error')),
+          });
+        },
+      });
   }
 
-  /** TEMPORARY: confirms, then hides the item locally. Nothing is sent to the backend. */
-  protected async confirmRemoval(removal: ProjectDetailRemoval): Promise<void> {
-    const project = this.item();
-    if (!project) {
-      return;
-    }
-    const image = removal.kind === 'galleryImage' || removal.kind === 'identityImage';
-    const accepted = await this.confirm().ask({
-      title: this.lang.t(image ? 'project.galleryDeleteTitle' : 'project.removeItem'),
-      message: this.lang.t(image ? 'project.removeImageMessage' : 'project.removeItemMessage'),
-      confirmLabel: this.lang.t('about.delete'),
-      cancelLabel: this.lang.t('common.cancel'),
-      danger: true,
-    });
-    if (accepted) {
-      this.localEdits.remove(project.id, removal);
-    }
+  /**
+   * Item-level delete has no verified backend contract. Remove controls stay visible but
+   * disabled; residual `removed` events are ignored (no toast, no local mutation, no API).
+   */
+  protected confirmRemoval(_removal: ProjectDetailRemoval): void {
+    /* intentionally no-op */
   }
 
   protected async removeProject(): Promise<void> {
@@ -213,8 +218,11 @@ export class ProjectDetailPage {
           this.messages.add({ severity: 'success', summary: this.lang.t('project.deleted') });
           void this.router.navigate(['/projects']);
         },
-        error: () => {
-          this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+        error: (error: unknown) => {
+          this.messages.add({
+            severity: 'error',
+            summary: apiFailureMessage(error, this.lang.t('common.error')),
+          });
         },
       });
   }

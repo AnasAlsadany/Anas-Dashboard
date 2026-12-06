@@ -16,7 +16,9 @@ import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 
 import { AuthService } from '../../../../core/auth/auth.service';
+import { roleLabel as localizedRoleName } from '../../../../core/auth/role-label';
 import { loadFailureStatus } from '../../../../core/http/api-error';
+import { applyServerFieldErrors } from '../../../../core/http/server-field-errors';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import type { AppLanguage } from '../../../../core/i18n/language';
 import { BreadcrumbService } from '../../../../core/services/breadcrumb.service';
@@ -41,6 +43,7 @@ import {
   isUserStatus,
   userStatusLabelKey,
 } from '../../services/user.mapper';
+import { USER_EDITOR_API_FIELDS, userApiFailureMessage } from '../../utils/user-errors';
 
 type LoadState = 'loading' | 'ready' | 'error' | 'offline' | 'missing';
 
@@ -92,9 +95,13 @@ export class UserDetailPage {
     status: this.fb.control<UserStatus | null>('active', Validators.required),
   });
 
-  readonly editorRoles = computed(() =>
-    this.roles().map((role) => ({ label: role.name, value: role.id })),
-  );
+  readonly editorRoles = computed(() => {
+    this.lang.language();
+    return this.roles().map((role) => ({
+      label: localizedRoleName(this.lang, role.name),
+      value: role.id,
+    }));
+  });
 
   readonly statusChoices = computed(() => {
     this.lang.language();
@@ -128,7 +135,8 @@ export class UserDetailPage {
 
   readonly roleLabel = computed(() => {
     this.lang.language();
-    return this.user()?.role?.name || this.lang.t('users.noRole');
+    const name = this.user()?.role?.name;
+    return name ? localizedRoleName(this.lang, name) : this.lang.t('users.noRole');
   });
 
   readonly statusLabel = computed(() => {
@@ -250,7 +258,7 @@ export class UserDetailPage {
           this.saving.set(false);
           this.messages.add({ severity: 'success', summary: this.lang.t('users.updated') });
         },
-        error: () => this.fail(),
+        error: (error: unknown) => this.fail(error),
       });
   }
 
@@ -297,7 +305,10 @@ export class UserDetailPage {
           this.closeEditor();
           this.messages.add({ severity: 'success', summary: this.lang.t('users.updated') });
         },
-        error: () => this.fail(),
+        error: (error: unknown) => {
+          applyServerFieldErrors(this.form, error, USER_EDITOR_API_FIELDS);
+          this.fail(error);
+        },
       });
   }
 
@@ -326,7 +337,7 @@ export class UserDetailPage {
           this.messages.add({ severity: 'success', summary: this.lang.t('users.deleted') });
           void this.router.navigate(['/users']);
         },
-        error: () => this.fail(),
+        error: (error: unknown) => this.fail(error),
       });
   }
 
@@ -349,8 +360,11 @@ export class UserDetailPage {
     return [stamp.time, stamp.date].filter(Boolean).join(' · ');
   }
 
-  private fail(): void {
+  private fail(error?: unknown): void {
     this.saving.set(false);
-    this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+    this.messages.add({
+      severity: 'error',
+      summary: userApiFailureMessage(error, this.lang.t('common.error')),
+    });
   }
 }

@@ -22,7 +22,7 @@ import { Popover } from 'primeng/popover';
 
 import type { AppLanguage } from '../../../../core/i18n/language';
 import { AuthService } from '../../../../core/auth/auth.service';
-import { loadFailureStatus } from '../../../../core/http/api-error';
+import { apiFailureMessage, loadFailureStatus } from '../../../../core/http/api-error';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
@@ -189,6 +189,18 @@ export class ReviewsBoard {
 
   readonly countLabel = computed(() =>
     this.lang.t('review.count').replace('{count}', String(this.total())),
+  );
+
+  /** True when the user narrowed the list beyond the default unfiltered board. */
+  readonly filtersActive = computed(
+    () =>
+      this.statusFilter() !== 'all' ||
+      this.searchTerm().trim() !== '' ||
+      this.dateFilter() !== null,
+  );
+
+  readonly emptyMessage = computed(() =>
+    this.lang.t(this.filtersActive() ? 'review.emptyFiltered' : 'review.empty'),
   );
 
   protected page(event: AppPaginatorState): void {
@@ -358,7 +370,10 @@ export class ReviewsBoard {
     }
     this.loadState.set(loadFailureStatus(error, this.network.online()));
     if (this.loadState() === 'error') {
-      this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+      this.messages.add({
+        severity: 'error',
+        summary: apiFailureMessage(error, this.lang.t('common.error')),
+      });
     }
   }
 
@@ -384,9 +399,12 @@ export class ReviewsBoard {
             summary: this.lang.t('review.export'),
           });
         },
-        error: () => {
+        error: (error: unknown) => {
           this.exporting.set(false);
-          this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+          this.messages.add({
+            severity: 'error',
+            summary: apiFailureMessage(error, this.lang.t('common.error')),
+          });
         },
       });
   }
@@ -478,9 +496,12 @@ export class ReviewsBoard {
             this.closeEditor();
             this.messages.add({ severity: 'success', summary: this.lang.t('review.saved') });
           },
-          error: () => {
+          error: (error: unknown) => {
             this.saving.set(false);
-            this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+            this.messages.add({
+              severity: 'error',
+              summary: apiFailureMessage(error, this.lang.t('common.error')),
+            });
           },
         });
       return;
@@ -496,9 +517,12 @@ export class ReviewsBoard {
           this.closeEditor();
           this.messages.add({ severity: 'success', summary: this.lang.t('review.created') });
         },
-        error: () => {
+        error: (error: unknown) => {
           this.saving.set(false);
-          this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+          this.messages.add({
+            severity: 'error',
+            summary: apiFailureMessage(error, this.lang.t('common.error')),
+          });
         },
       });
   }
@@ -516,11 +540,14 @@ export class ReviewsBoard {
           this.reload();
           this.messages.add({ severity: 'success', summary: this.lang.t('review.updated') });
         },
-        error: () => {
+        error: (error: unknown) => {
           this.source.update((rows) =>
             rows.map((row) => (row.id === review.id ? { ...row, published: previous } : row)),
           );
-          this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+          this.messages.add({
+            severity: 'error',
+            summary: apiFailureMessage(error, this.lang.t('common.error')),
+          });
         },
       });
   }
@@ -544,7 +571,11 @@ export class ReviewsBoard {
           this.reload();
           this.messages.add({ severity: 'success', summary: this.lang.t('review.deleted') });
         },
-        error: () => this.messages.add({ severity: 'error', summary: this.lang.t('common.error') }),
+        error: (error: unknown) =>
+          this.messages.add({
+            severity: 'error',
+            summary: apiFailureMessage(error, this.lang.t('common.error')),
+          }),
       });
   }
 }

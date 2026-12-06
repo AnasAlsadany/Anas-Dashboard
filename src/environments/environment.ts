@@ -6,5 +6,4 @@ export const environment: Environment = {
   demo: {
     otp: TEMPORARY_DEMO_OTP,
   },
-  skipAuth: true,
 };

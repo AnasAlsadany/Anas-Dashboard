@@ -2,8 +2,10 @@ import { type Routes } from '@angular/router';
 
 import { authGuard, guestGuard, verifyGuard } from './core/guards/auth.guard';
 import { permissionGuard } from './core/guards/permission.guard';
+import { articleEditorLeaveGuard } from './features/knowledge/utils/article-editor-leave.guard';
 import { productEditorLeaveGuard } from './features/products/utils/product-editor-leave.guard';
 import { projectEditorLeaveGuard } from './features/projects/utils/project-editor-leave.guard';
+import { serviceEditorLeaveGuard } from './features/services/utils/service-editor-leave.guard';
 import { seoLeaveGuard } from './features/seo/utils/seo-leave.guard';
 import type { LegalDocumentKind } from './features/sections/models/legal-document.model';
 
@@ -372,6 +374,7 @@ export const routes: Routes = [
           {
             path: 'new',
             canActivate: [permissionGuard()],
+            canDeactivate: [serviceEditorLeaveGuard],
             loadComponent: () =>
               import('./features/services/pages/service-editor/service-editor').then(
                 (m) => m.ServiceEditor,
@@ -386,6 +389,7 @@ export const routes: Routes = [
           {
             path: ':id/edit',
             canActivate: [permissionGuard()],
+            canDeactivate: [serviceEditorLeaveGuard],
             loadComponent: () =>
               import('./features/services/pages/service-editor/service-editor').then(
                 (m) => m.ServiceEditor,
@@ -433,6 +437,7 @@ export const routes: Routes = [
           {
             path: 'new',
             canActivate: [permissionGuard()],
+            canDeactivate: [articleEditorLeaveGuard],
             loadComponent: () =>
               import('./features/knowledge/pages/article-editor/article-editor').then(
                 (m) => m.ArticleEditor,
@@ -447,6 +452,7 @@ export const routes: Routes = [
           {
             path: ':id/edit',
             canActivate: [permissionGuard()],
+            canDeactivate: [articleEditorLeaveGuard],
             loadComponent: () =>
               import('./features/knowledge/pages/article-editor/article-editor').then(
                 (m) => m.ArticleEditor,

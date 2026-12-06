@@ -18,13 +18,13 @@ import type { ApiEnvelope, FileObject } from '../http/api.model';
 import { AuthError } from './auth.error';
 import type {
   AuthSession,
-  ForgotPasswordRequest,
   LoginPayload,
   LoginRequest,
   PendingAuth,
   PermissionName,
   ProfileUserDto,
   ResetPasswordRequest,
+  SendCodeRequest,
   StoredAuthSession,
   VerifyCodeRequest,
 } from './auth.model';
@@ -32,30 +32,9 @@ import type {
 const SESSION_KEY = 'codetech.session';
 const PENDING_KEY = 'codetech.pending';
 
-const DESIGN_PREVIEW_RESOURCES = [
-  'home',
-  'about',
-  'inquiries',
-  'project_requests',
-  'products',
-  'projects',
-  'services',
-  'knowledge_center',
-  'testimonials',
-  'users',
-  'roles',
-  'site_settings',
-  'help_support',
-  'seo',
-] as const;
-
-const DESIGN_PREVIEW_PERMISSIONS: PermissionName[] = DESIGN_PREVIEW_RESOURCES.flatMap((resource) =>
-  (['view', 'create', 'update', 'delete'] as const).map((action) => `${resource}.${action}`),
-);
-
 const LOGIN_PATH = 'admin/auth/login';
 const LOGOUT_PATH = 'admin/auth/logout';
-const FORGOT_PASSWORD_PATH = 'admin/auth/forgot-password';
+const SEND_CODE_PATH = 'admin/auth/send-code';
 const VERIFY_CODE_PATH = 'admin/auth/verify-code';
 const RESET_PASSWORD_PATH = 'admin/auth/reset-password';
 const PROFILE_PATH = 'admin/profile';
@@ -78,29 +57,6 @@ export class AuthService {
 
   private profileReady = this.session() === null;
   private restore$: Observable<boolean> | null = null;
-
-  /**
-   * In-memory session for layout review. It is not written to storage, and it carries no API token,
-   * so a 401 from the real backend cannot send the browser back to /login.
-   */
-  enableDesignPreview(): void {
-    this.clearPending();
-    this.session.set({
-      token: '',
-      email: 'preview@local',
-      name: 'Design preview',
-      roleKey: 'Admin',
-      remember: false,
-      profileLoaded: true,
-      avatarUrl: null,
-      permissions: DESIGN_PREVIEW_PERMISSIONS,
-      lastLoginAt: null,
-      username: 'preview',
-      phone: null,
-    });
-    this.profileReady = true;
-    this.sessionExpired.set(false);
-  }
 
   hasPermission(name: PermissionName): boolean {
     return this.permissions().includes(name);
@@ -136,7 +92,7 @@ export class AuthService {
       }),
       tap((payload) => this.storePending(this.toPending(payload, remember))),
       switchMap((payload) =>
-        this.requestPasswordReset(payload.user.email).pipe(
+        this.sendCode(payload.user.email).pipe(
           catchError((error: unknown) => {
             this.clearPending();
             return throwError(() => error);
@@ -174,12 +130,12 @@ export class AuthService {
     if (!pending) {
       return throwError(() => new AuthError('missing-pending'));
     }
-    return this.requestPasswordReset(pending.email);
+    return this.sendCode(pending.email);
   }
 
-  requestPasswordReset(email: string): Observable<void> {
-    const body: ForgotPasswordRequest = { email: email.trim() };
-    return this.http.post(apiUrl(this.base, FORGOT_PASSWORD_PATH), body).pipe(
+  sendCode(email: string): Observable<void> {
+    const body: SendCodeRequest = { email: email.trim() };
+    return this.http.post(apiUrl(this.base, SEND_CODE_PATH), body).pipe(
       map(() => undefined),
       catchError((error: unknown) => throwError(() => this.normalize(error))),
     );

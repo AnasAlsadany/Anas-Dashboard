@@ -17,7 +17,9 @@ import { MessageService } from 'primeng/api';
 import { catchError, debounceTime, EMPTY, switchMap } from 'rxjs';
 
 import { AuthService } from '../../../../core/auth/auth.service';
+import { roleLabel } from '../../../../core/auth/role-label';
 import { loadFailureStatus } from '../../../../core/http/api-error';
+import { applyServerFieldErrors } from '../../../../core/http/server-field-errors';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import type { AppLanguage } from '../../../../core/i18n/language';
 import { LanguageService } from '../../../../core/services/language.service';
@@ -50,6 +52,7 @@ import {
   isUserStatus,
   userStatusLabelKey,
 } from '../../services/user.mapper';
+import { USER_EDITOR_API_FIELDS, userApiFailureMessage } from '../../utils/user-errors';
 
 type LoadState = 'loading' | 'ready' | 'error' | 'offline';
 
@@ -115,13 +118,20 @@ export class UsersPage {
     this.lang.language();
     return [
       { label: this.lang.t('users.allRoles'), value: 'all' },
-      ...this.roles().map((role) => ({ label: role.name, value: String(role.id) })),
+      ...this.roles().map((role) => ({
+        label: roleLabel(this.lang, role.name),
+        value: String(role.id),
+      })),
     ];
   });
 
-  readonly editorRoles = computed(() =>
-    this.roles().map((role) => ({ label: role.name, value: role.id })),
-  );
+  readonly editorRoles = computed(() => {
+    this.lang.language();
+    return this.roles().map((role) => ({
+      label: roleLabel(this.lang, role.name),
+      value: role.id,
+    }));
+  });
 
   readonly statusOptions = computed(() => {
     this.lang.language();
@@ -395,9 +405,10 @@ export class UsersPage {
         });
         this.refresh();
       },
-      error: () => {
+      error: (error: unknown) => {
         this.saving.set(false);
-        this.notifyFailure();
+        applyServerFieldErrors(this.form, error, USER_EDITOR_API_FIELDS);
+        this.notifyFailure(error);
       },
     });
   }
@@ -421,7 +432,7 @@ export class UsersPage {
           this.messages.add({ severity: 'success', summary: this.lang.t('users.deleted') });
           this.refresh();
         },
-        error: () => this.notifyFailure(),
+        error: (error: unknown) => this.notifyFailure(error),
       });
   }
 
@@ -445,9 +456,9 @@ export class UsersPage {
           URL.revokeObjectURL(href);
           this.messages.add({ severity: 'success', summary: this.lang.t('users.export') });
         },
-        error: () => {
+        error: (error: unknown) => {
           this.exporting.set(false);
-          this.notifyFailure();
+          this.notifyFailure(error);
         },
       });
   }
@@ -482,7 +493,7 @@ export class UsersPage {
       this.state.set(loadFailureStatus(error, this.network.online()));
       return;
     }
-    this.notifyFailure();
+    this.notifyFailure(error);
   }
 
   private toRow(user: User): UsersTableRow {
@@ -493,7 +504,7 @@ export class UsersPage {
       code: user.code,
       name: { icon: 'pi pi-user', label: user.name },
       role: {
-        label: user.role?.name || this.lang.t('users.noRole'),
+        label: user.role ? roleLabel(this.lang, user.role.name) : this.lang.t('users.noRole'),
         tone: user.role?.isProtected ? 'closed' : user.role ? 'new' : 'neutral',
       },
       email: this.shortEmail(user.email),
@@ -558,7 +569,10 @@ export class UsersPage {
     };
   }
 
-  private notifyFailure(): void {
-    this.messages.add({ severity: 'error', summary: this.lang.t('common.error') });
+  private notifyFailure(error?: unknown): void {
+    this.messages.add({
+      severity: 'error',
+      summary: userApiFailureMessage(error, this.lang.t('common.error')),
+    });
   }
 }

@@ -23,9 +23,10 @@
               <button
                 type="button"
                 class="detail-tabs__remove"
-                [attr.aria-label]="lang.t('project.removeItem')"
-                [title]="lang.t('project.removeItem')"
-                (click)="removed.emit({ kind: 'identityButton', id: button.id })"
+                [attr.aria-label]="lang.t('project.itemDeleteUnavailable')"
+                [title]="lang.t('project.itemDeleteUnavailable')"
+                disabled
+                aria-disabled="true"
               >
                 <i class="pi pi-trash" aria-hidden="true"></i>
               </button>
@@ -34,11 +35,11 @@
         </div>
         @if (buttons()[current()]; as button) {
           <div class="detail-tabs__panel detail-tabs__panel--stacked">
-            <div class="detail-tabs__fields">
+            <div class="detail-tabs__fields project-detail__identity-fields">
               <div class="detail-field">
                 <span>{{ lang.t('project.identityTitle') }}</span>
                 <strong class="detail-field__lead">
-                  <i class="pi pi-pen-to-square" aria-hidden="true"></i>
+                  <i class="pi pi-user" aria-hidden="true"></i>
                   {{ text(button.title) || '—' }}
                 </strong>
               </div>
@@ -46,6 +47,7 @@
                 <div class="detail-field">
                   <span>{{ lang.t('project.detailIdentityBody') }}</span>
                   <p class="detail-field__lead">
+                    <i class="pi pi-align-left" aria-hidden="true"></i>
                     {{ text(button.body) }}
                   </p>
                 </div>
@@ -61,15 +63,10 @@
                       <button
                         type="button"
                         class="detail-tile__btn detail-tile__btn--danger"
-                        [attr.aria-label]="lang.t('project.galleryDeleteTitle')"
-                        [title]="lang.t('project.galleryDeleteTitle')"
-                        (click)="
-                          removed.emit({
-                            kind: 'identityImage',
-                            id: image.id,
-                            parentId: button.id,
-                          })
-                        "
+                        [attr.aria-label]="lang.t('project.itemDeleteUnavailable')"
+                        [title]="lang.t('project.itemDeleteUnavailable')"
+                        disabled
+                        aria-disabled="true"
                       >
                         <i class="pi pi-trash" aria-hidden="true"></i>
                       </button>

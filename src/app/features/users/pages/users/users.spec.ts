@@ -3,9 +3,12 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { of, throwError } from 'rxjs';
+import { vi } from 'vitest';
 
 import { authSession } from '../../../../core/auth/auth-session.fixture';
 import { AuthService } from '../../../../core/auth/auth.service';
+import { ApiError } from '../../../../core/http/api-error';
+import { LanguageService } from '../../../../core/services/language.service';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import { flushDelay, flushUi } from '../../../../../testing/flush-ui';
 import type { User, UserStats } from '../../models/user.model';
@@ -104,5 +107,57 @@ describe('UsersPage', () => {
       list: () => throwError(() => new Error('boom')),
     });
     expect(fixture.componentInstance.state()).toBe('error');
+  });
+
+  it('localizes known Arabic API role names in the table and filters by UI language', async () => {
+    const arabicRoleUser: User = {
+      ...USER,
+      role: { id: 1, name: 'المدير العام', isProtected: true },
+    };
+    const fixture = await render({
+      list: () => of({ items: [arabicRoleUser], total: 1 }),
+      roles: () => of([{ id: 1, name: 'المدير العام', isProtected: true }]),
+    });
+    const page = fixture.componentInstance;
+    const lang = TestBed.inject(LanguageService);
+
+    lang.set('en');
+    await flushUi(fixture);
+    expect(page.tableRows()[0]?.role.label).toBe('Super Admin');
+    expect(page.roleOptions().some((option) => option.label === 'Super Admin')).toBe(true);
+
+    lang.set('ar');
+    await flushUi(fixture);
+    expect(page.tableRows()[0]?.role.label).toBe('أدمن عام');
+    expect(page.roleOptions().some((option) => option.label === 'أدمن عام')).toBe(true);
+  });
+
+  it('toasts the backend validation message when create fails', async () => {
+    const message = 'قيمة حقل البريد الإلكتروني مُستخدمة من قبل.';
+    const fixture = await render({
+      create: () =>
+        throwError(
+          () =>
+            new ApiError(422, message, {
+              email: [message],
+            }),
+        ),
+    });
+    const page = fixture.componentInstance;
+    const toast = vi.spyOn(TestBed.inject(MessageService), 'add');
+    page.openCreate();
+    await flushUi(fixture);
+    page.form.setValue({
+      name: 'سارة',
+      email: 'noura@example.test',
+      phone: '',
+      roleId: 2,
+      status: 'active',
+    });
+    page.save();
+    await flushUi(fixture);
+    expect(toast).toHaveBeenCalledWith({ severity: 'error', summary: message });
+    expect(page.form.controls.email.hasError('server')).toBe(true);
+    expect(page.form.controls.email.getError('server')).toBe(message);
   });
 });

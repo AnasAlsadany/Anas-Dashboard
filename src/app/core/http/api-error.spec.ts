@@ -2,8 +2,10 @@ import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 
 import {
   ApiError,
+  apiFailureMessage,
   isApiError,
   isOfflineFailure,
+  isSafeServerMessage,
   loadFailureStatus,
   statusOf,
   toApiError,
@@ -82,6 +84,66 @@ describe('ApiError.kind matrix', () => {
     expect(error.retryAfterSeconds).toBeNull();
     expect(error.fieldErrors).toEqual({ email: ['required'] });
     expect(error.kind).toBe('validation');
+  });
+});
+
+describe('apiFailureMessage', () => {
+  const fallback = 'Something Went Wrong';
+
+  it('prefers a safe backend message', () => {
+    expect(apiFailureMessage(new ApiError(422, 'Title already exists.'), fallback)).toBe(
+      'Title already exists.',
+    );
+  });
+
+  it('falls back when the backend message is missing or unsafe', () => {
+    expect(apiFailureMessage(new ApiError(500, null), fallback)).toBe(fallback);
+    expect(apiFailureMessage(new ApiError(500, 'SQLSTATE[23000]'), fallback)).toBe(fallback);
+    expect(apiFailureMessage(new ApiError(500, '<html>oops</html>'), fallback)).toBe(fallback);
+    expect(apiFailureMessage(new Error('boom'), fallback)).toBe(fallback);
+  });
+
+  it('uses the first safe field error when message is blank', () => {
+    expect(
+      apiFailureMessage(new ApiError(422, '   ', { title: ['Title is required.'] }), fallback),
+    ).toBe('Title is required.');
+  });
+
+  it('rejects oversized or technical safe-message candidates', () => {
+    expect(isSafeServerMessage('ok')).toBe(true);
+    expect(isSafeServerMessage('Network error')).toBe(false);
+    expect(isSafeServerMessage(`x`.repeat(301))).toBe(false);
+  });
+});
+
+describe('isSafeServerMessage', () => {
+  it('accepts normal Arabic and English validation prose', () => {
+    expect(isSafeServerMessage('العنوان مستخدم مسبقاً')).toBe(true);
+    expect(isSafeServerMessage('Title is required.')).toBe(true);
+    expect(isSafeServerMessage('Please select a title from the list')).toBe(true);
+    expect(isSafeServerMessage('يرجى اختيار عنوان من القائمة')).toBe(true);
+  });
+
+  it('rejects SQL-like text without flagging ordinary select/from prose', () => {
+    expect(isSafeServerMessage('select * from users')).toBe(false);
+    expect(isSafeServerMessage('SELECT id, name FROM accounts WHERE id = 1')).toBe(false);
+    expect(isSafeServerMessage('insert into users values (1)')).toBe(false);
+    expect(isSafeServerMessage('update users set name = x')).toBe(false);
+    expect(isSafeServerMessage('delete from users')).toBe(false);
+  });
+
+  it('rejects HTML, stack traces, SQLSTATE, bearer tokens, empty, and oversized text', () => {
+    expect(isSafeServerMessage('<html><body>Error</body></html>')).toBe(false);
+    expect(
+      isSafeServerMessage(
+        'Error: boom\n    at Object.<anonymous> (/app/src/index.js:10:5)\nStack Trace:',
+      ),
+    ).toBe(false);
+    expect(isSafeServerMessage('SQLSTATE[23000]: Integrity constraint violation')).toBe(false);
+    expect(isSafeServerMessage('Authorization: Bearer abc.def.ghi')).toBe(false);
+    expect(isSafeServerMessage('')).toBe(false);
+    expect(isSafeServerMessage('   ')).toBe(false);
+    expect(isSafeServerMessage('x'.repeat(301))).toBe(false);
   });
 });
 

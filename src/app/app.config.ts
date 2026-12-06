@@ -9,10 +9,7 @@ import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angula
 import { MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 
-import { environment } from '../environments/environment';
-import { provideDesignReviewServices } from './features/design-review/design-review.services';
 import { routes } from './app.routes';
-import { AuthService } from './core/auth/auth.service';
 import { apiInterceptor } from './core/interceptors/api.interceptor';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { LanguageService } from './core/services/language.service';
@@ -35,14 +32,10 @@ export const appConfig: ApplicationConfig = {
     }),
     MessageService,
     { provide: TitleStrategy, useClass: AppTitleStrategy },
-    ...(!environment.production && environment.skipAuth ? [provideDesignReviewServices()] : []),
 
     provideAppInitializer(() => {
       inject(LanguageService);
       inject(LayoutService);
-      if (!environment.production && environment.skipAuth) {
-        inject(AuthService).enableDesignPreview();
-      }
     }),
   ],
 };

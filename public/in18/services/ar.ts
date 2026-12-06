@@ -23,6 +23,13 @@ export const ar: { [K in keyof typeof en]: string } = {
   'service.draftConfirmMessage':
     'حفظ البيانات الحالية كمسودة مؤقتة للرجوع إليها وتعديلها لاحقًا قبل النشر أو الاعتماد النهائي.',
   'service.undo': 'تراجع',
+  'service.leaveTitle': 'مغادرة بدون حفظ؟',
+  'service.leaveMessage': 'لديك تعديلات غير محفوظة، وستفقدها إذا غادرت الصفحة الآن.',
+  'service.leaveConfirm': 'مغادرة',
+  'service.draftRecoveryTitle': 'تم العثور على تعديلات غير محفوظة',
+  'service.draftRecoveryMessage': 'تم العثور على مسودة غير محفوظة سابقًا. هل تريد استعادتها؟',
+  'service.draftRecoveryRestore': 'استعادة المسودة',
+  'service.draftRecoveryDiscard': 'تجاهل المسودة',
   'service.saveChanges': 'حفظ التعديلات',
   'service.publish': 'نشر',
   'service.unpublish': 'إلغاء النشر',

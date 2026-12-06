@@ -38,6 +38,8 @@
               class="detail-tabs__remove"
               [attr.aria-label]="removeLabel()"
               [title]="removeLabel()"
+              [disabled]="removeDisabled()"
+              [attr.aria-disabled]="removeDisabled() ? true : null"
               (click)="remove(item)"
             >
               <i class="pi pi-trash" aria-hidden="true"></i>
@@ -66,7 +68,9 @@
             <div class="detail-field">
               <span>{{ subjectLabel() }}</span>
               <strong class="detail-field__lead">
-                <i class="pi pi-pen-to-square" aria-hidden="true"></i>
+                @if (!whiteSurface()) {
+                  <i class="pi pi-pen-to-square" aria-hidden="true"></i>
+                }
                 {{ text(item.subject) }}
               </strong>
             </div>
@@ -74,7 +78,11 @@
           <div class="detail-field">
             <span>{{ titleLabel() }}</span>
             <strong class="detail-field__lead">
-              <i class="pi pi-pen-to-square" aria-hidden="true"></i>
+              <i
+                class="pi"
+                [class]="subjectLabel() ? 'pi-align-left' : 'pi-pen-to-square'"
+                aria-hidden="true"
+              ></i>
               {{ text(item.title) }}
             </strong>
           </div>
@@ -91,14 +99,6 @@
     @for (item of items(); track item.id) {
       @let art = visual(item);
       <li>
-        <span>
-          @if (text(item.title)) {
-            <strong>{{ text(item.title) }}</strong>
-          }
-          @if (text(item.body)) {
-            <small>{{ text(item.body) }}</small>
-          }
-        </span>
         <span class="detail-features__icon" aria-hidden="true">
           @if (art.image) {
             <img [src]="art.image" alt="" />
@@ -106,6 +106,14 @@
             <i class="pi" [class]="art.icon"></i>
           } @else {
             <i class="pi pi-star"></i>
+          }
+        </span>
+        <span>
+          @if (text(item.title)) {
+            <strong>{{ text(item.title) }}</strong>
+          }
+          @if (text(item.body)) {
+            <small>{{ text(item.body) }}</small>
           }
         </span>
       </li>

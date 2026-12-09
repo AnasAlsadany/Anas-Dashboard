@@ -42,4 +42,15 @@ export class ProductsPageFeatures {
   protected text(value: LocaleText): string {
     return readLocale(value, this.displayLocale());
   }
+
+  protected imageUrl(feature: ProductsPageFeature): string {
+    const url = feature.image[this.displayLocale()]?.imageUrl ?? '';
+    return url && !url.startsWith('icon:') ? url : '';
+  }
+
+  protected iconClass(feature: ProductsPageFeature): string {
+    const url = feature.image[this.displayLocale()]?.imageUrl ?? '';
+    const icon = url.startsWith('icon:') ? url.slice(5) : feature.icon || 'pi-star';
+    return `pi ${icon}`;
+  }
 }

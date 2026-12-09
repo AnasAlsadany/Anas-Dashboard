@@ -1,3 +1,5 @@
+import type { FileObject } from '../../../core/http/api.model';
+import type { AppLanguage } from '../../../core/i18n/language';
 import type {
   ProductsPageDto,
   ProductsPageFeatureDto,
@@ -5,7 +7,12 @@ import type {
   ProductsPageSectorDto,
   ProductsPageSectorWriteDto,
 } from '../models/products-page.api';
-import { localeText, type LocaleText } from '../models/product.model';
+import {
+  emptyProductImage,
+  localeText,
+  type LocaleText,
+  type ProductImage,
+} from '../models/product.model';
 import type {
   ProductsPageContent,
   ProductsPageFeature,
@@ -30,16 +37,27 @@ export function mapProductsPage(dto: ProductsPageDto): ProductsPageContent {
   };
 }
 
+type LocalizedFileInput = { ar?: FileObject | null; en?: FileObject | null };
+
+function mapLocalizedFeatureIcon(
+  value: FileObject | LocalizedFileInput | null | undefined,
+): Record<AppLanguage, ProductImage> {
+  if (!value || typeof value !== 'object') {
+    return { ar: emptyProductImage(), en: emptyProductImage() };
+  }
+  if ('uuid' in value) {
+    return { ar: mapProductMedia(value), en: emptyProductImage() };
+  }
+  return { ar: mapProductMedia(value.ar ?? null), en: mapProductMedia(value.en ?? null) };
+}
+
 function mapFeature(dto: ProductsPageFeatureDto): ProductsPageFeature {
-  const icon = mapProductMedia(dto.icon);
   return {
     id: String(dto.id),
     title: locale(dto.title),
     body: locale(dto.description),
     icon: '',
-    imageName: icon.imageName,
-    imageUrl: icon.imageUrl,
-    imageUuid: icon.imageUuid ?? null,
+    image: mapLocalizedFeatureIcon(dto.icon),
   };
 }
 
@@ -55,14 +73,20 @@ function mapSector(dto: ProductsPageSectorDto): ProductsPageSector {
 
 export function toProductsPageFeatureWrite(
   feature: ProductsPageFeature,
+  preferredLocale: AppLanguage = 'ar',
 ): ProductsPageFeatureWriteDto {
   const body: ProductsPageFeatureWriteDto = {
     title: { ar: feature.title.ar.trim(), en: feature.title.en.trim() },
     description: { ar: feature.body.ar.trim(), en: feature.body.en.trim() },
   };
-  if (feature.imageUuid) {
-    body.icon = feature.imageUuid;
-  } else if (!feature.imageUrl) {
+  const fallbackLocale: AppLanguage = preferredLocale === 'ar' ? 'en' : 'ar';
+  const selected = feature.image[preferredLocale].imageUrl
+    ? feature.image[preferredLocale]
+    : feature.image[fallbackLocale];
+
+  if (selected.imageUuid) {
+    body.icon = selected.imageUuid;
+  } else if (!selected.imageUrl) {
     body.icon = null;
   }
   return body;

@@ -11,7 +11,7 @@ export interface ProductsPageFeatureDto {
   id: number;
   title: ProductLocaleDto;
   description: ProductLocaleDto;
-  icon: FileObject | null;
+  icon: { ar?: FileObject | null; en?: FileObject | null } | FileObject | null;
   sort_order?: number;
 }
 

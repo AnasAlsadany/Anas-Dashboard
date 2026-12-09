@@ -197,9 +197,11 @@ export const ar: { [K in keyof typeof en]: string } = {
   'product.page.sectorTitle': 'اسم القطاع',
   'product.page.sectorTitlePh': 'ادخل اسم القطاع',
   'product.page.deleteFeatureTitle': 'حذف الميزة',
-  'product.page.deleteFeatureMessage': 'هل تريد حذف هذه الميزة؟',
+  'product.page.deleteFeatureMessage':
+    'هل أنت متأكد من حذف هذه الميزة؟ سيتم إزالة الميزة من المنتج ولن تظهر ضمن تفاصيله في الموقع.',
   'product.page.deleteSectorTitle': 'حذف القطاع',
-  'product.page.deleteSectorMessage': 'هل تريد حذف هذا القطاع؟',
+  'product.page.deleteSectorMessage':
+    'هل أنت متأكد من حذف هذا القطاع؟ سيتم حذف القطاع وجميع البيانات المرتبطة به، وقد يؤثر ذلك على المنتجات أو المحتوى التابع له.',
   'product.page.featureSaved': 'تم حفظ الميزة',
   'product.page.sectorSaved': 'تم حفظ القطاع',
   'product.page.featureDeleted': 'تم حذف الميزة',

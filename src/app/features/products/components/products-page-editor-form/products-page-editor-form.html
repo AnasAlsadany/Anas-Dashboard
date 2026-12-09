@@ -28,10 +28,13 @@
     <div class="field">
       <span class="field__label">{{ copy('product.uploadIcon') }}</span>
       <app-product-upload
+        [actions]="false"
         [locale]="locale()"
-        [name]="feature().imageName"
-        [url]="feature().imageUrl"
+        [clearable]="true"
+        [name]="feature().image[locale()].imageName"
+        [url]="feature().image[locale()].imageUrl"
         (picked)="setFeatureImage($event)"
+        (cleared)="clearFeatureImage()"
       />
     </div>
   } @else {

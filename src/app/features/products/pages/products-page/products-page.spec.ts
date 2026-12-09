@@ -222,6 +222,99 @@ describe('ProductsPageManage', () => {
     });
   });
 
+  it('keeps Arabic and English feature images completely independent across tabs and on save', async () => {
+    const fixture = await render();
+    const component = page(fixture);
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    let seq = 0;
+    URL.createObjectURL = () => `blob:feature/${(seq += 1)}`;
+    URL.revokeObjectURL = () => {};
+
+    try {
+      component.openFeature();
+      component.locale.set('ar');
+      fixture.detectChanges();
+
+      const pickImage = (filename: string) => {
+        const input = document.body.querySelector(
+          'app-products-page-editor-form input[type="file"]',
+        ) as HTMLInputElement;
+        expect(input).not.toBeNull();
+        const file = new File([new Uint8Array([1])], filename, { type: 'image/png' });
+        Object.defineProperty(input, 'files', { value: [file], configurable: true });
+        input.dispatchEvent(new Event('change'));
+        fixture.detectChanges();
+      };
+
+      pickImage('ar-feature.png');
+      expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
+      expect(component.draftFeature().image.en.imageUrl).toBe('');
+
+      const switchTo = (index: number) => {
+        const tabs = document.body.querySelectorAll<HTMLButtonElement>(
+          'app-products-page-editor-form .locale-switch__option',
+        );
+        tabs[index]?.click();
+        fixture.detectChanges();
+      };
+
+      // Switch to English tab: Arabic image must not appear here.
+      switchTo(1);
+      expect(component.locale()).toBe('en');
+      expect(
+        document.body.querySelector('app-products-page-editor-form .uploader-file'),
+      ).toBeNull();
+
+      // Upload a distinct image in English tab.
+      pickImage('en-feature.png');
+      expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
+      expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
+      expect(
+        document.body
+          .querySelector('app-products-page-editor-form .uploader-file__name')
+          ?.textContent?.trim(),
+      ).toBe('en-feature.png');
+
+      // Switch back to Arabic tab: Arabic image is preserved.
+      switchTo(0);
+      expect(component.locale()).toBe('ar');
+      expect(
+        document.body
+          .querySelector('app-products-page-editor-form .uploader-file__name')
+          ?.textContent?.trim(),
+      ).toBe('ar-feature.png');
+
+      // Clear Arabic image: English image remains intact.
+      const clearBtn = document.body.querySelector<HTMLButtonElement>(
+        'app-products-page-editor-form .uploader__clear',
+      );
+      expect(clearBtn).not.toBeNull();
+      clearBtn?.click();
+      fixture.detectChanges();
+      expect(component.draftFeature().image.ar.imageUrl).toBe('');
+      expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
+
+      // Re-upload Arabic image and save both independently.
+      pickImage('ar-feature-2.png');
+      component.draftFeature.update((current) => ({
+        ...current,
+        title: localeText('ميزة منفصلة', 'Separate feature'),
+      }));
+      const saveSpy = vi.spyOn(TestBed.inject(ProductsPageService), 'saveFeature');
+      component.saveEditor();
+      await settle(fixture);
+
+      const savedArg = saveSpy.mock.calls[0]?.[0];
+      expect(savedArg?.image.ar.imageName).toBe('ar-feature-2.png');
+      expect(savedArg?.image.en.imageName).toBe('en-feature.png');
+      expect(savedArg?.image.ar.imageUrl).not.toBe(savedArg?.image.en.imageUrl);
+    } finally {
+      URL.createObjectURL = originalCreate;
+      URL.revokeObjectURL = originalRevoke;
+    }
+  });
+
   it('saves a new sector into content and closes the editor', async () => {
     const fixture = await render();
     const component = page(fixture);

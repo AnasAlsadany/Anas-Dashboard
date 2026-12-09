@@ -4,6 +4,7 @@ import { type Observable, forkJoin, from, map, of, switchMap } from 'rxjs';
 
 import { API_BASE_URL, apiUrl } from '../../../core/config/api';
 import type { ApiEnvelope } from '../../../core/http/api.model';
+import type { AppLanguage } from '../../../core/i18n/language';
 import { MediaService } from '../../../core/media/media.service';
 import type {
   ProductsPageDto,
@@ -51,10 +52,13 @@ export class ProductsPageService {
     return this.patchSections({ products_visible: visible });
   }
 
-  saveFeature(feature: ProductsPageFeature): Observable<ProductsPageFeature> {
+  saveFeature(
+    feature: ProductsPageFeature,
+    preferredLocale: AppLanguage = 'ar',
+  ): Observable<ProductsPageFeature> {
     return this.uploadFeatureIcon(feature).pipe(
       switchMap((prepared) => {
-        const body = toProductsPageFeatureWrite(prepared);
+        const body = toProductsPageFeatureWrite(prepared, preferredLocale);
         if (!prepared.id || !/^\d+$/.test(prepared.id)) {
           return this.http.post<ApiEnvelope<ProductsPageFeatureDto>>(
             apiUrl(this.base, FEATURES_PATH),
@@ -130,18 +134,18 @@ export class ProductsPageService {
   }
 
   private uploadFeatureIcon(feature: ProductsPageFeature): Observable<ProductsPageFeature> {
-    if (!isUploadUrl(feature.imageUrl)) {
-      return of(feature);
-    }
-    return fromBlob(feature.imageUrl, feature.imageName || 'icon.png').pipe(
-      switchMap((file) => this.media.upload('image', file)),
-      map((uploaded) => ({
-        ...feature,
-        imageUuid: uploaded.uuid,
-        imageUrl: uploaded.url,
-        imageName: uploaded.file_name || uploaded.name || feature.imageName,
-      })),
-    );
+    return forkJoin({
+      ar: this.uploadImage(
+        feature.image.ar.imageUrl,
+        feature.image.ar.imageName,
+        feature.image.ar.imageUuid,
+      ),
+      en: this.uploadImage(
+        feature.image.en.imageUrl,
+        feature.image.en.imageName,
+        feature.image.en.imageUuid,
+      ),
+    }).pipe(map((image) => ({ ...feature, image })));
   }
 
   private uploadSectorImages(sector: ProductsPageSector): Observable<ProductsPageSector> {

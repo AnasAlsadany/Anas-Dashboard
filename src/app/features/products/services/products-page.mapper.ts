@@ -37,7 +37,10 @@ export function mapProductsPage(dto: ProductsPageDto): ProductsPageContent {
   };
 }
 
-type LocalizedFileInput = { ar?: FileObject | null; en?: FileObject | null };
+interface LocalizedFileInput {
+  ar?: FileObject | null;
+  en?: FileObject | null;
+}
 
 function mapLocalizedFeatureIcon(
   value: FileObject | LocalizedFileInput | null | undefined,

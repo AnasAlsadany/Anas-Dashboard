@@ -484,7 +484,7 @@ export class ReviewsBoard {
         .update(selected.id, draft, media)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
-          next: (saved) => {
+          next: () => {
             this.reload();
             this.saving.set(false);
             this.closeEditor();
@@ -505,7 +505,7 @@ export class ReviewsBoard {
       .create(draft, media)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (saved) => {
+        next: () => {
           this.reload();
           this.saving.set(false);
           this.closeEditor();

@@ -268,7 +268,10 @@ function blankNested(): Omit<
   };
 }
 
-type LocalizedFileInput = { ar?: FileObject | null; en?: FileObject | null };
+interface LocalizedFileInput {
+  ar?: FileObject | null;
+  en?: FileObject | null;
+}
 
 function localizedMedia(value: FileObject | LocalizedFileInput | null | undefined): LocalizedMedia {
   if (!value || typeof value !== 'object') {

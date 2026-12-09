@@ -39,7 +39,10 @@ function serverId(id: string): number | undefined {
   return /^\d+$/.test(id) ? Number(id) : undefined;
 }
 
-type LocalizedFileInput = { ar?: FileObject | null; en?: FileObject | null };
+interface LocalizedFileInput {
+  ar?: FileObject | null;
+  en?: FileObject | null;
+}
 
 function localizedFiles(value: FileObject | LocalizedFileInput | null | undefined): {
   ar: FileObject | null;

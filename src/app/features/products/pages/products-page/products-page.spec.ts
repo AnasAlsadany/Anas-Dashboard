@@ -229,6 +229,7 @@ describe('ProductsPageManage', () => {
     const originalRevoke = URL.revokeObjectURL;
     let seq = 0;
     URL.createObjectURL = () => `blob:feature/${(seq += 1)}`;
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
     URL.revokeObjectURL = () => {};
 
     try {
@@ -251,16 +252,19 @@ describe('ProductsPageManage', () => {
       expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
       expect(component.draftFeature().image.en.imageUrl).toBe('');
 
-      const switchTo = (index: number) => {
-        const tabs = document.body.querySelectorAll<HTMLButtonElement>(
-          'app-products-page-editor-form .locale-switch__option',
-        );
-        tabs[index]?.click();
+      const switchTo = (locale: 'ar' | 'en') => {
+        const tabs = [
+          ...document.body.querySelectorAll<HTMLButtonElement>(
+            'app-products-page-editor-form .locale-switch__option',
+          ),
+        ];
+        const label = locale === 'en' ? 'English' : 'عربي';
+        tabs.find((tab) => tab.textContent?.includes(label))?.click();
         fixture.detectChanges();
       };
 
       // Switch to English tab: Arabic image must not appear here.
-      switchTo(1);
+      switchTo('en');
       expect(component.locale()).toBe('en');
       expect(
         document.body.querySelector('app-products-page-editor-form .uploader-file'),
@@ -277,7 +281,7 @@ describe('ProductsPageManage', () => {
       ).toBe('en-feature.png');
 
       // Switch back to Arabic tab: Arabic image is preserved.
-      switchTo(0);
+      switchTo('ar');
       expect(component.locale()).toBe('ar');
       expect(
         document.body

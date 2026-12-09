@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  type ElementRef,
+  computed,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Tag } from 'primeng/tag';
 import { ToggleSwitch } from 'primeng/toggleswitch';
@@ -25,7 +34,7 @@ export class ReviewCard {
   readonly publishedLabel = input('');
   readonly unpublishedLabel = input('');
   readonly mediaUrl = input('');
-  readonly mediaKind = input<'video' | 'image'>('image');
+  readonly imageUrl = input('');
   readonly playLabel = input('');
   readonly createdAt = input('');
   readonly createdTime = input('');
@@ -44,7 +53,22 @@ export class ReviewCard {
   readonly publishedChange = output<boolean>();
   readonly editRequested = output<void>();
   readonly deleteRequested = output<void>();
-  readonly playRequested = output<void>();
+
+  protected readonly playing = signal(false);
+
+  private readonly player = viewChild<ElementRef<HTMLVideoElement>>('player');
+
+  protected togglePlay(): void {
+    const player = this.player()?.nativeElement;
+    if (!player) {
+      return;
+    }
+    if (player.paused) {
+      void player.play();
+      return;
+    }
+    player.pause();
+  }
 
   protected readonly stars = computed(() =>
     Array.from({ length: 5 }, (_, index) => index < Math.max(0, Math.min(5, this.rating()))),

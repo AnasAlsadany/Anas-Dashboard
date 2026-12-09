@@ -245,11 +245,11 @@ export class ReviewsBoard {
   }
 
   protected mediaUrl(review: Review): string {
-    return pickMedia(review.photo, this.lang.language())?.url || '';
+    return pickMedia(review.video, this.lang.language())?.url || '';
   }
 
-  protected mediaKind(review: Review): 'video' | 'image' {
-    return pickMedia(review.video, this.lang.language()) ? 'video' : 'image';
+  protected imageUrl(review: Review): string {
+    return pickMedia(review.photo, this.lang.language())?.url || '';
   }
 
   protected displayDate(iso: string): string {

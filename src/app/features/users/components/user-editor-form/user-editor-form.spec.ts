@@ -9,6 +9,7 @@ import { UserEditorForm, type UserEditorFormGroup } from './user-editor-form';
 function editorForm(): UserEditorFormGroup {
   return new FormGroup({
     name: new FormControl('', { nonNullable: true }),
+    nameEn: new FormControl('', { nonNullable: true }),
     username: new FormControl('', { nonNullable: true }),
     email: new FormControl('', { nonNullable: true }),
     phone: new FormControl('', { nonNullable: true }),
@@ -29,15 +30,18 @@ describe('UserEditorForm', () => {
     return fixture;
   }
 
-  it('renders the username field in the English view', async () => {
+  it('renders the English name and username fields in the English view', async () => {
     const fixture = await render('en');
-    const field = fixture.nativeElement.querySelector('[formcontrolname="username"]');
-    expect(field).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[formcontrolname="nameEn"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[formcontrolname="username"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[formcontrolname="name"]')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('User Name');
   });
 
-  it('keeps the username field out of the Arabic view', async () => {
+  it('keeps the English name and username fields out of the Arabic view', async () => {
     const fixture = await render('ar');
+    expect(fixture.nativeElement.querySelector('[formcontrolname="name"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[formcontrolname="nameEn"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('[formcontrolname="username"]')).toBeNull();
   });
 

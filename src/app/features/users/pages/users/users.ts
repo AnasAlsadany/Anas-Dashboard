@@ -108,7 +108,8 @@ export class UsersPage {
   readonly editorLocale = signal<AppLanguage>('ar');
 
   readonly form = this.fb.nonNullable.group({
-    name: ['', Validators.required],
+    name: [''],
+    nameEn: [''],
     username: ['', Validators.pattern(USERNAME_PATTERN)],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.pattern(PHONE_PATTERN)],
@@ -321,6 +322,7 @@ export class UsersPage {
     this.editorLocale.set(this.lang.language());
     this.form.reset({
       name: '',
+      nameEn: '',
       username: '',
       email: '',
       phone: '',
@@ -337,6 +339,7 @@ export class UsersPage {
       user.role && isAssignableRoleId(user.role.id, this.roles()) ? user.role.id : null;
     this.form.reset({
       name: user.name,
+      nameEn: user.nameEn ?? '',
       username: user.username ?? '',
       email: user.email,
       phone: user.phone,
@@ -375,6 +378,13 @@ export class UsersPage {
       return;
     }
     const raw = this.form.getRawValue();
+    if (!raw.name.trim() && !raw.nameEn.trim()) {
+      this.form.controls.name.setErrors({ required: true });
+      this.form.controls.name.markAsTouched();
+      this.form.controls.nameEn.setErrors({ required: true });
+      this.form.controls.nameEn.markAsTouched();
+      return;
+    }
     const roleId = raw.roleId;
     if (roleId == null || !isAssignableRoleId(roleId, this.roles())) {
       this.form.controls.roleId.setErrors({ role: true });
@@ -388,6 +398,7 @@ export class UsersPage {
     }
     const draft: UserDraft = {
       name: raw.name.trim(),
+      nameEn: raw.nameEn.trim(),
       username: raw.username.trim(),
       email: raw.email.trim(),
       phone: raw.phone.trim(),

@@ -29,6 +29,7 @@ export interface UserEditorRoleOption {
 
 export type UserEditorFormGroup = FormGroup<{
   name: FormControl<string>;
+  nameEn: FormControl<string>;
   username: FormControl<string>;
   email: FormControl<string>;
   phone: FormControl<string>;
@@ -91,7 +92,7 @@ export class UserEditorForm {
   }
 
   serverMessage(
-    name: 'name' | 'username' | 'email' | 'phone' | 'roleId' | 'status',
+    name: 'name' | 'nameEn' | 'username' | 'email' | 'phone' | 'roleId' | 'status',
   ): string | null {
     const value = this.form().controls[name].getError('server');
     return typeof value === 'string' && value.trim() ? value : null;

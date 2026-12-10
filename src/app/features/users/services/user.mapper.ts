@@ -80,6 +80,7 @@ export function mapUser(dto: UserDto): User {
     id: String(dto.id),
     code: dto.code,
     name: dto.name,
+    nameEn: dto.name_en ?? null,
     username: dto.username,
     email: dto.email,
     phone: dto.phone ?? '',
@@ -108,9 +109,12 @@ export function toUserWriteDto(draft: UserDraft, avatar: string | null | undefin
   if (!isUserStatus(draft.status)) {
     throw new Error('invalid-user-status');
   }
+  const name = draft.name.trim();
+  const nameEn = draft.nameEn.trim();
   const username = draft.username.trim();
   const body: UserWriteDto = {
-    name: draft.name.trim(),
+    name: name ? name : nameEn,
+    name_en: nameEn ? nameEn : null,
     username: username ? username : null,
     email: draft.email.trim(),
     phone: draft.phone.trim() ? draft.phone.trim() : null,

@@ -12,6 +12,7 @@ export interface UserDto {
   id: number;
   code: string;
   name: string;
+  name_en?: string | null;
   username: string | null;
   email: string;
   phone: string | null;
@@ -41,6 +42,7 @@ export interface UserStatsDto {
 
 export interface UserWriteDto {
   name: string;
+  name_en: string | null;
   username: string | null;
   email: string;
   phone: string | null;

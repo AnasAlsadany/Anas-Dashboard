@@ -137,6 +137,7 @@ describe('UsersService', () => {
     const { api, http } = setup();
     const draft: UserDraft = {
       name: 'يوسف',
+      nameEn: 'Yousef',
       username: 'yousef_99',
       email: 'yousef@codetech.test',
       phone: '+966 55 000 0000',
@@ -163,6 +164,7 @@ describe('UsersService', () => {
     expect(created.request.method).toBe('POST');
     expect(created.request.body).toEqual({
       name: 'يوسف',
+      name_en: 'Yousef',
       username: 'yousef_99',
       email: 'yousef@codetech.test',
       phone: '+966 55 000 0000',
@@ -178,6 +180,7 @@ describe('UsersService', () => {
     const { api, http } = setup();
     const draft: UserDraft = {
       name: 'يوسف',
+      nameEn: '   ',
       username: '  ',
       email: 'yousef@codetech.test',
       phone: '',
@@ -190,6 +193,7 @@ describe('UsersService', () => {
     expect(Object.keys(req.request.body as object).sort()).toEqual([
       'email',
       'name',
+      'name_en',
       'phone',
       'role_id',
       'status',
@@ -211,6 +215,7 @@ describe('UsersService', () => {
         '7',
         {
           name: 'يوسف',
+          nameEn: '',
           username: '',
           email: 'yousef@codetech.test',
           phone: '+966550000000',
@@ -233,6 +238,7 @@ describe('UsersService', () => {
       api.create(
         {
           name: 'يوسف',
+          nameEn: '',
           username: '',
           email: 'yousef@codetech.test',
           phone: '',

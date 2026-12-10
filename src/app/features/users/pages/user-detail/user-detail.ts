@@ -89,7 +89,8 @@ export class UserDetailPage {
   readonly editorLocale = signal<AppLanguage>('ar');
 
   readonly form = this.fb.nonNullable.group({
-    name: ['', Validators.required],
+    name: [''],
+    nameEn: [''],
     username: ['', Validators.pattern(USERNAME_PATTERN)],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.pattern(PHONE_PATTERN)],
@@ -223,6 +224,7 @@ export class UserDetailPage {
       current.role && isAssignableRoleId(current.role.id, this.roles()) ? current.role.id : null;
     this.form.reset({
       name: current.name,
+      nameEn: current.nameEn ?? '',
       username: current.username ?? '',
       email: current.email,
       phone: current.phone,
@@ -274,6 +276,13 @@ export class UserDetailPage {
       return;
     }
     const raw = this.form.getRawValue();
+    if (!raw.name.trim() && !raw.nameEn.trim()) {
+      this.form.controls.name.setErrors({ required: true });
+      this.form.controls.name.markAsTouched();
+      this.form.controls.nameEn.setErrors({ required: true });
+      this.form.controls.nameEn.markAsTouched();
+      return;
+    }
     const roleId = raw.roleId;
     if (roleId == null || !isAssignableRoleId(roleId, this.roles())) {
       this.form.controls.roleId.setErrors({ role: true });
@@ -291,6 +300,7 @@ export class UserDetailPage {
     }
     const draft: UserDraft = {
       name: raw.name.trim(),
+      nameEn: raw.nameEn.trim(),
       username: raw.username.trim(),
       email: raw.email.trim(),
       phone: raw.phone.trim(),

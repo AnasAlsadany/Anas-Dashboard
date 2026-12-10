@@ -46,7 +46,7 @@
 .seo-panel {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   padding: $seo-card-pad;
   border: 1px solid $seo-card-border;
   border-radius: $seo-radius-card;
@@ -92,7 +92,7 @@
   place-items: center;
   width: $seo-badge-size;
   height: $seo-badge-size;
-  border-radius: 50%;
+  border-radius: $seo-radius-tab;
   background: $seo-badge-bg;
   color: $seo-badge-icon;
   font-size: 22px;
@@ -102,14 +102,14 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding: 12px;
+  padding: 8px;
   border: 1px solid $seo-inner-border;
   border-radius: $seo-radius-inner;
   background: #fff;
 }
 
 .seo-panel .locale-switch__option {
-  height: $seo-tab-height;
+  height: 48px;
   border-radius: $seo-radius-tab;
   background: transparent;
   color: $seo-tab-text;
@@ -182,8 +182,7 @@
 }
 
 .seo-panel .p-textarea {
-  min-height: $seo-textarea-height;
-  padding: 20px;
+  padding: 20px 20px 28px;
   line-height: 1.7;
 }
 
@@ -206,23 +205,6 @@
   background: $seo-badge-bg;
   color: $seo-badge-icon;
   font-size: 18px;
-}
-
-.seo-count {
-  position: relative;
-}
-
-.seo-count .p-textarea {
-  padding-bottom: 34px;
-}
-
-.seo-count span {
-  position: absolute;
-  bottom: 14px;
-  left: 20px;
-  color: $seo-muted;
-  font-size: 13px;
-  pointer-events: none;
 }
 
 .seo-drop {

@@ -131,7 +131,7 @@ describe('SeoPage', () => {
     description!.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    expect(root.querySelector('.seo-count span')?.textContent).toBe('5/160');
+    expect(root.querySelector('.field--counted .counter')?.textContent).toBe('5/160');
 
     const revert = root.querySelectorAll('p-button')[1].querySelector('button');
     expect(revert?.disabled).toBe(false);
@@ -139,7 +139,7 @@ describe('SeoPage', () => {
     fixture.detectChanges();
 
     expect(root.querySelector<HTMLTextAreaElement>('#seo-description')?.value).toBe('');
-    expect(root.querySelector('.seo-count span')?.textContent).toBe('0/160');
+    expect(root.querySelector('.field--counted .counter')?.textContent).toBe('0/160');
     http.verify();
   });
 

@@ -43,18 +43,18 @@
     </div>
     <div class="field">
       <label class="field__label" for="seo-description">{{ text('seo.description') }}</label>
-      <div class="seo-count">
+      <span class="field--counted">
         <textarea
           pTextarea
           id="seo-description"
-          rows="4"
+          rows="2"
           [fluid]="true"
           formControlName="description"
           [maxlength]="max"
           [placeholder]="text('seo.descriptionPh')"
         ></textarea>
-        <span>{{ count() }}/{{ max }}</span>
-      </div>
+        <small class="counter">{{ count() }}/{{ max }}</small>
+      </span>
     </div>
   </form>
 </app-seo-panel>

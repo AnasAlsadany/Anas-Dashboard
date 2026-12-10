@@ -30,7 +30,7 @@
     </label>
   } @else {
     <label class="field">
-      <span class="field__label">{{ t('users.name') }}</span>
+      <span class="field__label">{{ t('users.userName') }}</span>
       <p-iconfield>
         <p-inputicon class="pi pi-user" />
         <input
@@ -49,35 +49,6 @@
       @if (form().controls.nameEn.touched && form().controls.nameEn.invalid) {
         <app-field-error id="user-name-en-error">{{
           serverMessage('nameEn') || t('users.required')
-        }}</app-field-error>
-      }
-    </label>
-  }
-
-  @if (locale() === 'en') {
-    <label class="field">
-      <span class="field__label">{{ t('users.userName') }}</span>
-      <p-iconfield>
-        <p-inputicon class="pi pi-at" />
-        <input
-          pInputText
-          [fluid]="true"
-          dir="ltr"
-          formControlName="username"
-          [invalid]="form().controls.username.touched && form().controls.username.invalid"
-          [attr.aria-invalid]="
-            form().controls.username.touched && form().controls.username.invalid
-          "
-          [attr.aria-describedby]="
-            form().controls.username.touched && form().controls.username.invalid
-              ? 'user-username-error'
-              : null
-          "
-        />
-      </p-iconfield>
-      @if (form().controls.username.touched && form().controls.username.invalid) {
-        <app-field-error id="user-username-error">{{
-          serverMessage('username') || t('users.invalidUsername')
         }}</app-field-error>
       }
     </label>

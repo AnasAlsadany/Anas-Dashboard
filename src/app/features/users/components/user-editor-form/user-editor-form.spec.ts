@@ -10,7 +10,6 @@ function editorForm(): UserEditorFormGroup {
   return new FormGroup({
     name: new FormControl('', { nonNullable: true }),
     nameEn: new FormControl('', { nonNullable: true }),
-    username: new FormControl('', { nonNullable: true }),
     email: new FormControl('', { nonNullable: true }),
     phone: new FormControl('', { nonNullable: true }),
     roleId: new FormControl<number | null>(null),
@@ -30,30 +29,28 @@ describe('UserEditorForm', () => {
     return fixture;
   }
 
-  it('renders the English name and username fields in the English view', async () => {
+  it('renders the English name field labelled User Name in the English view', async () => {
     const fixture = await render('en');
     expect(fixture.nativeElement.querySelector('[formcontrolname="nameEn"]')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('[formcontrolname="username"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('[formcontrolname="name"]')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('User Name');
   });
 
-  it('keeps the English name and username fields out of the Arabic view', async () => {
+  it('keeps the English name field out of the Arabic view', async () => {
     const fixture = await render('ar');
     expect(fixture.nativeElement.querySelector('[formcontrolname="name"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('[formcontrolname="nameEn"]')).toBeNull();
-    expect(fixture.nativeElement.querySelector('[formcontrolname="username"]')).toBeNull();
   });
 
-  it('shows the username validation message once the field has an error', async () => {
+  it('shows the English name validation message once the field has an error', async () => {
     const fixture = await render('en');
-    const control = fixture.componentInstance.form().controls.username;
+    const control = fixture.componentInstance.form().controls.nameEn;
     control.setErrors({ pattern: true });
     control.markAsTouched();
     fixture.changeDetectorRef.markForCheck();
     await flushUi(fixture);
-    const error = fixture.nativeElement.querySelector('#user-username-error');
+    const error = fixture.nativeElement.querySelector('#user-name-en-error');
     expect(error).not.toBeNull();
-    expect(error.textContent).toContain('Username');
+    expect(error.textContent).toContain('Required');
   });
 });

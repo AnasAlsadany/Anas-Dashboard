@@ -20,7 +20,6 @@ const USER: User = {
   code: 'USE-00004',
   name: 'نورة القحطاني',
   nameEn: null,
-  username: null,
   email: 'noura@example.test',
   phone: '0551111004',
   role: { id: 2, name: 'Editor', isProtected: false },
@@ -151,7 +150,6 @@ describe('UsersPage', () => {
     page.form.setValue({
       name: 'سارة',
       nameEn: '',
-      username: '',
       email: 'noura@example.test',
       phone: '',
       roleId: 2,
@@ -162,24 +160,6 @@ describe('UsersPage', () => {
     expect(toast).toHaveBeenCalledWith({ severity: 'error', summary: message });
     expect(page.form.controls.email.hasError('server')).toBe(true);
     expect(page.form.controls.email.getError('server')).toBe(message);
-  });
-
-  it('loads the saved username into the editor and sends it back on save', async () => {
-    const withUsername: User = { ...USER, username: 'noura_99' };
-    const fixture = await render({
-      list: () => of({ items: [withUsername], total: 1 }),
-      update: () => of(withUsername),
-    });
-    const page = fixture.componentInstance;
-    const spy = vi.spyOn(TestBed.inject(UsersService), 'update');
-
-    page.openEdit(withUsername);
-    await flushUi(fixture);
-    expect(page.form.controls.username.value).toBe('noura_99');
-
-    page.save();
-    await flushUi(fixture);
-    expect(spy.mock.calls[0]?.[1].username).toBe('noura_99');
   });
 
   it('prefills the English name from name_en and sends both names on save', async () => {
@@ -213,7 +193,6 @@ describe('UsersPage', () => {
     page.form.setValue({
       name: '  ',
       nameEn: ' Sara ',
-      username: '',
       email: 'sara@example.test',
       phone: '',
       roleId: 2,
@@ -237,7 +216,6 @@ describe('UsersPage', () => {
     page.form.setValue({
       name: '',
       nameEn: '',
-      username: '',
       email: 'sara@example.test',
       phone: '',
       roleId: 2,
@@ -251,21 +229,5 @@ describe('UsersPage', () => {
     expect(page.form.controls.nameEn.hasError('required')).toBe(true);
   });
 
-  it('treats the username as optional and rejects values that break its format', async () => {
-    const fixture = await render();
-    const page = fixture.componentInstance;
-    page.openCreate();
-    await flushUi(fixture);
-
-    const control = page.form.controls.username;
-    control.setValue('');
-    expect(control.valid).toBe(true);
-    control.setValue('noura_99');
-    expect(control.valid).toBe(true);
-    control.setValue('ab');
-    expect(control.valid).toBe(false);
-    control.setValue('noura 99');
-    expect(control.valid).toBe(false);
-  });
 
 });

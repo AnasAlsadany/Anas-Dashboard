@@ -18,7 +18,6 @@ function userDto(overrides: Partial<UserDto> = {}): UserDto {
     id: 7,
     code: 'USE-00007',
     name: 'يوسف احمد',
-    username: null,
     email: 'yousef@codetech.test',
     phone: '+966 55 000 0000',
     status: 'active',
@@ -138,7 +137,6 @@ describe('UsersService', () => {
     const draft: UserDraft = {
       name: 'يوسف',
       nameEn: 'Yousef',
-      username: 'yousef_99',
       email: 'yousef@codetech.test',
       phone: '+966 55 000 0000',
       roleId: 2,
@@ -165,7 +163,6 @@ describe('UsersService', () => {
     expect(created.request.body).toEqual({
       name: 'يوسف',
       name_en: 'Yousef',
-      username: 'yousef_99',
       email: 'yousef@codetech.test',
       phone: '+966 55 000 0000',
       status: 'active',
@@ -181,7 +178,6 @@ describe('UsersService', () => {
     const draft: UserDraft = {
       name: 'يوسف',
       nameEn: '   ',
-      username: '  ',
       email: 'yousef@codetech.test',
       phone: '',
       roleId: 2,
@@ -197,14 +193,12 @@ describe('UsersService', () => {
       'phone',
       'role_id',
       'status',
-      'username',
     ]);
-    expect((req.request.body as { username: string | null }).username).toBeNull();
     expect((req.request.body as { phone: string | null }).phone).toBeNull();
     expect((req.request.body as { status: string }).status).toBe('inactive');
-    req.flush({ data: userDto({ status: 'inactive', phone: null, username: 'kept' }) });
+    req.flush({ data: userDto({ status: 'inactive', phone: null, name_en: 'kept' }) });
     const user = await pending;
-    expect(user.username).toBe('kept');
+    expect(user.nameEn).toBe('kept');
     expect(user.status).toBe('inactive');
   });
 
@@ -216,7 +210,6 @@ describe('UsersService', () => {
         {
           name: 'يوسف',
           nameEn: '',
-          username: '',
           email: 'yousef@codetech.test',
           phone: '+966550000000',
           roleId: 2,
@@ -239,7 +232,6 @@ describe('UsersService', () => {
         {
           name: 'يوسف',
           nameEn: '',
-          username: '',
           email: 'yousef@codetech.test',
           phone: '',
           roleId: 99,

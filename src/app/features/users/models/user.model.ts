@@ -30,7 +30,6 @@ export interface User {
   code: string;
   name: string;
   nameEn: string | null;
-  username: string | null;
   email: string;
   phone: string;
   role: UserRoleRef | null;
@@ -60,7 +59,6 @@ export interface UserListPage {
 export interface UserDraft {
   name: string;
   nameEn: string;
-  username: string;
   email: string;
   phone: string;
   roleId: number;

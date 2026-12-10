@@ -57,7 +57,6 @@ import { USER_EDITOR_API_FIELDS, userApiFailureMessage } from '../../utils/user-
 type LoadState = 'loading' | 'ready' | 'error' | 'offline';
 
 const PHONE_PATTERN = /^$|^\+?[0-9][0-9 -]{6,19}$/;
-const USERNAME_PATTERN = /^$|^[A-Za-z0-9._-]{3,30}$/;
 
 @Component({
   selector: 'app-users-page',
@@ -110,7 +109,6 @@ export class UsersPage {
   readonly form = this.fb.nonNullable.group({
     name: [''],
     nameEn: [''],
-    username: ['', Validators.pattern(USERNAME_PATTERN)],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.pattern(PHONE_PATTERN)],
     roleId: this.fb.control<number | null>(null, Validators.required),
@@ -323,7 +321,6 @@ export class UsersPage {
     this.form.reset({
       name: '',
       nameEn: '',
-      username: '',
       email: '',
       phone: '',
       roleId: null,
@@ -340,7 +337,6 @@ export class UsersPage {
     this.form.reset({
       name: user.name,
       nameEn: user.nameEn ?? '',
-      username: user.username ?? '',
       email: user.email,
       phone: user.phone,
       roleId,
@@ -399,7 +395,6 @@ export class UsersPage {
     const draft: UserDraft = {
       name: raw.name.trim(),
       nameEn: raw.nameEn.trim(),
-      username: raw.username.trim(),
       email: raw.email.trim(),
       phone: raw.phone.trim(),
       roleId,

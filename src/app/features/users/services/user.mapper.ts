@@ -81,7 +81,6 @@ export function mapUser(dto: UserDto): User {
     code: dto.code,
     name: dto.name,
     nameEn: dto.name_en ?? null,
-    username: dto.username,
     email: dto.email,
     phone: dto.phone ?? '',
     role: mapRole(dto.role),
@@ -111,11 +110,9 @@ export function toUserWriteDto(draft: UserDraft, avatar: string | null | undefin
   }
   const name = draft.name.trim();
   const nameEn = draft.nameEn.trim();
-  const username = draft.username.trim();
   const body: UserWriteDto = {
     name: name ? name : nameEn,
     name_en: nameEn ? nameEn : null,
-    username: username ? username : null,
     email: draft.email.trim(),
     phone: draft.phone.trim() ? draft.phone.trim() : null,
     status: draft.status satisfies UserApiStatus,

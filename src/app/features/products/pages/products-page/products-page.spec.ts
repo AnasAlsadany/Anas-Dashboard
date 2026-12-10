@@ -263,14 +263,12 @@ describe('ProductsPageManage', () => {
         fixture.detectChanges();
       };
 
-      // Switch to English tab: Arabic image must not appear here.
       switchTo('en');
       expect(component.locale()).toBe('en');
       expect(
         document.body.querySelector('app-products-page-editor-form .uploader-file'),
       ).toBeNull();
 
-      // Upload a distinct image in English tab.
       pickImage('en-feature.png');
       expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
       expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
@@ -280,7 +278,6 @@ describe('ProductsPageManage', () => {
           ?.textContent?.trim(),
       ).toBe('en-feature.png');
 
-      // Switch back to Arabic tab: Arabic image is preserved.
       switchTo('ar');
       expect(component.locale()).toBe('ar');
       expect(
@@ -289,7 +286,6 @@ describe('ProductsPageManage', () => {
           ?.textContent?.trim(),
       ).toBe('ar-feature.png');
 
-      // Clear Arabic image: English image remains intact.
       const clearBtn = document.body.querySelector<HTMLButtonElement>(
         'app-products-page-editor-form .uploader__clear',
       );
@@ -299,7 +295,6 @@ describe('ProductsPageManage', () => {
       expect(component.draftFeature().image.ar.imageUrl).toBe('');
       expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
 
-      // Re-upload Arabic image and save both independently.
       pickImage('ar-feature-2.png');
       component.draftFeature.update((current) => ({
         ...current,

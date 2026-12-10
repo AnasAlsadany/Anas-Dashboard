@@ -99,7 +99,6 @@
   color: $kb-muted;
 }
 
-/* Figma shows a chevron next to the calendar icon. */
 .knowledge-board__datepicker .p-datepicker-dropdown::after {
   content: '\e902';
   font-family: primeicons;

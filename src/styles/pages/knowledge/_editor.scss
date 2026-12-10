@@ -50,6 +50,20 @@
     width: 100%;
   }
 
+  // The slug input is LTR-bound inside a form that follows the page direction.
+  // PrimeNG reserves the icon gap with padding-inline-end, which follows the
+  // input's own dir, so in Arabic the gap landed on the opposite side and the
+  // placeholder ran under the icon. Reserve the gap where the icon actually sits.
+  &[dir='rtl'] .p-iconfield input[dir='ltr'] {
+    padding-left: 44px;
+    padding-right: var(--p-inputtext-padding-x);
+  }
+
+  &[dir='ltr'] .p-iconfield input[dir='ltr'] {
+    padding-left: var(--p-inputtext-padding-x);
+    padding-right: 44px;
+  }
+
   .image-drop {
     position: relative;
     box-sizing: border-box;

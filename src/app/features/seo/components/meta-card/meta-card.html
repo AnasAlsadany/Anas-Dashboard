@@ -1,4 +1,4 @@
-<app-seo-panel title="SEO" icon="pi pi-search" [locale]="locale()" (picked)="locale.set($event)">
+<app-seo-panel title="SEO" icon="pi pi-link" [locale]="locale()" (picked)="locale.set($event)">
   <form class="seo-fields" [formGroup]="form">
     <div class="field">
       <label class="field__label" for="seo-meta-title">{{ text('seo.metaTitle') }}</label>
@@ -23,6 +23,7 @@
           formControlName="slug"
           [placeholder]="text('seo.slugPh')"
           autocomplete="off"
+          (blur)="normalizeSlug()"
         />
         <p-inputicon class="pi pi-link" />
       </p-iconfield>
@@ -36,9 +37,27 @@
           [fluid]="true"
           formControlName="keywords"
           [placeholder]="text('seo.keywordsPh')"
+          (keydown)="onKeywordKeydown($event)"
         />
-        <p-inputicon class="pi pi-circle" />
+        <p-inputicon class="pi pi-plus-circle" (click)="addKeyword()" />
       </p-iconfield>
+      @if (keywordTags().length) {
+        <ul class="seo-chips">
+          @for (tag of keywordTags(); track tag) {
+            <li class="seo-chip">
+              <span>{{ tag }}</span>
+              <button
+                type="button"
+                class="seo-chip__remove"
+                [attr.aria-label]="text('seo.removeKeyword')"
+                (click)="removeKeyword(tag)"
+              >
+                <i class="pi pi-times" aria-hidden="true"></i>
+              </button>
+            </li>
+          }
+        </ul>
+      }
     </div>
     <div class="field">
       <label class="field__label" for="seo-description">{{ text('seo.description') }}</label>
@@ -46,7 +65,7 @@
         <textarea
           pTextarea
           id="seo-description"
-          rows="5"
+          rows="4"
           [fluid]="true"
           formControlName="description"
           [maxlength]="max"

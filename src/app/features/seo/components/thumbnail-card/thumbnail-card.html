@@ -5,12 +5,15 @@
   (picked)="locale.set($event)"
 >
   <form class="seo-fields" [formGroup]="form">
-    <h3 class="seo-fields__title">
-      <i class="pi pi-image" aria-hidden="true"></i> {{ lang.t('seo.uploadHeading') }}
-    </h3>
     <div class="field">
       <span class="field__label">{{ text('seo.uploadLabel') }}</span>
-      <label class="seo-drop" (dragover)="$event.preventDefault()" (drop)="onDrop($event)">
+      <label
+        class="seo-drop"
+        [class.seo-drop--over]="dragging()"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event)"
+      >
         @if (editable()) {
           <input
             type="file"
@@ -22,11 +25,17 @@
         @if (previewUrl()) {
           <img class="seo-drop__preview" [src]="previewUrl()" alt="" />
         } @else {
-          <i class="pi pi-file" aria-hidden="true"></i>
+          <i class="pi pi-cloud-upload seo-drop__icon" aria-hidden="true"></i>
+          <strong>{{ text('seo.uploadHint') }}</strong>
+          <small>{{ text('seo.uploadTypes') }}</small>
         }
-        <strong>{{ fileName() || text('seo.uploadHint') }}</strong>
-        <small>{{ text('seo.uploadTypes') }}</small>
       </label>
+      @if (previewUrl()) {
+        <button type="button" class="seo-drop__remove" (click)="removeImage()">
+          <i class="pi pi-trash" aria-hidden="true"></i>
+          <span>{{ text('seo.removeImage') }}</span>
+        </button>
+      }
       @if (errorKey()) {
         <p class="field__error" role="alert">{{ text(errorKey()) }}</p>
       }

@@ -118,7 +118,6 @@ describe('SeoPage', () => {
     fixture.detectChanges();
 
     expect(thumbnail.querySelector('h2')?.textContent).toContain('رفع الصورة المصغرة');
-    expect(thumbnail.querySelector('h3')?.textContent).toContain('رفع الصورة المصغرة');
     expect(thumbnail.textContent).toContain('Thumbnail Title');
     http.verify();
   });

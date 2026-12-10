@@ -34,6 +34,7 @@ export class ThumbnailCard {
   readonly locale = signal<SeoLocale>(this.lang.language());
 
   readonly errorKey = signal('');
+  readonly dragging = signal(false);
   readonly form = inject(FormBuilder).nonNullable.group({
     thumbTitle: '',
     thumbAlt: '',
@@ -90,9 +91,29 @@ export class ThumbnailCard {
     input.value = '';
   }
 
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    if (this.editable()) {
+      this.dragging.set(true);
+    }
+  }
+
+  onDragLeave(): void {
+    this.dragging.set(false);
+  }
+
   onDrop(event: DragEvent): void {
     event.preventDefault();
+    this.dragging.set(false);
     this.take(event.dataTransfer?.files?.[0]);
+  }
+
+  removeImage(): void {
+    if (!this.editable()) {
+      return;
+    }
+    this.errorKey.set('');
+    this.seo.clearThumbnail(this.pageId(), this.locale());
   }
 
   private take(file: File | undefined): void {

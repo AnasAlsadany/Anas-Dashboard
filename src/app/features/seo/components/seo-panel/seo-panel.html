@@ -1,7 +1,7 @@
 <article class="seo-panel">
   <header class="seo-panel__head">
-    <h2>{{ title() }}</h2>
     <span class="icon-badge" aria-hidden="true"><i [class]="icon()"></i></span>
+    <h2>{{ title() }}</h2>
   </header>
   <app-locale-switch [value]="locale()" (picked)="picked.emit($event)" />
   <div class="seo-panel__body" [attr.dir]="locale() === 'ar' ? 'rtl' : 'ltr'">

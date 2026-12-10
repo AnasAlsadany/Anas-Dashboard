@@ -24,6 +24,8 @@
       @if (row.article.thumbnailUrl) {
         <app-image
           imageClass="kb-article__thumb"
+          [width]="40"
+          [height]="40"
           [src]="row.article.thumbnailUrl"
           alt=""
           [width]="40"

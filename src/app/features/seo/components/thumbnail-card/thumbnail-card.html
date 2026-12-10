@@ -31,9 +31,13 @@
         }
       </label>
       @if (previewUrl()) {
-        <button type="button" class="seo-drop__remove" (click)="removeImage()">
+        <button
+          type="button"
+          class="seo-drop__remove"
+          [attr.aria-label]="text('seo.removeImage')"
+          (click)="removeImage()"
+        >
           <i class="pi pi-trash" aria-hidden="true"></i>
-          <span>{{ text('seo.removeImage') }}</span>
         </button>
       }
       @if (errorKey()) {

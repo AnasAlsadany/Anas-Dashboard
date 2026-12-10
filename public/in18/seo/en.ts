@@ -22,6 +22,7 @@ export const en = {
   'seo.descriptionPh': 'A Description To Appear In Search Engines',
   'seo.removeImage': 'Remove The Image',
   'seo.removeKeyword': 'Remove The Keyword',
+  'seo.addKeyword': 'Add The Keyword',
   'seo.fileType': 'Use A PNG Or JPG Image',
   'seo.fileSize': 'Maximum Size Is 5 MB',
   'seo.leaveTitle': 'Leave Without Saving?',

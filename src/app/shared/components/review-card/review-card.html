@@ -1,7 +1,13 @@
 <article class="review-card" [attr.data-status]="status()">
   <header class="review-card__head">
     <div class="review-card__person">
-      <img class="review-card__avatar" [src]="avatarUrl()" [alt]="name()" />
+      <app-image
+        imageClass="review-card__avatar"
+        [src]="avatarUrl()"
+        [alt]="name()"
+        [width]="48"
+        [height]="48"
+      />
       <div class="review-card__meta">
         <h3 class="review-card__name">{{ name() }}</h3>
         <p class="review-card__role">
@@ -39,7 +45,7 @@
           (ended)="playing.set(false)"
         ></video>
       } @else {
-        <img [src]="imageUrl()" alt="" />
+        <app-image [src]="imageUrl()" alt="" />
       }
       <div class="review-card__media-shade" aria-hidden="true"></div>
       @if (mediaUrl()) {

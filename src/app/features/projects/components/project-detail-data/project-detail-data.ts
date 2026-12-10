@@ -10,12 +10,13 @@ import { localeFilled } from '../../utils/project-field-rules';
 import { downloadProjectImage } from '../../utils/project-image-download';
 import { StateView } from '../../../../shared/components/state-view/state-view';
 import { ProjectDetailPoints } from '../project-detail-points/project-detail-points';
+import { AppImage } from '../../../../shared/components/app-image/app-image';
 
 export type ProjectDetailSection = 'about' | 'challenges' | 'solutions' | 'features' | 'results';
 
 @Component({
   selector: 'app-project-detail-data',
-  imports: [ProjectDetailPoints, StateView],
+  imports: [ProjectDetailPoints, StateView, AppImage],
   templateUrl: './project-detail-data.html',
   styleUrl: '../../pages/project-detail/project-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

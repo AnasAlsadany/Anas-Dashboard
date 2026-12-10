@@ -42,7 +42,13 @@
     </header>
     @if (media(product().cover).imageUrl; as coverUrl) {
       <div class="detail-photo-frame">
-        <img class="detail-photo" [src]="coverUrl" alt="" />
+        <app-image
+          [src]="coverUrl"
+          alt=""
+          imageClass="detail-photo"
+          [eager]="true"
+          priority="high"
+        />
       </div>
     }
   </article>

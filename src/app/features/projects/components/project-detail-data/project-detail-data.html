@@ -64,10 +64,12 @@
               </header>
               @if (coverUrl(); as cover) {
                 <div class="project-detail__shot">
-                  <img
-                    class="detail-photo"
+                  <app-image
                     [src]="cover"
                     [alt]="text(project().coverAlt) || text(project().name)"
+                    imageClass="detail-photo"
+                    [eager]="true"
+                    priority="high"
                   />
                 </div>
               } @else {

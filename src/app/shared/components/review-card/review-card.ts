@@ -13,12 +13,14 @@ import { Tag } from 'primeng/tag';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 
 import { AppButton } from '../app-button/app-button';
+import { AppImage } from '../app-image/app-image';
 
 export type ReviewCardStatus = 'published' | 'unpublished';
 
 @Component({
   selector: 'app-review-card',
-  imports: [FormsModule, Tag, ToggleSwitch, AppButton],
+  imports: [
+    AppImage,FormsModule, Tag, ToggleSwitch, AppButton],
   templateUrl: './review-card.html',
   styleUrl: './review-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

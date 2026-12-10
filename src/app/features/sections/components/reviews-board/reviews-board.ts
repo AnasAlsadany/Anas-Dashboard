@@ -241,7 +241,8 @@ export class ReviewsBoard {
   }
 
   protected avatarUrl(review: Review): string {
-    return pickMedia(review.photo, this.lang.language())?.url || REVIEW_AVATAR_PLACEHOLDER;
+    const photo = pickMedia(review.photo, this.lang.language());
+    return photo?.previewUrl || photo?.url || REVIEW_AVATAR_PLACEHOLDER;
   }
 
   protected mediaUrl(review: Review): string {
@@ -249,7 +250,8 @@ export class ReviewsBoard {
   }
 
   protected imageUrl(review: Review): string {
-    return pickMedia(review.photo, this.lang.language())?.url || '';
+    const photo = pickMedia(review.photo, this.lang.language());
+    return photo?.previewUrl || photo?.url || '';
   }
 
   protected displayDate(iso: string): string {

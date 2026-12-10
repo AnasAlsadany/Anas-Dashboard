@@ -1,4 +1,5 @@
 import type { FileObject } from '../../../core/http/api.model';
+import { previewOf } from '../../../core/http/media';
 import type {
   ProjectDetailDto,
   ProjectGalleryWriteDto,
@@ -48,6 +49,7 @@ export function mapProjectMedia(file: FileObject | null | undefined): ProjectIma
   const image: ProjectImage = {
     imageUuid: file.uuid,
     imageUrl: file.url,
+    previewUrl: previewOf(file),
     imageName: file.file_name || file.name || 'file',
   };
   if (typeof file.download_url === 'string' && file.download_url) {

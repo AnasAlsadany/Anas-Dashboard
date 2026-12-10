@@ -30,40 +30,16 @@
     </div>
     <div class="field">
       <label class="field__label" for="seo-keywords">{{ text('seo.keywords') }}</label>
-      <div class="seo-tagfield" dir="ltr">
-        <button
-          type="button"
-          class="seo-tagfield__add"
-          [attr.aria-label]="text('seo.addKeyword')"
-          (click)="addKeyword()"
-        >
-          <i class="pi pi-plus-circle" aria-hidden="true"></i>
-        </button>
-        <div class="seo-tagfield__body" [attr.dir]="locale() === 'ar' ? 'rtl' : 'ltr'">
-          @for (tag of keywordTags(); track tag) {
-            <span class="seo-keyword-chip">
-              <span>{{ tag }}</span>
-              <button
-                type="button"
-                class="seo-keyword-chip__remove"
-                [attr.aria-label]="text('seo.removeKeyword')"
-                (click)="removeKeyword(tag)"
-              >
-                <i class="pi pi-times" aria-hidden="true"></i>
-              </button>
-            </span>
-          }
-          <input
-            id="seo-keywords"
-            class="seo-tagfield__input"
-            type="text"
-            autocomplete="off"
-            formControlName="keywords"
-            [placeholder]="keywordTags().length ? '' : text('seo.keywordsPh')"
-            (keydown)="onKeywordKeydown($event)"
-          />
-        </div>
-      </div>
+      <p-iconfield>
+        <input
+          pInputText
+          id="seo-keywords"
+          [fluid]="true"
+          formControlName="keywords"
+          [placeholder]="text('seo.keywordsPh')"
+        />
+        <p-inputicon class="pi pi-plus-circle" aria-hidden="true" />
+      </p-iconfield>
     </div>
     <div class="field">
       <label class="field__label" for="seo-description">{{ text('seo.description') }}</label>

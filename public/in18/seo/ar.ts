@@ -24,7 +24,6 @@ export const ar: { [K in keyof typeof en]: string } = {
   'seo.descriptionPh': 'وصف للظهور في محركات البحث',
   'seo.removeImage': 'إزالة الصورة',
   'seo.removeKeyword': 'إزالة الكلمة المفتاحية',
-  'seo.addKeyword': 'إضافة الكلمة المفتاحية',
   'seo.fileType': 'الصيغة يجب أن تكون PNG أو JPG',
   'seo.fileSize': 'الحد الأقصى لحجم الصورة 5 ميجابايت',
   'seo.leaveTitle': 'مغادرة بدون حفظ؟',

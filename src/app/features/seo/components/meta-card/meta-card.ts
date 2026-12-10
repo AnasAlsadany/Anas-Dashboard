@@ -36,7 +36,6 @@ export class MetaCard {
   private readonly destroyRef = inject(DestroyRef);
   readonly lang = inject(LanguageService);
   readonly locale = signal<SeoLocale>(this.lang.language());
-  readonly keywordTags = signal<string[]>([]);
   readonly form = inject(FormBuilder).nonNullable.group({
     metaTitle: '',
     slug: '',
@@ -59,12 +58,11 @@ export class MetaCard {
       this.seo.revision();
       const content = untracked(() => this.seo.content(pageId, locale));
       untracked(() => {
-        this.keywordTags.set(parseKeywords(content.keywords));
         this.form.reset(
           {
             metaTitle: content.metaTitle,
             slug: content.slug,
-            keywords: '',
+            keywords: content.keywords,
             description: content.description,
           },
           { emitEvent: false },
@@ -85,7 +83,7 @@ export class MetaCard {
       this.seo.patch(this.pageId(), this.locale(), {
         metaTitle: value.metaTitle ?? '',
         slug: toSlug(value.slug ?? ''),
-        keywords: this.keywordValue(value.keywords ?? ''),
+        keywords: value.keywords ?? '',
         description: (value.description ?? '').slice(0, DESCRIPTION_MAX),
       });
     });
@@ -105,67 +103,9 @@ export class MetaCard {
     }
   }
 
-  addKeyword(): void {
-    if (!this.editable()) {
-      return;
-    }
-    const control = this.form.controls.keywords;
-    const incoming = parseKeywords(control.value ?? '');
-    if (!incoming.length) {
-      return;
-    }
-    const tags = [...this.keywordTags()];
-    for (const tag of incoming) {
-      if (!tags.includes(tag)) {
-        tags.push(tag);
-      }
-    }
-    this.keywordTags.set(tags);
-    control.setValue('', { emitEvent: false });
-    this.persistKeywords();
-  }
-
-  removeKeyword(tag: string): void {
-    if (!this.editable()) {
-      return;
-    }
-    this.keywordTags.set(this.keywordTags().filter((item) => item !== tag));
-    this.persistKeywords();
-  }
-
-  onKeywordKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Enter' || event.key === ',') {
-      event.preventDefault();
-      this.addKeyword();
-    }
-  }
-
-  private persistKeywords(): void {
-    this.seo.patch(this.pageId(), this.locale(), {
-      keywords: this.keywordTags().join(', '),
-    });
-  }
-
-  private keywordValue(draft: string): string {
-    const tags = [...this.keywordTags()];
-    for (const tag of parseKeywords(draft)) {
-      if (!tags.includes(tag)) {
-        tags.push(tag);
-      }
-    }
-    return tags.join(', ');
-  }
-
   count(): number {
     return this.seo.content(this.pageId(), this.locale()).description.length;
   }
-}
-
-function parseKeywords(value: string): string[] {
-  return value
-    .split(',')
-    .map((item) => item.trim())
-    .filter((item) => item.length > 0);
 }
 
 function toSlug(value: string): string {

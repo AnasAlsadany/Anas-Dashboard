@@ -44,13 +44,19 @@ export class ProductsPageFeatures {
   }
 
   protected imageUrl(feature: ProductsPageFeature): string {
-    const url = feature.image[this.displayLocale()]?.imageUrl ?? '';
+    const url = this.iconSource(feature);
     return url && !url.startsWith('icon:') ? url : '';
   }
 
   protected iconClass(feature: ProductsPageFeature): string {
-    const url = feature.image[this.displayLocale()]?.imageUrl ?? '';
+    const url = this.iconSource(feature);
     const icon = url.startsWith('icon:') ? url.slice(5) : feature.icon || 'pi-star';
     return `pi ${icon}`;
+  }
+
+  private iconSource(feature: ProductsPageFeature): string {
+    const locale = this.displayLocale();
+    const other: AppLanguage = locale === 'ar' ? 'en' : 'ar';
+    return feature.image[locale]?.imageUrl || feature.image[other]?.imageUrl || '';
   }
 }

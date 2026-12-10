@@ -3,7 +3,9 @@ import type { AppLanguage } from '../../../core/i18n/language';
 import type {
   ProductsPageDto,
   ProductsPageFeatureDto,
+  ProductsPageFeatureIconDto,
   ProductsPageFeatureWriteDto,
+  ProductsPageMediaRef,
   ProductsPageSectorDto,
   ProductsPageSectorWriteDto,
 } from '../models/products-page.api';
@@ -37,21 +39,41 @@ export function mapProductsPage(dto: ProductsPageDto): ProductsPageContent {
   };
 }
 
-interface LocalizedFileInput {
-  ar?: FileObject | null;
-  en?: FileObject | null;
+function mediaUuid(value: ProductsPageMediaRef): string | null {
+  if (typeof value.uuid === 'string' && value.uuid) {
+    return value.uuid;
+  }
+  if (value.id !== null && value.id !== undefined && String(value.id) !== '') {
+    return String(value.id);
+  }
+  return null;
+}
+
+function mapFeatureIcon(value: ProductsPageMediaRef | null | undefined): ProductImage {
+  const url = typeof value?.url === 'string' ? value.url : '';
+  if (!url) {
+    return emptyProductImage();
+  }
+  const preview = typeof value?.preview_url === 'string' ? value.preview_url : '';
+  return {
+    imageUuid: value ? mediaUuid(value) : null,
+    imageUrl: url,
+    previewUrl: preview || url,
+    imageName: value?.file_name || value?.name || 'file',
+  };
 }
 
 function mapLocalizedFeatureIcon(
-  value: FileObject | LocalizedFileInput | null | undefined,
+  value: ProductsPageFeatureIconDto | ProductsPageMediaRef | FileObject | null | undefined,
 ): Record<AppLanguage, ProductImage> {
   if (!value || typeof value !== 'object') {
     return { ar: emptyProductImage(), en: emptyProductImage() };
   }
-  if ('uuid' in value) {
-    return { ar: mapProductMedia(value), en: emptyProductImage() };
+  if ('url' in value) {
+    return { ar: mapFeatureIcon(value as ProductsPageMediaRef), en: emptyProductImage() };
   }
-  return { ar: mapProductMedia(value.ar ?? null), en: mapProductMedia(value.en ?? null) };
+  const localized = value as ProductsPageFeatureIconDto;
+  return { ar: mapFeatureIcon(localized.ar ?? null), en: mapFeatureIcon(localized.en ?? null) };
 }
 
 function mapFeature(dto: ProductsPageFeatureDto): ProductsPageFeature {
@@ -76,22 +98,22 @@ function mapSector(dto: ProductsPageSectorDto): ProductsPageSector {
 
 export function toProductsPageFeatureWrite(
   feature: ProductsPageFeature,
-  preferredLocale: AppLanguage = 'ar',
 ): ProductsPageFeatureWriteDto {
   const body: ProductsPageFeatureWriteDto = {
     title: { ar: feature.title.ar.trim(), en: feature.title.en.trim() },
     description: { ar: feature.body.ar.trim(), en: feature.body.en.trim() },
   };
-  const fallbackLocale: AppLanguage = preferredLocale === 'ar' ? 'en' : 'ar';
-  const selected = feature.image[preferredLocale].imageUrl
-    ? feature.image[preferredLocale]
-    : feature.image[fallbackLocale];
-
-  if (selected.imageUuid) {
-    body.icon = selected.imageUuid;
-  } else if (!selected.imageUrl) {
-    body.icon = null;
+  const ar = feature.image.ar;
+  const en = feature.image.en;
+  const pendingUpload = (ar.imageUrl && !ar.imageUuid) || (en.imageUrl && !en.imageUuid);
+  if (pendingUpload) {
+    return body;
   }
+  if (!ar.imageUrl && !en.imageUrl) {
+    body.icon = null;
+    return body;
+  }
+  body.icon = { ar: ar.imageUuid ?? null, en: en.imageUuid ?? null };
   return body;
 }
 

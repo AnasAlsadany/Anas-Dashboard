@@ -222,7 +222,7 @@ describe('ProductsPageManage', () => {
     });
   });
 
-  it('keeps Arabic and English feature images completely independent across tabs and on save', async () => {
+  it('uploads the Arabic and English feature icons independently and keeps the untouched one', async () => {
     const fixture = await render();
     const component = page(fixture);
     const originalCreate = URL.createObjectURL;
@@ -234,68 +234,43 @@ describe('ProductsPageManage', () => {
 
     try {
       component.openFeature();
-      component.locale.set('ar');
       fixture.detectChanges();
 
-      const pickImage = (filename: string) => {
-        const input = document.body.querySelector(
+      const inputs = () => [
+        ...document.body.querySelectorAll<HTMLInputElement>(
           'app-products-page-editor-form input[type="file"]',
-        ) as HTMLInputElement;
-        expect(input).not.toBeNull();
+        ),
+      ];
+      const pick = (index: number, filename: string) => {
+        const input = inputs()[index];
+        expect(input).toBeTruthy();
         const file = new File([new Uint8Array([1])], filename, { type: 'image/png' });
         Object.defineProperty(input, 'files', { value: [file], configurable: true });
         input.dispatchEvent(new Event('change'));
         fixture.detectChanges();
       };
 
-      pickImage('ar-feature.png');
+      expect(inputs()).toHaveLength(2);
+
+      pick(0, 'ar-feature.png');
       expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
       expect(component.draftFeature().image.en.imageUrl).toBe('');
 
-      const switchTo = (locale: 'ar' | 'en') => {
-        const tabs = [
-          ...document.body.querySelectorAll<HTMLButtonElement>(
-            'app-products-page-editor-form .locale-switch__option',
-          ),
-        ];
-        const label = locale === 'en' ? 'English' : 'عربي';
-        tabs.find((tab) => tab.textContent?.includes(label))?.click();
-        fixture.detectChanges();
-      };
-
-      switchTo('en');
-      expect(component.locale()).toBe('en');
-      expect(
-        document.body.querySelector('app-products-page-editor-form .uploader-file'),
-      ).toBeNull();
-
-      pickImage('en-feature.png');
+      pick(1, 'en-feature.png');
       expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
       expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
-      expect(
-        document.body
-          .querySelector('app-products-page-editor-form .uploader-file__name')
-          ?.textContent?.trim(),
-      ).toBe('en-feature.png');
 
-      switchTo('ar');
-      expect(component.locale()).toBe('ar');
-      expect(
-        document.body
-          .querySelector('app-products-page-editor-form .uploader-file__name')
-          ?.textContent?.trim(),
-      ).toBe('ar-feature.png');
-
-      const clearBtn = document.body.querySelector<HTMLButtonElement>(
-        'app-products-page-editor-form .uploader__clear',
-      );
-      expect(clearBtn).not.toBeNull();
-      clearBtn?.click();
+      const clears = [
+        ...document.body.querySelectorAll<HTMLButtonElement>(
+          'app-products-page-editor-form .uploader__clear',
+        ),
+      ];
+      expect(clears).toHaveLength(2);
+      clears[1].click();
       fixture.detectChanges();
-      expect(component.draftFeature().image.ar.imageUrl).toBe('');
-      expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
+      expect(component.draftFeature().image.en.imageUrl).toBe('');
+      expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
 
-      pickImage('ar-feature-2.png');
       component.draftFeature.update((current) => ({
         ...current,
         title: localeText('ميزة منفصلة', 'Separate feature'),
@@ -305,13 +280,45 @@ describe('ProductsPageManage', () => {
       await settle(fixture);
 
       const savedArg = saveSpy.mock.calls[0]?.[0];
-      expect(savedArg?.image.ar.imageName).toBe('ar-feature-2.png');
-      expect(savedArg?.image.en.imageName).toBe('en-feature.png');
-      expect(savedArg?.image.ar.imageUrl).not.toBe(savedArg?.image.en.imageUrl);
+      expect(savedArg?.image.ar.imageName).toBe('ar-feature.png');
+      expect(savedArg?.image.en.imageUrl).toBe('');
     } finally {
       URL.createObjectURL = originalCreate;
       URL.revokeObjectURL = originalRevoke;
     }
+  });
+
+  it('opens an existing feature that only has an Arabic icon and keeps it when the details change', async () => {
+    const fixture = await render();
+    const component = page(fixture);
+    const existing = component.content()!.features[0]!;
+    const withArabicIcon = {
+      ...existing,
+      image: {
+        ar: {
+          imageName: 'arabic.png',
+          imageUrl: 'https://example.test/arabic.png',
+          imageUuid: 'media-ar',
+        },
+        en: { imageName: '', imageUrl: '', imageUuid: null },
+      },
+    };
+    component.openFeature(withArabicIcon);
+    fixture.detectChanges();
+    expect(component.draftFeature().image.ar.imageUuid).toBe('media-ar');
+    expect(component.draftFeature().image.en.imageUrl).toBe('');
+
+    const saveSpy = vi.spyOn(TestBed.inject(ProductsPageService), 'saveFeature');
+    component.draftFeature.update((current) => ({
+      ...current,
+      title: localeText('عنوان محدث', 'Updated title'),
+    }));
+    component.saveEditor();
+    await settle(fixture);
+
+    const savedArg = saveSpy.mock.calls[0]?.[0];
+    expect(savedArg?.image.ar.imageUuid).toBe('media-ar');
+    expect(savedArg?.image.en.imageUrl).toBe('');
   });
 
   it('saves a new sector into content and closes the editor', async () => {

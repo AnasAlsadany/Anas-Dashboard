@@ -239,7 +239,7 @@ export class ProductsPageManage {
     }
     this.saving.set(true);
     this.api
-      .saveFeature(draft, this.locale())
+      .saveFeature(draft)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (saved) => {

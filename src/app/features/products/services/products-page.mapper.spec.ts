@@ -107,69 +107,88 @@ describe('products-page.mapper', () => {
     expect(content.features[0]?.image.en.imageUrl).toBe('https://example.test/en-icon.png');
   });
 
-  it('builds feature write DTOs as a single icon UUID and clears icon when both slots are empty', () => {
+  it('reads feature icons returned as media ids as well as file objects', () => {
+    const content = mapProductsPage({
+      ...PAGE,
+      features: [
+        {
+          id: 5,
+          title: { ar: 'ميزة', en: 'Feature' },
+          description: { ar: '', en: '' },
+          icon: {
+            ar: { id: 'media-ar', url: 'https://example.test/ar.png' },
+            en: null,
+          },
+        },
+      ],
+    });
+    expect(content.features[0]?.image.ar.imageUuid).toBe('media-ar');
+    expect(content.features[0]?.image.ar.imageUrl).toBe('https://example.test/ar.png');
+    expect(content.features[0]?.image.en.imageUuid).toBeNull();
+    expect(content.features[0]?.image.en.imageUrl).toBe('');
+  });
+
+  it('builds feature write DTOs with independent Arabic and English icon UUIDs', () => {
     const content = mapProductsPage(PAGE);
     const feature = content.features[0]!;
+    const image = (
+      arUuid: string | null,
+      arUrl: string,
+      enUuid: string | null,
+      enUrl: string,
+    ) => ({
+      ar: { imageName: 'ar.png', imageUrl: arUrl, imageUuid: arUuid },
+      en: { imageName: 'en.png', imageUrl: enUrl, imageUuid: enUuid },
+    });
+
     expect(toProductsPageFeatureWrite(feature)).toEqual({
       title: { ar: 'عنوان', en: 'Title' },
       description: { ar: 'وصف', en: 'Body' },
-      icon: 'icon-1',
+      icon: { ar: 'icon-1', en: null },
     });
+
     expect(
       toProductsPageFeatureWrite({
         ...feature,
-        image: {
-          ar: { imageName: '', imageUrl: '', imageUuid: null },
-          en: { imageName: 'en.png', imageUrl: 'https://example.test/en.png', imageUuid: 'en-1' },
-        },
+        image: image('ar-1', 'https://example.test/ar.png', 'en-1', 'https://example.test/en.png'),
+      }).icon,
+    ).toEqual({ ar: 'ar-1', en: 'en-1' });
+
+    expect(
+      toProductsPageFeatureWrite({
+        ...feature,
+        image: image(null, '', 'en-1', 'https://example.test/en.png'),
+      }).icon,
+    ).toEqual({ ar: null, en: 'en-1' });
+
+    expect(
+      toProductsPageFeatureWrite({
+        ...feature,
+        image: image('ar-1', 'https://example.test/ar.png', null, ''),
         title: { ar: '  أ  ', en: '  B  ' },
         body: { ar: '  ج  ', en: '  D  ' },
       }),
     ).toEqual({
       title: { ar: 'أ', en: 'B' },
       description: { ar: 'ج', en: 'D' },
-      icon: 'en-1',
+      icon: { ar: 'ar-1', en: null },
     });
-    expect(
-      toProductsPageFeatureWrite(
-        {
-          ...feature,
-          image: {
-            ar: { imageName: 'ar.png', imageUrl: 'https://example.test/ar.png', imageUuid: 'ar-1' },
-            en: { imageName: 'en.png', imageUrl: 'https://example.test/en.png', imageUuid: 'en-1' },
-          },
-        },
-        'en',
-      ),
-    ).toEqual({
-      title: { ar: 'عنوان', en: 'Title' },
-      description: { ar: 'وصف', en: 'Body' },
-      icon: 'en-1',
-    });
+
     expect(
       toProductsPageFeatureWrite({
         ...feature,
-        image: {
-          ar: { imageName: '', imageUrl: '', imageUuid: null },
-          en: { imageName: '', imageUrl: '', imageUuid: null },
-        },
+        image: image(null, '', null, ''),
       }),
     ).toEqual({
       title: { ar: 'عنوان', en: 'Title' },
       description: { ar: 'وصف', en: 'Body' },
       icon: null,
     });
+
     expect(
       toProductsPageFeatureWrite({
         ...feature,
-        image: {
-          ar: { imageName: 'kept.png', imageUrl: 'https://example.test/kept.png', imageUuid: null },
-          en: {
-            imageName: 'kept-en.png',
-            imageUrl: 'https://example.test/kept-en.png',
-            imageUuid: null,
-          },
-        },
+        image: image(null, 'https://example.test/kept.png', null, 'https://example.test/kept-en.png'),
       }),
     ).not.toHaveProperty('icon');
   });

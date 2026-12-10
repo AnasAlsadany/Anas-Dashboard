@@ -52,16 +52,14 @@ export class ProductsPageEditorForm {
     }));
   }
 
-  protected setFeatureImage(file: { name: string; url: string }): void {
-    const language = this.locale();
+  protected setFeatureImage(language: AppLanguage, file: { name: string; url: string }): void {
     this.feature.update((current) => ({
       ...current,
       image: this.withImage(current.image, language, file),
     }));
   }
 
-  protected clearFeatureImage(): void {
-    const language = this.locale();
+  protected clearFeatureImage(language: AppLanguage): void {
     this.feature.update((current) => ({
       ...current,
       image: {

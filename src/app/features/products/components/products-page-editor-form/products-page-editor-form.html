@@ -26,15 +26,27 @@
       ></textarea>
     </label>
     <div class="field">
-      <span class="field__label">{{ copy('product.uploadIcon') }}</span>
+      <span class="field__label">{{ copy('product.featureIconAr') }}</span>
       <app-product-upload
         [actions]="false"
-        [locale]="locale()"
+        locale="ar"
         [clearable]="true"
-        [name]="feature().image[locale()].imageName"
-        [url]="feature().image[locale()].imageUrl"
-        (picked)="setFeatureImage($event)"
-        (cleared)="clearFeatureImage()"
+        [name]="feature().image.ar.imageName"
+        [url]="feature().image.ar.imageUrl"
+        (picked)="setFeatureImage('ar', $event)"
+        (cleared)="clearFeatureImage('ar')"
+      />
+    </div>
+    <div class="field">
+      <span class="field__label">{{ copy('product.featureIconEn') }}</span>
+      <app-product-upload
+        [actions]="false"
+        locale="en"
+        [clearable]="true"
+        [name]="feature().image.en.imageName"
+        [url]="feature().image.en.imageUrl"
+        (picked)="setFeatureImage('en', $event)"
+        (cleared)="clearFeatureImage('en')"
       />
     </div>
   } @else {

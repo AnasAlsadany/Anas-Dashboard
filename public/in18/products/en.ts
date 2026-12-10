@@ -68,6 +68,8 @@ export const en = {
   'product.featureItem': 'Feature',
   'product.icon': 'Icon',
   'product.uploadIcon': 'Upload Icon',
+  'product.featureIconAr': 'Arabic Icon',
+  'product.featureIconEn': 'English Icon',
   'product.uploadLabel': 'Upload Image',
   'product.imageTitle': 'Image Title',
   'product.imageTitlePh': 'Enter The Image Title',

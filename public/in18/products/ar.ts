@@ -69,6 +69,8 @@ export const ar: { [K in keyof typeof en]: string } = {
   'product.featureItem': 'ميزة',
   'product.icon': 'الأيقونة',
   'product.uploadIcon': 'رفع الأيقونة',
+  'product.featureIconAr': 'أيقونة باللغة العربية',
+  'product.featureIconEn': 'أيقونة باللغة الإنجليزية',
   'product.uploadLabel': 'رفع الصورة',
   'product.imageTitle': 'عنوان الصورة',
   'product.imageTitlePh': 'ادخل عنوان الصورة',

@@ -4,7 +4,6 @@ import { type Observable, forkJoin, from, map, of, switchMap } from 'rxjs';
 
 import { API_BASE_URL, apiUrl } from '../../../core/config/api';
 import type { ApiEnvelope } from '../../../core/http/api.model';
-import type { AppLanguage } from '../../../core/i18n/language';
 import { MediaService } from '../../../core/media/media.service';
 import type {
   ProductsPageDto,
@@ -52,13 +51,10 @@ export class ProductsPageService {
     return this.patchSections({ products_visible: visible });
   }
 
-  saveFeature(
-    feature: ProductsPageFeature,
-    preferredLocale: AppLanguage = 'ar',
-  ): Observable<ProductsPageFeature> {
+  saveFeature(feature: ProductsPageFeature): Observable<ProductsPageFeature> {
     return this.uploadFeatureIcon(feature).pipe(
       switchMap((prepared) => {
-        const body = toProductsPageFeatureWrite(prepared, preferredLocale);
+        const body = toProductsPageFeatureWrite(prepared);
         if (!prepared.id || !/^\d+$/.test(prepared.id)) {
           return this.http.post<ApiEnvelope<ProductsPageFeatureDto>>(
             apiUrl(this.base, FEATURES_PATH),

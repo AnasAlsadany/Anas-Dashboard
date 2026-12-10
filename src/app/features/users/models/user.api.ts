@@ -41,6 +41,7 @@ export interface UserStatsDto {
 
 export interface UserWriteDto {
   name: string;
+  username: string | null;
   email: string;
   phone: string | null;
   status: UserApiStatus;

@@ -28,6 +28,35 @@
     }
   </label>
 
+  @if (locale() === 'en') {
+    <label class="field">
+      <span class="field__label">{{ t('users.userName') }}</span>
+      <p-iconfield>
+        <p-inputicon class="pi pi-at" />
+        <input
+          pInputText
+          [fluid]="true"
+          dir="ltr"
+          formControlName="username"
+          [invalid]="form().controls.username.touched && form().controls.username.invalid"
+          [attr.aria-invalid]="
+            form().controls.username.touched && form().controls.username.invalid
+          "
+          [attr.aria-describedby]="
+            form().controls.username.touched && form().controls.username.invalid
+              ? 'user-username-error'
+              : null
+          "
+        />
+      </p-iconfield>
+      @if (form().controls.username.touched && form().controls.username.invalid) {
+        <app-field-error id="user-username-error">{{
+          serverMessage('username') || t('users.invalidUsername')
+        }}</app-field-error>
+      }
+    </label>
+  }
+
   <div class="users-editor-form__row">
     <label class="field">
       <span class="field__label">{{ t('users.email') }}</span>

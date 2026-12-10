@@ -55,6 +55,8 @@ export const en = {
   'users.statCaption': 'Compared With Yesterday',
   'users.details': 'Details',
   'users.username': 'Username',
+  'users.userName': 'User Name',
+  'users.invalidUsername': 'Enter A Valid Username',
   'users.phoneNumber': 'Phone Number',
   'users.banReason': 'Ban Reason',
   'users.banDate': 'Ban Date',

@@ -58,6 +58,7 @@ export interface UserListPage {
 
 export interface UserDraft {
   name: string;
+  username: string;
   email: string;
   phone: string;
   roleId: number;

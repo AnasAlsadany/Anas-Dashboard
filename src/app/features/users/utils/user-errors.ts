@@ -2,6 +2,7 @@ import { apiFailureMessage } from '../../../core/http/api-error';
 
 export const USER_EDITOR_API_FIELDS: Readonly<Record<string, string>> = {
   name: 'name',
+  username: 'username',
   email: 'email',
   phone: 'phone',
   role_id: 'roleId',

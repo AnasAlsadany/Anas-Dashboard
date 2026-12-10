@@ -137,6 +137,7 @@ describe('UsersService', () => {
     const { api, http } = setup();
     const draft: UserDraft = {
       name: 'يوسف',
+      username: 'yousef_99',
       email: 'yousef@codetech.test',
       phone: '+966 55 000 0000',
       roleId: 2,
@@ -162,6 +163,7 @@ describe('UsersService', () => {
     expect(created.request.method).toBe('POST');
     expect(created.request.body).toEqual({
       name: 'يوسف',
+      username: 'yousef_99',
       email: 'yousef@codetech.test',
       phone: '+966 55 000 0000',
       status: 'active',
@@ -176,6 +178,7 @@ describe('UsersService', () => {
     const { api, http } = setup();
     const draft: UserDraft = {
       name: 'يوسف',
+      username: '  ',
       email: 'yousef@codetech.test',
       phone: '',
       roleId: 2,
@@ -190,7 +193,9 @@ describe('UsersService', () => {
       'phone',
       'role_id',
       'status',
+      'username',
     ]);
+    expect((req.request.body as { username: string | null }).username).toBeNull();
     expect((req.request.body as { phone: string | null }).phone).toBeNull();
     expect((req.request.body as { status: string }).status).toBe('inactive');
     req.flush({ data: userDto({ status: 'inactive', phone: null, username: 'kept' }) });
@@ -206,6 +211,7 @@ describe('UsersService', () => {
         '7',
         {
           name: 'يوسف',
+          username: '',
           email: 'yousef@codetech.test',
           phone: '+966550000000',
           roleId: 2,
@@ -227,6 +233,7 @@ describe('UsersService', () => {
       api.create(
         {
           name: 'يوسف',
+          username: '',
           email: 'yousef@codetech.test',
           phone: '',
           roleId: 99,

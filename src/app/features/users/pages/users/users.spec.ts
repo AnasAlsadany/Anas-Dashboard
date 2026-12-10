@@ -149,6 +149,7 @@ describe('UsersPage', () => {
     await flushUi(fixture);
     page.form.setValue({
       name: 'سارة',
+      username: '',
       email: 'noura@example.test',
       phone: '',
       roleId: 2,
@@ -160,4 +161,40 @@ describe('UsersPage', () => {
     expect(page.form.controls.email.hasError('server')).toBe(true);
     expect(page.form.controls.email.getError('server')).toBe(message);
   });
+
+  it('loads the saved username into the editor and sends it back on save', async () => {
+    const withUsername: User = { ...USER, username: 'noura_99' };
+    const fixture = await render({
+      list: () => of({ items: [withUsername], total: 1 }),
+      update: () => of(withUsername),
+    });
+    const page = fixture.componentInstance;
+    const spy = vi.spyOn(TestBed.inject(UsersService), 'update');
+
+    page.openEdit(withUsername);
+    await flushUi(fixture);
+    expect(page.form.controls.username.value).toBe('noura_99');
+
+    page.save();
+    await flushUi(fixture);
+    expect(spy.mock.calls[0]?.[1].username).toBe('noura_99');
+  });
+
+  it('treats the username as optional and rejects values that break its format', async () => {
+    const fixture = await render();
+    const page = fixture.componentInstance;
+    page.openCreate();
+    await flushUi(fixture);
+
+    const control = page.form.controls.username;
+    control.setValue('');
+    expect(control.valid).toBe(true);
+    control.setValue('noura_99');
+    expect(control.valid).toBe(true);
+    control.setValue('ab');
+    expect(control.valid).toBe(false);
+    control.setValue('noura 99');
+    expect(control.valid).toBe(false);
+  });
+
 });

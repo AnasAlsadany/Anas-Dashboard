@@ -57,6 +57,7 @@ import { USER_EDITOR_API_FIELDS, userApiFailureMessage } from '../../utils/user-
 type LoadState = 'loading' | 'ready' | 'error' | 'offline';
 
 const PHONE_PATTERN = /^$|^\+?[0-9][0-9 -]{6,19}$/;
+const USERNAME_PATTERN = /^$|^[A-Za-z0-9._-]{3,30}$/;
 
 @Component({
   selector: 'app-users-page',
@@ -108,6 +109,7 @@ export class UsersPage {
 
   readonly form = this.fb.nonNullable.group({
     name: ['', Validators.required],
+    username: ['', Validators.pattern(USERNAME_PATTERN)],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.pattern(PHONE_PATTERN)],
     roleId: this.fb.control<number | null>(null, Validators.required),
@@ -319,6 +321,7 @@ export class UsersPage {
     this.editorLocale.set(this.lang.language());
     this.form.reset({
       name: '',
+      username: '',
       email: '',
       phone: '',
       roleId: null,
@@ -334,6 +337,7 @@ export class UsersPage {
       user.role && isAssignableRoleId(user.role.id, this.roles()) ? user.role.id : null;
     this.form.reset({
       name: user.name,
+      username: user.username ?? '',
       email: user.email,
       phone: user.phone,
       roleId,
@@ -384,6 +388,7 @@ export class UsersPage {
     }
     const draft: UserDraft = {
       name: raw.name.trim(),
+      username: raw.username.trim(),
       email: raw.email.trim(),
       phone: raw.phone.trim(),
       roleId,

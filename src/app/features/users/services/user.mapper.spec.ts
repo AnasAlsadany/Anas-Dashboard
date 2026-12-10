@@ -85,6 +85,7 @@ describe('user mapper', () => {
   it('omits avatar when it is unchanged and sends role_id', () => {
     const draft: UserDraft = {
       name: ' يوسف ',
+      username: ' yousef_99 ',
       email: 'yousef@codetech.test',
       phone: '',
       roleId: 2,
@@ -92,11 +93,13 @@ describe('user mapper', () => {
     };
     expect(toUserWriteDto(draft, undefined)).toEqual({
       name: 'يوسف',
+      username: 'yousef_99',
       email: 'yousef@codetech.test',
       phone: null,
       status: 'inactive',
       role_id: 2,
     });
+    expect(toUserWriteDto({ ...draft, username: '   ' }, undefined).username).toBeNull();
     expect(toUserWriteDto(draft, null).avatar).toBeNull();
     expect(toUserWriteDto(draft, 'media-uuid').avatar).toBe('media-uuid');
   });

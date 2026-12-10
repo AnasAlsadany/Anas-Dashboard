@@ -108,8 +108,10 @@ export function toUserWriteDto(draft: UserDraft, avatar: string | null | undefin
   if (!isUserStatus(draft.status)) {
     throw new Error('invalid-user-status');
   }
+  const username = draft.username.trim();
   const body: UserWriteDto = {
     name: draft.name.trim(),
+    username: username ? username : null,
     email: draft.email.trim(),
     phone: draft.phone.trim() ? draft.phone.trim() : null,
     status: draft.status satisfies UserApiStatus,

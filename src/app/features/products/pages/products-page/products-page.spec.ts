@@ -222,7 +222,7 @@ describe('ProductsPageManage', () => {
     });
   });
 
-  it('uploads the Arabic and English feature icons independently and keeps the untouched one', async () => {
+  it('shows each feature icon upload in its own language view and keeps both icons', async () => {
     const fixture = await render();
     const component = page(fixture);
     const originalCreate = URL.createObjectURL;
@@ -241,35 +241,45 @@ describe('ProductsPageManage', () => {
           'app-products-page-editor-form input[type="file"]',
         ),
       ];
-      const pick = (index: number, filename: string) => {
-        const input = inputs()[index];
-        expect(input).toBeTruthy();
+      const pick = (filename: string) => {
+        expect(inputs()).toHaveLength(1);
+        const input = inputs()[0]!;
         const file = new File([new Uint8Array([1])], filename, { type: 'image/png' });
         Object.defineProperty(input, 'files', { value: [file], configurable: true });
         input.dispatchEvent(new Event('change'));
         fixture.detectChanges();
       };
+      const previewName = () =>
+        document.body.querySelector('app-products-page-editor-form .uploader-file__name')
+          ?.textContent ?? '';
 
-      expect(inputs()).toHaveLength(2);
-
-      pick(0, 'ar-feature.png');
-      expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
-      expect(component.draftFeature().image.en.imageUrl).toBe('');
-
-      pick(1, 'en-feature.png');
-      expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
-      expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
-
-      const clears = [
-        ...document.body.querySelectorAll<HTMLButtonElement>(
-          'app-products-page-editor-form .uploader__clear',
-        ),
-      ];
-      expect(clears).toHaveLength(2);
-      clears[1].click();
+      component.locale.set('ar');
       fixture.detectChanges();
       expect(component.draftFeature().image.en.imageUrl).toBe('');
+      pick('ar-feature.png');
       expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
+      expect(component.draftFeature().image.en.imageUrl).toBe('');
+      expect(previewName()).toContain('ar-feature.png');
+
+      component.locale.set('en');
+      fixture.detectChanges();
+      expect(previewName()).toBe('');
+      pick('en-feature.png');
+      expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
+      expect(component.draftFeature().image.ar.imageUrl).toBe('blob:feature/1');
+      expect(previewName()).toContain('en-feature.png');
+
+      component.locale.set('ar');
+      fixture.detectChanges();
+      expect(previewName()).toContain('ar-feature.png');
+      const clear = document.body.querySelector<HTMLButtonElement>(
+        'app-products-page-editor-form .uploader__clear',
+      );
+      expect(clear).toBeTruthy();
+      clear!.click();
+      fixture.detectChanges();
+      expect(component.draftFeature().image.ar.imageUrl).toBe('');
+      expect(component.draftFeature().image.en.imageUrl).toBe('blob:feature/2');
 
       component.draftFeature.update((current) => ({
         ...current,
@@ -280,8 +290,8 @@ describe('ProductsPageManage', () => {
       await settle(fixture);
 
       const savedArg = saveSpy.mock.calls[0]?.[0];
-      expect(savedArg?.image.ar.imageName).toBe('ar-feature.png');
-      expect(savedArg?.image.en.imageUrl).toBe('');
+      expect(savedArg?.image.ar.imageUrl).toBe('');
+      expect(savedArg?.image.en.imageName).toBe('en-feature.png');
     } finally {
       URL.createObjectURL = originalCreate;
       URL.revokeObjectURL = originalRevoke;

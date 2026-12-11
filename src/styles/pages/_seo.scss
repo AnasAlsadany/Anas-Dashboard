@@ -240,9 +240,10 @@
 }
 
 .seo-drop .seo-drop__icon {
+  flex: none;
+  width: 33px;
+  height: 33px;
   color: $seo-drop-icon;
-  font-size: 56px;
-  line-height: 1;
 }
 
 .seo-drop strong {

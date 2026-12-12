@@ -1,6 +1,6 @@
 <app-seo-panel
   [title]="lang.t('seo.thumbHeading')"
-  icon="pi pi-image"
+  glyph="image-download"
   [locale]="locale()"
   (picked)="locale.set($event)"
 >
@@ -23,7 +23,17 @@
           />
         }
         @if (previewUrl()) {
-          <img class="seo-drop__preview" [src]="previewUrl()" alt="" />
+          <span class="seo-drop__shot">
+            <img class="seo-drop__preview" [src]="previewUrl()" alt="" />
+            <button
+              type="button"
+              class="seo-drop__remove"
+              [attr.aria-label]="text('seo.removeImage')"
+              (click)="removeImage(); $event.preventDefault(); $event.stopPropagation()"
+            >
+              <i class="pi pi-trash" aria-hidden="true"></i>
+            </button>
+          </span>
         } @else {
           <svg
             class="seo-drop__icon"
@@ -46,16 +56,6 @@
           <small>{{ text('seo.uploadTypes') }}</small>
         }
       </label>
-      @if (previewUrl()) {
-        <button
-          type="button"
-          class="seo-drop__remove"
-          [attr.aria-label]="text('seo.removeImage')"
-          (click)="removeImage()"
-        >
-          <i class="pi pi-trash" aria-hidden="true"></i>
-        </button>
-      }
       @if (errorKey()) {
         <app-field-error>{{ text(errorKey()) }}</app-field-error>
       }

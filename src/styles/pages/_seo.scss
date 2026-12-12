@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 16px;
+  gap: 11.25px;
 }
 
 .seo-panel__head h2 {
@@ -92,10 +92,19 @@
   place-items: center;
   width: $seo-badge-size;
   height: $seo-badge-size;
-  border-radius: $seo-radius-tab;
+  border-radius: $seo-radius-badge;
   background: $seo-badge-bg;
   color: $seo-badge-icon;
   font-size: 22px;
+}
+
+.seo-panel__head .icon-badge .pi {
+  font-size: 22px;
+}
+
+.seo-panel__head .icon-badge__glyph {
+  width: 22px;
+  height: 22px;
 }
 
 .seo-panel .locale-switch {
@@ -272,20 +281,28 @@
   font-size: 13px;
 }
 
-.seo-drop__preview {
+.seo-drop__shot {
+  position: relative;
+  display: flex;
   max-width: 100%;
-  max-height: 100%;
+}
+
+.seo-drop__preview {
+  display: block;
+  max-width: 100%;
+  max-height: calc(#{$seo-drop-height} - #{$seo-card-pad} * 2);
   border-radius: 16px;
   object-fit: contain;
 }
 
 .seo-drop__remove {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
   display: inline-grid;
   place-items: center;
-  align-self: flex-start;
   width: 40px;
   height: 40px;
-  margin-top: 12px;
   padding: 0;
   border: 1px solid $seo-inner-border;
   border-radius: 12px;

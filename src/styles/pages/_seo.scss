@@ -184,6 +184,7 @@
 .seo-panel .p-textarea {
   padding: 20px 20px 28px;
   line-height: 1.7;
+  resize: none;
 }
 
 .seo-panel .p-inputtext::placeholder,
@@ -191,11 +192,14 @@
   color: $seo-placeholder;
 }
 
-.seo-panel .p-iconfield .p-inputtext {
-  padding-inline-end: calc(#{$seo-icon-box} + 20px);
+.seo-panel .p-iconfield .p-inputtext,
+.seo-panel .p-iconfield .p-inputtext:not(:last-child),
+.seo-panel .p-iconfield .p-textarea {
+  padding-inline-end: calc(#{$seo-icon-inset} + #{$seo-icon-box} + #{$seo-icon-gap});
 }
 
 .seo-panel .p-iconfield .p-inputicon {
+  inset-inline-end: $seo-icon-inset;
   display: grid;
   place-items: center;
   width: $seo-icon-box;
@@ -205,6 +209,17 @@
   background: $seo-badge-bg;
   color: $seo-badge-icon;
   font-size: 18px;
+}
+
+.seo-panel .field--keywords .p-textarea {
+  min-height: 82px;
+  padding-block: 14px;
+  line-height: 1.7;
+}
+
+.seo-page app-page-tabs .p-tab {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .seo-drop {

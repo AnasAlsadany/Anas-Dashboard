@@ -13,13 +13,14 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { InputText } from 'primeng/inputtext';
 
 import { LanguageService } from '../../../../core/services/language.service';
+import { FieldError } from '../../../../shared/components/field-error/field-error';
 import { SEO_PAGES, THUMB_MAX_BYTES, THUMB_TYPES, type SeoLocale } from '../../models/seo.model';
 import { SeoService } from '../../services/seo.service';
 import { SeoPanel } from '../seo-panel/seo-panel';
 
 @Component({
   selector: 'app-thumbnail-card',
-  imports: [ReactiveFormsModule, SeoPanel, InputText],
+  imports: [ReactiveFormsModule, SeoPanel, InputText, FieldError],
   templateUrl: './thumbnail-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

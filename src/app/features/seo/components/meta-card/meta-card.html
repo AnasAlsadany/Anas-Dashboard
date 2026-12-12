@@ -28,16 +28,17 @@
         <p-inputicon class="pi pi-link" />
       </p-iconfield>
     </div>
-    <div class="field">
+    <div class="field field--keywords">
       <label class="field__label" for="seo-keywords">{{ text('seo.keywords') }}</label>
       <p-iconfield>
-        <input
-          pInputText
+        <textarea
+          pTextarea
           id="seo-keywords"
+          rows="2"
           [fluid]="true"
           formControlName="keywords"
           [placeholder]="text('seo.keywordsPh')"
-        />
+        ></textarea>
         <p-inputicon class="pi pi-plus-circle" aria-hidden="true" />
       </p-iconfield>
     </div>

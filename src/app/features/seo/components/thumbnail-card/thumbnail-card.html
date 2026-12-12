@@ -57,7 +57,7 @@
         </button>
       }
       @if (errorKey()) {
-        <p class="field__error" role="alert">{{ text(errorKey()) }}</p>
+        <app-field-error>{{ text(errorKey()) }}</app-field-error>
       }
     </div>
     <div class="field">

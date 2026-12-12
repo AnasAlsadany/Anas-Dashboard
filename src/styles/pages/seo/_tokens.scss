@@ -1,3 +1,5 @@
+@use 'abstracts/variables' as *;
+
 $seo-page-bg: #f7f8fa;
 $seo-card-bg: #ffffff;
 $seo-card-border: #eef1f5;
@@ -13,23 +15,23 @@ $seo-placeholder: #a5b1c5;
 $seo-drop-border: #bfd4ea;
 $seo-drop-icon: #c3cbd8;
 $seo-drop-over-bg: #eef6fe;
-$seo-chip-bg: #eaf3fc;
-$seo-accent: #1c81d3;
-$seo-muted: #94a3b8;
-$seo-danger: #e11d48;
+$seo-accent: $color-accent;
+$seo-muted: $color-text-subtle;
+$seo-danger: $color-danger;
 
 $seo-radius-card: 24px;
 $seo-radius-inner: 20px;
-$seo-radius-field: 18px;
+$seo-radius-field: $radius-lg;
 $seo-radius-tab: 16px;
-$seo-radius-icon: 14px;
+$seo-radius-icon: 12px;
 $seo-radius-drop: 24px;
 
 $seo-card-pad: 16px;
 $seo-field-height: 54px;
-$seo-icon-box: 44px;
+$seo-icon-box: 38px;
+$seo-icon-inset: 14px;
+$seo-icon-gap: 11.25px;
 $seo-badge-size: 56px;
-$seo-tab-height: 56px;
 $seo-flag-size: 36px;
 $seo-drop-height: 200px;
 $seo-title-size: 28px;

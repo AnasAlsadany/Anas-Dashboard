@@ -21,6 +21,7 @@ import { catchError, finalize, map, of, switchMap } from 'rxjs';
 import { isApiError, loadFailureStatus, type FieldErrors } from '../../../../core/http/api-error';
 import type { AppLanguage } from '../../../../core/i18n/translations';
 import { LanguageService } from '../../../../core/services/language.service';
+import { revealMissingLocale } from '../../../../shared/utils/bilingual-errors';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import {
   EditorShell,
@@ -33,7 +34,6 @@ import {
   PROJECT_SUMMARY_MAX,
 } from '../../constants/project-limits';
 import { PROJECT_STEPS, SEO_STEP_INDEX } from '../../constants/project-steps';
-import { watchBilingualModelErrors } from '../../../../shared/utils/bilingual-errors';
 import {
   blankProject,
   readLocale,
@@ -165,13 +165,6 @@ export class ProjectEditor {
   readonly saving = signal(false);
   readonly nameError = signal(false);
 
-  private readonly attempt = signal(0);
-
-  protected readonly invalidLocales = watchBilingualModelErrors(
-    (language) => this.stepInvalidIn(language),
-    this.locale,
-    this.attempt,
-  );
   readonly summaryMax = PROJECT_SUMMARY_MAX;
   readonly keywordsMax = PROJECT_META_KEYWORD_MAX;
   readonly descriptionMax = PROJECT_SEO_DESCRIPTION_MAX;
@@ -338,7 +331,7 @@ export class ProjectEditor {
   }
 
   private markInvalid(): void {
-    this.attempt.update((value) => value + 1);
+    revealMissingLocale((language) => this.stepInvalidIn(language), this.locale);
     setTimeout(() => this.focusFirstInvalid());
   }
 

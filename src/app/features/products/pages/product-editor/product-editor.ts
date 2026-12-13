@@ -20,6 +20,7 @@ import { catchError, finalize, map, of, switchMap } from 'rxjs';
 
 import type { AppLanguage } from '../../../../core/i18n/translations';
 import { LanguageService } from '../../../../core/services/language.service';
+import { revealMissingLocale } from '../../../../shared/utils/bilingual-errors';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import {
   EditorShell,
@@ -141,7 +142,6 @@ import {
   resolveServerErrorFocus,
 } from '../../utils/product-editor-persist';
 import { isApiError, loadFailureStatus, type FieldErrors } from '../../../../core/http/api-error';
-import { watchBilingualModelErrors } from '../../../../shared/utils/bilingual-errors';
 import { IDENTITY_STEP_INDEX, SEO_STEP_INDEX } from '../../constants/product-steps';
 import { ObjectUrls, blobUrls } from '../../../../shared/components/product-upload/object-urls';
 import { ProductsService } from '../../services/products.service';
@@ -207,13 +207,6 @@ export class ProductEditor {
   readonly saving = signal(false);
   readonly nameError = signal(false);
 
-  private readonly attempt = signal(0);
-
-  protected readonly invalidLocales = watchBilingualModelErrors(
-    (language) => this.stepInvalidIn(language),
-    this.locale,
-    this.attempt,
-  );
   readonly slugInvalid = computed(
     () => !isValidProductSlug(readLocale(this.draft().seo.slug, this.locale())),
   );
@@ -383,7 +376,7 @@ export class ProductEditor {
   }
 
   private markInvalid(): void {
-    this.attempt.update((value) => value + 1);
+    revealMissingLocale((language) => this.stepInvalidIn(language), this.locale);
     setTimeout(() => this.focusFirstInvalid());
   }
 

@@ -64,24 +64,12 @@ export function watchBilingualErrors(
   });
 }
 
-export function watchBilingualModelErrors(
+export function revealMissingLocale(
   invalid: (language: AppLanguage) => boolean,
   locale: WritableSignal<AppLanguage>,
-  attempt: Signal<number>,
-): Signal<readonly AppLanguage[]> {
-  effect(() => {
-    if (attempt() === 0) {
-      return;
-    }
-    untracked(() => {
-      const bad = LANGS.filter((language) => invalid(language));
-      if (bad.length > 0 && !bad.includes(locale())) {
-        locale.set(bad[0]);
-      }
-    });
-  });
-
-  return computed(() => {
-    return LANGS.filter((language) => invalid(language));
-  });
+): void {
+  const bad = LANGS.filter((language) => invalid(language));
+  if (bad.length > 0 && !bad.includes(locale())) {
+    locale.set(bad[0]);
+  }
 }

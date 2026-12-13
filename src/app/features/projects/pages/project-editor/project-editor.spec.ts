@@ -186,7 +186,6 @@ describe('ProjectEditor', () => {
 
     expect(editor.step()).toBe(0);
     expect(editor.locale()).toBe('en');
-    expect(editor['invalidLocales']()).toEqual(['en']);
   });
 
   it('loads an existing project on edit and keeps nested collections', async () => {

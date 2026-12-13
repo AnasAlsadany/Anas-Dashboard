@@ -13,7 +13,6 @@ import {
   ElementRef,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { watchBilingualModelErrors } from '../../../../shared/utils/bilingual-errors';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { catchError, finalize, map, of, switchMap } from 'rxjs';
@@ -23,6 +22,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { apiFailureMessage, loadFailureStatus } from '../../../../core/http/api-error';
 import { LanguageService } from '../../../../core/services/language.service';
+import { revealMissingLocale } from '../../../../shared/utils/bilingual-errors';
 import { NetworkStatusService } from '../../../../core/services/network-status.service';
 import {
   EditorShell,
@@ -149,13 +149,6 @@ export class ServiceEditor {
   readonly saving = signal(false);
   readonly nameError = signal(false);
 
-  private readonly attempt = signal(0);
-
-  protected readonly invalidLocales = watchBilingualModelErrors(
-    (language) => this.stepInvalidIn(language),
-    this.locale,
-    this.attempt,
-  );
 
   readonly projects = signal<Project[]>([]);
   readonly projectsStatus = signal<ServiceProjectsStatus>('loading');
@@ -283,7 +276,7 @@ export class ServiceEditor {
   }
 
   private markInvalid(): void {
-    this.attempt.update((value) => value + 1);
+    revealMissingLocale((language) => this.stepInvalidIn(language), this.locale);
     setTimeout(() => this.focusFirstInvalid());
   }
 

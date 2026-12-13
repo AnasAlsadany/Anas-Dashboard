@@ -98,9 +98,11 @@
 }
 
 .app-data-table__scroll {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: clamp(220px, calc(100dvh - 440px), 760px);
   border: 1px solid #f1f5f9;
   border-radius: 16px;
+  overscroll-behavior: contain;
 }
 
 .app-data-table .app-data-table__grid table {
@@ -110,6 +112,9 @@
 }
 
 .app-data-table__grid .p-datatable-thead > tr > th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
   height: 63px;
   padding: 0 16px;
   border: 0;

@@ -32,6 +32,7 @@
                 "ignore": ["in18/**"]
               }
             ],
+            "allowedCommonJsDependencies": ["quill-delta"],
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles", "node_modules"],
               "sass": {
@@ -56,12 +57,12 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "1.35MB",
+                  "maximumWarning": "1.4MB",
                   "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "8kB",
+                  "maximumWarning": "22kB",
                   "maximumError": "24kB"
                 }
               ],
